@@ -12,6 +12,7 @@ interface EditorialImageFrameProps {
   aspect?: AspectRatio;
   tone?: VisualTone;
   className?: string;
+  imgClassName?: string;
 }
 
 const ASPECT_CLASSES: Record<AspectRatio, string> = {
@@ -36,6 +37,7 @@ export function EditorialImageFrame({
   aspect = '16/9',
   tone = 'green',
   className = '',
+  imgClassName = 'object-center',
 }: EditorialImageFrameProps) {
   const [imgFailed, setImgFailed] = useState(false);
   const showImage = Boolean(src) && !imgFailed;
@@ -53,7 +55,7 @@ export function EditorialImageFrame({
             whileInView={{ scale: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+            className={`h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03] ${imgClassName}`}
           />
         ) : (
           <div

@@ -127,6 +127,24 @@ export default function PartnersPage() {
                         {partner.name}
                       </h3>
                       <p className="mt-1 text-xs text-muted">{partner.role}</p>
+                      {partner.profile && (
+                        <details className="mt-3 border-t border-border/70 pt-3">
+                          <summary className="cursor-pointer text-xs font-semibold text-primary hover:underline">
+                            View Partner Profile &amp; Credentials
+                          </summary>
+                          <div className="mt-2.5 space-y-2 text-xs leading-relaxed text-muted">
+                            {partner.profile.address && (
+                              <p><strong className="text-fg">Address:</strong> {partner.profile.address}</p>
+                            )}
+                            <p><strong className="text-fg">Training:</strong> {partner.profile.training}</p>
+                            <p><strong className="text-fg">Consulting:</strong> {partner.profile.consulting}</p>
+                            <p><strong className="text-fg">Success:</strong> {partner.profile.success}</p>
+                            <p><strong className="text-fg">Skills &amp; Speaking:</strong> {partner.profile.skills}</p>
+                            <p><strong className="text-fg">Awards:</strong> {partner.profile.awards}</p>
+                            <p><strong className="text-fg">Education:</strong> {partner.profile.education}</p>
+                          </div>
+                        </details>
+                      )}
                     </div>
                   </div>
                 ))}

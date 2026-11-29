@@ -12,6 +12,16 @@ export type PartnershipStatus =
   | 'Tentative'
   | 'Pending endorsement';
 
+export interface PartnerProfile {
+  address?: string;
+  training: string;
+  consulting: string;
+  success: string;
+  skills: string;
+  awards: string;
+  education: string;
+}
+
 export interface PartnerItem {
   id: string;
   name: string;
@@ -22,4 +32,5 @@ export interface PartnerItem {
   logoPath?: string;
   status: PartnershipStatus;
   publicationApproved: boolean;
+  profile?: PartnerProfile;
 }

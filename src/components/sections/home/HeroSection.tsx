@@ -63,11 +63,12 @@ export function HeroSection() {
           >
             <EditorialImageFrame
               src="/images/hero/aairi-hero.jpg"
-              alt="African agribusiness entrepreneurs and modern agro-processing enterprise transformation"
+              alt="African agribusiness farmer stepping forward in investment-readiness boots"
               label="AAIRI 2026–2027"
               caption="Connecting African agribusiness SMEs with global impact capital."
               aspect="4/5"
               tone="green"
+              imgClassName="object-[78%_center]"
             />
           </motion.div>
         </div>
