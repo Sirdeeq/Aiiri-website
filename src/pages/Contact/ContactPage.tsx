@@ -1,5 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Globe, Info, Mail, Phone } from 'lucide-react';
+import { CheckCircle2, Globe, Info, Mail, Phone } from 'lucide-react';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useSearchParams } from 'react-router-dom';
@@ -153,110 +153,130 @@ export default function ContactPage() {
 
             <div className="lg:col-span-7">
               <div className="rounded-xl border border-border bg-surface p-6 sm:p-8">
-                <h2 className="font-display text-2xl font-bold text-fg">Send an Enquiry</h2>
-                <p className="mt-1 text-sm text-muted">
-                  All fields are validated locally. Live electronic submission awaits backend
-                  email-service integration.
-                </p>
-
-                <form onSubmit={handleSubmit(onSubmit)} noValidate className="mt-6 space-y-4">
-                  <div className="grid gap-4 sm:grid-cols-2">
-                    <div>
-                      <label htmlFor="c-name" className="block text-xs font-semibold text-fg">
-                        Full Name
-                      </label>
-                      <input
-                        id="c-name"
-                        type="text"
-                        {...register('fullName')}
-                        className="mt-1.5 w-full rounded-lg border border-border bg-input-bg px-3.5 py-2.5 text-sm text-fg"
-                      />
-                      {errors.fullName && (
-                        <p className="mt-1 text-xs text-error">{errors.fullName.message}</p>
-                      )}
+                {submittedId ? (
+                  <div className="py-6 text-center">
+                    <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-success/15 text-success">
+                      <CheckCircle2 className="h-7 w-7" aria-hidden="true" />
                     </div>
-
-                    <div>
-                      <label htmlFor="c-org" className="block text-xs font-semibold text-fg">
-                        Organisation (Optional)
-                      </label>
-                      <input
-                        id="c-org"
-                        type="text"
-                        {...register('organisation')}
-                        className="mt-1.5 w-full rounded-lg border border-border bg-input-bg px-3.5 py-2.5 text-sm text-fg"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="grid gap-4 sm:grid-cols-2">
-                    <div>
-                      <label htmlFor="c-email" className="block text-xs font-semibold text-fg">
-                        Email Address
-                      </label>
-                      <input
-                        id="c-email"
-                        type="email"
-                        {...register('email')}
-                        className="mt-1.5 w-full rounded-lg border border-border bg-input-bg px-3.5 py-2.5 text-sm text-fg"
-                      />
-                      {errors.email && (
-                        <p className="mt-1 text-xs text-error">{errors.email.message}</p>
-                      )}
-                    </div>
-
-                    <div>
-                      <label htmlFor="c-category" className="block text-xs font-semibold text-fg">
-                        Enquiry Category
-                      </label>
-                      <select
-                        id="c-category"
-                        {...register('category')}
-                        className="mt-1.5 w-full rounded-lg border border-border bg-input-bg px-3.5 py-2.5 text-sm text-fg"
+                    <h2 className="font-display text-2xl font-bold text-fg">Enquiry Received</h2>
+                    <p className="mx-auto mt-2 max-w-md text-sm text-muted">
+                      Thank you for contacting AAIRI. Your enquiry has been logged with reference{' '}
+                      <strong className="text-fg">{submittedId}</strong>. The AAIRI secretariat will
+                      respond shortly.
+                    </p>
+                    <div className="mt-6">
+                      <Button
+                        type="button"
+                        variant="outline"
+                        onClick={() => {
+                          setSubmittedId(null);
+                          setSubmitError(null);
+                        }}
                       >
-                        {ENQUIRY_CATEGORIES.map((cat) => (
-                          <option key={cat} value={cat}>
-                            {cat}
-                          </option>
-                        ))}
-                      </select>
-                      {errors.category && (
-                        <p className="mt-1 text-xs text-error">{errors.category.message}</p>
-                      )}
+                        Send Another Enquiry
+                      </Button>
                     </div>
                   </div>
+                ) : (
+                  <>
+                    <h2 className="font-display text-2xl font-bold text-fg">Send an Enquiry</h2>
+                    <p className="mt-1 text-sm text-muted">
+                      Complete the form below to reach the AAIRI secretariat directly.
+                    </p>
 
-                  <div>
-                    <label htmlFor="c-msg" className="block text-xs font-semibold text-fg">
-                      Message
-                    </label>
-                    <textarea
-                      id="c-msg"
-                      rows={5}
-                      {...register('message')}
-                      className="mt-1.5 w-full rounded-lg border border-border bg-input-bg px-3.5 py-2.5 text-sm text-fg"
-                    />
-                    {errors.message && (
-                      <p className="mt-1 text-xs text-error">{errors.message.message}</p>
+                    <form onSubmit={handleSubmit(onSubmit)} noValidate className="mt-6 space-y-4">
+                      <div className="grid gap-4 sm:grid-cols-2">
+                        <div>
+                          <label htmlFor="c-name" className="block text-xs font-semibold text-fg">
+                            Full Name
+                          </label>
+                          <input
+                            id="c-name"
+                            type="text"
+                            {...register('fullName')}
+                            className="mt-1.5 w-full rounded-lg border border-border bg-input-bg px-3.5 py-2.5 text-sm text-fg"
+                          />
+                          {errors.fullName && (
+                            <p className="mt-1 text-xs text-error">{errors.fullName.message}</p>
+                          )}
+                        </div>
+
+                        <div>
+                          <label htmlFor="c-org" className="block text-xs font-semibold text-fg">
+                            Organisation (Optional)
+                          </label>
+                          <input
+                            id="c-org"
+                            type="text"
+                            {...register('organisation')}
+                            className="mt-1.5 w-full rounded-lg border border-border bg-input-bg px-3.5 py-2.5 text-sm text-fg"
+                          />
+                        </div>
+                      </div>
+
+                      <div className="grid gap-4 sm:grid-cols-2">
+                        <div>
+                          <label htmlFor="c-email" className="block text-xs font-semibold text-fg">
+                            Email Address
+                          </label>
+                          <input
+                            id="c-email"
+                            type="email"
+                            {...register('email')}
+                            className="mt-1.5 w-full rounded-lg border border-border bg-input-bg px-3.5 py-2.5 text-sm text-fg"
+                          />
+                          {errors.email && (
+                            <p className="mt-1 text-xs text-error">{errors.email.message}</p>
+                          )}
+                        </div>
+
+                        <div>
+                          <label htmlFor="c-category" className="block text-xs font-semibold text-fg">
+                            Enquiry Category
+                          </label>
+                          <select
+                            id="c-category"
+                            {...register('category')}
+                            className="mt-1.5 w-full rounded-lg border border-border bg-input-bg px-3.5 py-2.5 text-sm text-fg"
+                          >
+                            {ENQUIRY_CATEGORIES.map((cat) => (
+                              <option key={cat} value={cat}>
+                                {cat}
+                              </option>
+                            ))}
+                          </select>
+                          {errors.category && (
+                            <p className="mt-1 text-xs text-error">{errors.category.message}</p>
+                          )}
+                        </div>
+                      </div>
+
+                      <div>
+                        <label htmlFor="c-msg" className="block text-xs font-semibold text-fg">
+                          Message
+                        </label>
+                        <textarea
+                          id="c-msg"
+                          rows={5}
+                          {...register('message')}
+                          className="mt-1.5 w-full rounded-lg border border-border bg-input-bg px-3.5 py-2.5 text-sm text-fg"
+                        />
+                        {errors.message && (
+                          <p className="mt-1 text-xs text-error">{errors.message.message}</p>
+                        )}
+                      </div>
+
+                      <Button type="submit" disabled={isSubmitting}>
+                        {isSubmitting ? 'Sending...' : 'Send Enquiry'}
+                      </Button>
+                    </form>
+
+                    {submitError && (
+                      <p className="mt-4 rounded-lg border border-error/40 bg-error/10 p-3 text-xs text-error">
+                        {submitError}
+                      </p>
                     )}
-                  </div>
-
-                  <Button type="submit" disabled={isSubmitting}>
-                    {isSubmitting ? 'Sending...' : 'Validate & Prepare Enquiry'}
-                  </Button>
-                </form>
-
-                {submitError && (
-                  <p className="mt-4 rounded-lg border border-error/40 bg-error/10 p-3 text-xs text-error">
-                    {submitError}
-                  </p>
-                )}
-
-                {submittedId && (
-                  <div className="mt-6 rounded-lg border border-success/40 bg-success/10 p-4 text-xs text-fg">
-                    <strong>Enquiry Received:</strong> Reference <strong>{submittedId}</strong>.
-                    The AAIRI secretariat will respond shortly.
-                  </div>
+                  </>
                 )}
 
                 {validatedData && (

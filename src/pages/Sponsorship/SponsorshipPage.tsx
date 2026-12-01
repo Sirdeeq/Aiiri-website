@@ -1,5 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { FileText, Info } from 'lucide-react';
+import { CheckCircle2, FileText, Info } from 'lucide-react';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
@@ -116,118 +116,140 @@ export default function SponsorshipPage() {
 
             <div className="lg:col-span-7">
               <div className="rounded-xl border border-border bg-surface p-6 sm:p-8">
-                <h2 className="font-display text-2xl font-bold text-fg">Sponsorship Enquiry</h2>
-                <p className="mt-1 text-sm text-muted">
-                  Complete this validated enquiry form to register your organisation’s sponsorship
-                  interest.
-                </p>
-
-                <form onSubmit={handleSubmit(onSubmit)} noValidate className="mt-6 space-y-4">
-                  <div className="grid gap-4 sm:grid-cols-2">
-                    <div>
-                      <label htmlFor="sp-name" className="block text-xs font-semibold text-fg">
-                        Full Name
-                      </label>
-                      <input
-                        id="sp-name"
-                        type="text"
-                        {...register('fullName')}
-                        className="mt-1.5 w-full rounded-lg border border-border bg-input-bg px-3.5 py-2.5 text-sm text-fg"
-                      />
-                      {errors.fullName && (
-                        <p className="mt-1 text-xs text-error">{errors.fullName.message}</p>
-                      )}
+                {submittedId ? (
+                  <div className="py-6 text-center">
+                    <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-success/15 text-success">
+                      <CheckCircle2 className="h-7 w-7" aria-hidden="true" />
                     </div>
-
-                    <div>
-                      <label htmlFor="sp-org" className="block text-xs font-semibold text-fg">
-                        Organisation
-                      </label>
-                      <input
-                        id="sp-org"
-                        type="text"
-                        {...register('organisation')}
-                        className="mt-1.5 w-full rounded-lg border border-border bg-input-bg px-3.5 py-2.5 text-sm text-fg"
-                      />
-                      {errors.organisation && (
-                        <p className="mt-1 text-xs text-error">{errors.organisation.message}</p>
-                      )}
-                    </div>
-                  </div>
-
-                  <div className="grid gap-4 sm:grid-cols-2">
-                    <div>
-                      <label htmlFor="sp-email" className="block text-xs font-semibold text-fg">
-                        Work Email
-                      </label>
-                      <input
-                        id="sp-email"
-                        type="email"
-                        {...register('email')}
-                        className="mt-1.5 w-full rounded-lg border border-border bg-input-bg px-3.5 py-2.5 text-sm text-fg"
-                      />
-                      {errors.email && (
-                        <p className="mt-1 text-xs text-error">{errors.email.message}</p>
-                      )}
-                    </div>
-
-                    <div>
-                      <label htmlFor="sp-area" className="block text-xs font-semibold text-fg">
-                        Area of Interest
-                      </label>
-                      <select
-                        id="sp-area"
-                        {...register('focusArea')}
-                        className="mt-1.5 w-full rounded-lg border border-border bg-input-bg px-3.5 py-2.5 text-sm text-fg"
+                    <h2 className="font-display text-2xl font-bold text-fg">
+                      Sponsorship Enquiry Received
+                    </h2>
+                    <p className="mx-auto mt-2 max-w-md text-sm text-muted">
+                      Thank you for registering your organisation&rsquo;s sponsorship interest. Your
+                      reference number is <strong className="text-fg">{submittedId}</strong>.
+                    </p>
+                    <div className="mt-6">
+                      <Button
+                        type="button"
+                        variant="outline"
+                        onClick={() => {
+                          setSubmittedId(null);
+                          setSubmitError(null);
+                        }}
                       >
-                        <option value="Programme & Bootcamp Support">
-                          Programme &amp; Bootcamp Support
-                        </option>
-                        <option value="Awards & Recognition Conference">
-                          Awards &amp; Recognition Conference
-                        </option>
-                        <option value="Botswana Pre-Investors Forum">
-                          Botswana Pre-Investors Forum
-                        </option>
-                        <option value="Toronto Follow-Up Forum">Toronto Follow-Up Forum</option>
-                      </select>
-                      {errors.focusArea && (
-                        <p className="mt-1 text-xs text-error">{errors.focusArea.message}</p>
-                      )}
+                        Submit Another Enquiry
+                      </Button>
                     </div>
                   </div>
+                ) : (
+                  <>
+                    <h2 className="font-display text-2xl font-bold text-fg">Sponsorship Enquiry</h2>
+                    <p className="mt-1 text-sm text-muted">
+                      Complete this enquiry form to register your organisation&rsquo;s sponsorship
+                      interest.
+                    </p>
 
-                  <div>
-                    <label htmlFor="sp-msg" className="block text-xs font-semibold text-fg">
-                      Enquiry Details
-                    </label>
-                    <textarea
-                      id="sp-msg"
-                      rows={4}
-                      {...register('message')}
-                      className="mt-1.5 w-full rounded-lg border border-border bg-input-bg px-3.5 py-2.5 text-sm text-fg"
-                    />
-                    {errors.message && (
-                      <p className="mt-1 text-xs text-error">{errors.message.message}</p>
+                    <form onSubmit={handleSubmit(onSubmit)} noValidate className="mt-6 space-y-4">
+                      <div className="grid gap-4 sm:grid-cols-2">
+                        <div>
+                          <label htmlFor="sp-name" className="block text-xs font-semibold text-fg">
+                            Full Name
+                          </label>
+                          <input
+                            id="sp-name"
+                            type="text"
+                            {...register('fullName')}
+                            className="mt-1.5 w-full rounded-lg border border-border bg-input-bg px-3.5 py-2.5 text-sm text-fg"
+                          />
+                          {errors.fullName && (
+                            <p className="mt-1 text-xs text-error">{errors.fullName.message}</p>
+                          )}
+                        </div>
+
+                        <div>
+                          <label htmlFor="sp-org" className="block text-xs font-semibold text-fg">
+                            Organisation
+                          </label>
+                          <input
+                            id="sp-org"
+                            type="text"
+                            {...register('organisation')}
+                            className="mt-1.5 w-full rounded-lg border border-border bg-input-bg px-3.5 py-2.5 text-sm text-fg"
+                          />
+                          {errors.organisation && (
+                            <p className="mt-1 text-xs text-error">{errors.organisation.message}</p>
+                          )}
+                        </div>
+                      </div>
+
+                      <div className="grid gap-4 sm:grid-cols-2">
+                        <div>
+                          <label htmlFor="sp-email" className="block text-xs font-semibold text-fg">
+                            Work Email
+                          </label>
+                          <input
+                            id="sp-email"
+                            type="email"
+                            {...register('email')}
+                            className="mt-1.5 w-full rounded-lg border border-border bg-input-bg px-3.5 py-2.5 text-sm text-fg"
+                          />
+                          {errors.email && (
+                            <p className="mt-1 text-xs text-error">{errors.email.message}</p>
+                          )}
+                        </div>
+
+                        <div>
+                          <label htmlFor="sp-area" className="block text-xs font-semibold text-fg">
+                            Area of Interest
+                          </label>
+                          <select
+                            id="sp-area"
+                            {...register('focusArea')}
+                            className="mt-1.5 w-full rounded-lg border border-border bg-input-bg px-3.5 py-2.5 text-sm text-fg"
+                          >
+                            <option value="Programme & Bootcamp Support">
+                              Programme &amp; Bootcamp Support
+                            </option>
+                            <option value="Awards & Recognition Conference">
+                              Awards &amp; Recognition Conference
+                            </option>
+                            <option value="Botswana Pre-Investors Forum">
+                              Botswana Pre-Investors Forum
+                            </option>
+                            <option value="Toronto Follow-Up Forum">Toronto Follow-Up Forum</option>
+                          </select>
+                          {errors.focusArea && (
+                            <p className="mt-1 text-xs text-error">{errors.focusArea.message}</p>
+                          )}
+                        </div>
+                      </div>
+
+                      <div>
+                        <label htmlFor="sp-msg" className="block text-xs font-semibold text-fg">
+                          Enquiry Details
+                        </label>
+                        <textarea
+                          id="sp-msg"
+                          rows={4}
+                          {...register('message')}
+                          className="mt-1.5 w-full rounded-lg border border-border bg-input-bg px-3.5 py-2.5 text-sm text-fg"
+                        />
+                        {errors.message && (
+                          <p className="mt-1 text-xs text-error">{errors.message.message}</p>
+                        )}
+                      </div>
+
+                      <Button type="submit" disabled={isSubmitting}>
+                        {isSubmitting ? 'Submitting...' : 'Submit Sponsorship Enquiry'}
+                      </Button>
+                    </form>
+
+                    {submitError && (
+                      <p className="mt-4 rounded-lg border border-error/40 bg-error/10 p-3 text-xs text-error">
+                        {submitError}
+                      </p>
                     )}
-                  </div>
-
-                  <Button type="submit" disabled={isSubmitting}>
-                    {isSubmitting ? 'Submitting...' : 'Validate Sponsorship Enquiry'}
-                  </Button>
-                </form>
-
-                {submitError && (
-                  <p className="mt-4 rounded-lg border border-error/40 bg-error/10 p-3 text-xs text-error">
-                    {submitError}
-                  </p>
-                )}
-
-                {submittedId && (
-                  <div className="mt-6 rounded-lg border border-success/40 bg-success/10 p-4 text-xs text-fg">
-                    <strong>Sponsorship Enquiry Received:</strong> Reference{' '}
-                    <strong>{submittedId}</strong>.
-                  </div>
+                  </>
                 )}
 
                 {validatedPreview && (
