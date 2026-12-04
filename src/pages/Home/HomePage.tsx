@@ -7,6 +7,7 @@ import { FinalConversionSection } from '@/components/sections/home/FinalConversi
 import { GlanceStatsSection } from '@/components/sections/home/GlanceStatsSection';
 import { HeroSection } from '@/components/sections/home/HeroSection';
 import { ImpactTargetsSection } from '@/components/sections/home/ImpactTargetsSection';
+import { LatestNewsSection } from '@/components/sections/home/LatestNewsSection';
 import { PartnersPreviewSection } from '@/components/sections/home/PartnersPreviewSection';
 import { ProgrammeTimelineSection } from '@/components/sections/home/ProgrammeTimelineSection';
 import { ValueChainsSection } from '@/components/sections/home/ValueChainsSection';
@@ -32,6 +33,7 @@ export default function HomePage() {
       <BootcampPreviewSection />
       <AwardsPreviewSection />
       <PartnersPreviewSection />
+      <LatestNewsSection />
       <ImpactTargetsSection />
       <FinalConversionSection />
     </>

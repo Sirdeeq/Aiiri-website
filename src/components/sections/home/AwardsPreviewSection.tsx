@@ -4,6 +4,7 @@ import { Container } from '@/components/ui/Container';
 import { EditorialImageFrame } from '@/components/ui/EditorialImageFrame';
 import { Reveal } from '@/components/ui/Reveal';
 import { AWARD_CATEGORIES } from '@/data/award-categories';
+import { editorialImage } from '@/data/editorial-images';
 
 export function AwardsPreviewSection() {
   return (
@@ -49,7 +50,7 @@ export function AwardsPreviewSection() {
 
           <Reveal delay={0.08} className="lg:col-span-6">
             <EditorialImageFrame
-              src="/images/events/awards-ceremony.jpg"
+              src={editorialImage('awards')}
               alt="International policy dialogue and agricultural leadership recognition conference"
               label="Flagship Recognition"
               caption="Honouring policy leadership, impact investment, and agricultural innovation."

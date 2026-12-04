@@ -7,6 +7,7 @@ import { EditorialImageFrame } from '@/components/ui/EditorialImageFrame';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { Section } from '@/components/ui/Section';
 import { ABOUT_CONTENT } from '@/content/about';
+import { editorialImage } from '@/data/editorial-images';
 import { usePageMeta } from '@/hooks/usePageMeta';
 
 export default function AboutPage() {
@@ -36,7 +37,7 @@ export default function AboutPage() {
           <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
             <div className="lg:col-span-6">
               <EditorialImageFrame
-                src="/images/agriculture/about-overview.jpg"
+                src={editorialImage('aboutOverview')}
                 alt="African agribusiness leaders and modern agricultural production"
                 label="Background & Context"
                 caption="Bridging enterprise-level investment readiness and public-sector policy leadership."
@@ -113,12 +114,13 @@ export default function AboutPage() {
           <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-14">
             <div className="lg:col-span-5">
               <EditorialImageFrame
-                src="/images/leadership/princess-adesola-daramola.jpg"
+                src={editorialImage('leadership')}
                 alt={ABOUT_CONTENT.leadership.name}
                 label="Programme Leadership"
-                caption="Official portrait to be placed in public/images/leadership/"
+                caption="Programme Lead, Adesewa Concept Ltd"
                 aspect="4/5"
                 tone="gold"
+                imgClassName="object-top"
               />
             </div>
 

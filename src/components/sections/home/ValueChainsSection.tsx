@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { Container } from '@/components/ui/Container';
 import { EditorialImageFrame } from '@/components/ui/EditorialImageFrame';
 import { Section } from '@/components/ui/Section';
+import { editorialImage } from '@/data/editorial-images';
 import { VALUE_CHAINS } from '@/data/value-chains';
 
 export function ValueChainsSection() {
@@ -27,7 +28,7 @@ export function ValueChainsSection() {
 
             <div className="mt-8 sticky top-24">
               <EditorialImageFrame
-                src={`/images/agriculture/${selected.id}.jpg`}
+                src={editorialImage(selected.id)}
                 alt={selected.title}
                 label="Value Chain Focus"
                 caption={selected.description}

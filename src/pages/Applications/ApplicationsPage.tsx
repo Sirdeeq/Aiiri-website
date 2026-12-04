@@ -1,10 +1,11 @@
-import { Info, ShieldAlert } from 'lucide-react';
+import { ArrowDown, Info, ShieldAlert } from 'lucide-react';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { Container } from '@/components/ui/Container';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { Section } from '@/components/ui/Section';
 import { VALUE_CHAINS } from '@/data/value-chains';
+import { PricingPlansSection } from '@/components/sections/PricingPlansSection';
 import { Phase1ApplicationForm } from '@/features/applications/Phase1ApplicationForm';
 import { usePageMeta } from '@/hooks/usePageMeta';
 
@@ -23,7 +24,7 @@ const REGISTRATION_JOURNEY = [
   { step: '01', title: 'Review Eligibility', detail: 'Confirm sector alignment and SME readiness criteria.' },
   { step: '02', title: 'Complete Application', detail: 'Submit enterprise profile once Phase 1 opens.' },
   { step: '03', title: 'Selection Notice', detail: 'Receive cohort selection or registration instructions.' },
-  { step: '04', title: 'Approved Payment', detail: 'Complete verified bootcamp fee requirements (TBA).' },
+  { step: '04', title: 'Approved Payment', detail: 'Pay the published plan on your official invoice link after selection.' },
   { step: '05', title: 'Confirmation', detail: 'Receive official onboarding credentials and schedule.' },
   { step: '06', title: 'Programme Prep', detail: 'Prepare baseline enterprise data for Weeks 1–2.' },
 ];
@@ -41,12 +42,21 @@ export default function ApplicationsPage() {
       <PageHeader
         eyebrow="Phase 01 — Call for Applications"
         title="Take the Next Step Towards Investment Readiness."
-        description="AAIRI targets 400 qualified African agribusiness SMEs across agricultural value chains. Review the criteria and complete the 7-step Phase 1 application below."
+        description="Complete the AAIRI Bootcamp Founder Diagnostic & Application Form, covering founder profile through declaration and data protection."
         breadcrumbs={[
           { label: 'Programme', to: '/programme' },
           { label: 'Call for Applications' },
         ]}
         statusLabel="Phase 1 Applications Open"
+        actions={
+          <a
+            href="#application-form"
+            className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-primary-fg shadow-sm transition-all hover:bg-primary-hover"
+          >
+            Start application
+            <ArrowDown className="h-4 w-4" aria-hidden="true" />
+          </a>
+        }
       />
 
       {/* Proposed 01–06 Registration Journey Strip */}
@@ -56,7 +66,7 @@ export default function ApplicationsPage() {
             <p className="font-display text-xs font-bold uppercase tracking-[0.2em] text-primary">
               Phase 1 Registration Journey
             </p>
-            <p className="text-xs text-muted">Complete the 7-step application form below to receive a reference number</p>
+            <p className="text-xs text-muted">Complete the Founder Diagnostic & Application Form below to receive a reference number</p>
           </div>
 
           <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-6 lg:gap-0 lg:divide-x lg:divide-hairline">
@@ -70,6 +80,8 @@ export default function ApplicationsPage() {
           </div>
         </Container>
       </Section>
+
+      <PricingPlansSection />
 
       {/* Selection Criteria & Value Chains (Editorial Split, No Cards) */}
       <Section>
@@ -122,17 +134,40 @@ export default function ApplicationsPage() {
         </Container>
       </Section>
 
+      {/* Quick Jump Banner to Registration Form */}
+      <Section className="py-6 sm:py-8">
+        <Container>
+          <div className="flex flex-col items-start justify-between gap-4 rounded-xl border border-primary/40 bg-primary/10 px-6 py-4 sm:flex-row sm:items-center">
+            <div>
+              <p className="font-display text-sm font-bold text-fg">
+                Ready to register your agribusiness?
+              </p>
+              <p className="text-xs text-muted">
+                Jump straight to the Founder Diagnostic & Application Form below.
+              </p>
+            </div>
+            <a
+              href="#application-form"
+              className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-xs font-semibold text-primary-fg shadow-sm transition-transform hover:translate-y-0.5"
+            >
+              <span>Go to Registration Form</span>
+              <ArrowDown className="h-4 w-4 animate-bounce" aria-hidden="true" />
+            </a>
+          </div>
+        </Container>
+      </Section>
+
       {/* 7-Step Application Form */}
-      <Section tone="elevated">
+      <Section id="application-form" tone="elevated" className="scroll-mt-24">
         <Container>
           <div className="max-w-3xl">
             <Badge variant="primary">Phase 1 Intake</Badge>
             <h2 className="mt-3 text-2xl font-extrabold text-fg sm:text-3xl">
-              Phase 1 Agribusiness Application
+              Founder Diagnostic & Application Form
             </h2>
-            <p className="mt-2 text-sm text-muted">
-              Complete all seven steps below to submit your enterprise profile for AAIRI Phase 1
-              review.
+            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">
+              One section at a time. Use Continue to move forward. Your answers are reviewed by the
+              secretariat after you submit.
             </p>
           </div>
 

@@ -7,6 +7,7 @@ import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { Container } from '@/components/ui/Container';
 import { EditorialImageFrame } from '@/components/ui/EditorialImageFrame';
+import { editorialImage } from '@/data/editorial-images';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { Section } from '@/components/ui/Section';
 import { SITE_CONFIG } from '@/config/site';
@@ -89,7 +90,7 @@ export default function SponsorshipPage() {
           <div className="grid items-start gap-12 lg:grid-cols-12">
             <div className="space-y-6 lg:col-span-5">
               <EditorialImageFrame
-                src="/images/events/sponsorship-forum.jpg"
+                src={editorialImage('sponsorship')}
                 alt="International agribusiness conference and institutional sponsorship showcase"
                 label="Programme Sponsorship"
                 caption="Supporting SME capacity building, policy recognition, and investor forums."

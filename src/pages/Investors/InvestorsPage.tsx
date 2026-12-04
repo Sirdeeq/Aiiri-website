@@ -2,6 +2,7 @@ import { ArrowRight, CheckCircle2, ShieldCheck } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { Container } from '@/components/ui/Container';
 import { EditorialImageFrame } from '@/components/ui/EditorialImageFrame';
+import { editorialImage } from '@/data/editorial-images';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { Section } from '@/components/ui/Section';
 import { usePageMeta } from '@/hooks/usePageMeta';
@@ -102,7 +103,7 @@ export default function InvestorsPage() {
 
             <div className="lg:col-span-6">
               <EditorialImageFrame
-                src="/images/programmes/investor-engagement.jpg"
+                src={editorialImage('investors')}
                 alt="International impact investors and African agribusiness founders in structured deal discussions"
                 label="Institutional Deal Flow"
                 caption="Structured readiness, due diligence preparation, and curated matchmaking."

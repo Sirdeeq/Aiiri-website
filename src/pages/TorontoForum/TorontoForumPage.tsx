@@ -2,6 +2,7 @@ import { ArrowRight, CheckCircle2, Info } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { Container } from '@/components/ui/Container';
 import { EditorialImageFrame } from '@/components/ui/EditorialImageFrame';
+import { editorialImage } from '@/data/editorial-images';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { Section } from '@/components/ui/Section';
 import { usePageMeta } from '@/hooks/usePageMeta';
@@ -76,7 +77,7 @@ export default function TorontoForumPage() {
 
             <div className="lg:col-span-6">
               <EditorialImageFrame
-                src="/images/events/toronto-forum.jpg"
+                src={editorialImage('toronto')}
                 alt="Toronto international financial district and North American investor conference setting"
                 label="North American Capital Hub"
                 caption="Proposed follow-up forum expanding North American investor and trade linkages."

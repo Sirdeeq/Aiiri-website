@@ -5,6 +5,7 @@ import { EditorialImageFrame } from '@/components/ui/EditorialImageFrame';
 import { Reveal } from '@/components/ui/Reveal';
 import { Section } from '@/components/ui/Section';
 import { HOME_CONTENT } from '@/content/home';
+import { editorialImage } from '@/data/editorial-images';
 
 export function AboutPreviewSection() {
   const { about } = HOME_CONTENT;
@@ -15,7 +16,7 @@ export function AboutPreviewSection() {
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
           <Reveal className="lg:col-span-6">
             <EditorialImageFrame
-              src="/images/agriculture/agribusiness-enterprise.jpg"
+              src={editorialImage('aboutPreview')}
               alt="Modern African agro-processing and agricultural value chain operations"
               label="Continental Mandate"
               caption="Bridging enterprise readiness, policy recognition, and global capital."

@@ -3,6 +3,7 @@ import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { Container } from '@/components/ui/Container';
 import { EditorialImageFrame } from '@/components/ui/EditorialImageFrame';
+import { editorialImage } from '@/data/editorial-images';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { Section } from '@/components/ui/Section';
@@ -68,7 +69,7 @@ export default function PartnersPage() {
 
             <div className="lg:col-span-6">
               <EditorialImageFrame
-                src="/images/events/partners-collaboration.jpg"
+                src={editorialImage('partners')}
                 alt="International institutional leaders collaborating on African agricultural transformation"
                 label="Ecosystem Collaboration"
                 caption="Public-private, academic, and capital partnerships across Africa and North America."

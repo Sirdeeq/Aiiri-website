@@ -56,6 +56,28 @@
   }
 }
 
+.prose-cms h2,
+.prose-cms h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  margin: 1.25rem 0 0.5rem;
+}
+
+.prose-cms p {
+  margin: 0.75rem 0;
+  line-height: 1.7;
+}
+
+.prose-cms ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+}
+
+.prose-cms a {
+  color: var(--primary);
+  text-decoration: underline;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

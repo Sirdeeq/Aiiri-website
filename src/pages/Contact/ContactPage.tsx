@@ -7,6 +7,7 @@ import { z } from 'zod';
 import { Button } from '@/components/ui/Button';
 import { Container } from '@/components/ui/Container';
 import { EditorialImageFrame } from '@/components/ui/EditorialImageFrame';
+import { editorialImage } from '@/data/editorial-images';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { Section } from '@/components/ui/Section';
 import { SITE_CONFIG } from '@/config/site';
@@ -104,7 +105,7 @@ export default function ContactPage() {
           <div className="grid items-start gap-12 lg:grid-cols-12">
             <div className="space-y-8 lg:col-span-5">
               <EditorialImageFrame
-                src="/images/events/contact-secretariat.jpg"
+                src={editorialImage('contact')}
                 alt="AAIRI Secretariat and international programme coordination"
                 label="Official Secretariat"
                 caption="Direct communication with AAIRI programme leadership."
@@ -116,12 +117,6 @@ export default function ContactPage() {
                 <h2 className="font-display text-lg font-bold text-fg">
                   Official Programme Contact
                 </h2>
-                <p className="mt-3 text-sm font-semibold text-fg">
-                  {SITE_CONFIG.contact.person}
-                </p>
-                <p className="mt-1 text-xs leading-relaxed text-muted">
-                  {SITE_CONFIG.contact.title}
-                </p>
 
                 <ul className="mt-5 space-y-3 text-sm text-fg">
                   {SITE_CONFIG.contact.emails.map((email) => (

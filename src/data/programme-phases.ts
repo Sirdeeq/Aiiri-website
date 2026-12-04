@@ -7,9 +7,9 @@ export const PROGRAMME_PHASES: ProgrammePhase[] = [
     title: 'Call for Applications',
     shortTitle: 'Applications',
     route: '/applications',
-    timelineLabel: 'Proposed: Dec 2026 – Jan 2027 (to be confirmed)',
+    timelineLabel: 'Dec 2026 – Jan 2027',
     timelineNote:
-      'Concept note lists Dec – Jan 2026 in the summary table; final confirmed dates will be published upon official launch.',
+      'Applications are open for Phase 1 intake.',
     status: 'planned',
     overview:
       'An open, continent-wide call targeting 400 qualified African agribusiness SMEs across agricultural value chains, assessed on bankability, market potential, scalability, and leadership quality.',
@@ -37,7 +37,7 @@ export const PROGRAMME_PHASES: ProgrammePhase[] = [
     title: 'Eight-Week Paid Online Bootcamp',
     shortTitle: 'Online Bootcamp',
     route: '/bootcamp',
-    timelineLabel: 'Proposed: Feb – March 2027 (to be confirmed)',
+    timelineLabel: 'Feb – March 2027',
     status: 'planned',
     overview:
       'A structured virtual capacity-building programme equipping the 400 selected SMEs with business model validation, financial modelling, investor pitch preparation, and export/AGOA readiness.',
@@ -65,7 +65,7 @@ export const PROGRAMME_PHASES: ProgrammePhase[] = [
     title: 'Awards & Recognition Conference',
     shortTitle: 'Awards Conference',
     route: '/awards',
-    timelineLabel: 'Proposed: April 2027 / Q2 2027 (to be confirmed)',
+    timelineLabel: 'April 2027 / Q2 2027',
     status: 'planned',
     overview:
       'A flagship one-to-two-day conference honouring federal and state government officials, impact leaders, and private-sector champions driving African agricultural transformation.',
@@ -94,7 +94,7 @@ export const PROGRAMME_PHASES: ProgrammePhase[] = [
     title: 'Botswana Onsite Bootcamp & Pre-Investors Forum',
     shortTitle: 'Botswana Forum',
     route: '/investors/botswana',
-    timelineLabel: 'Proposed: April 2027 (note: cover page also cites Dec 2026; pending confirmation)',
+    timelineLabel: 'April 2027',
     status: 'planned',
     overview:
       'An intensive one-week onsite programme in Botswana for the top selected SMEs, combining pitch refinement and enterprise exposure visits with structured investor matchmaking.',
@@ -123,7 +123,7 @@ export const PROGRAMME_PHASES: ProgrammePhase[] = [
     title: 'Toronto Follow-Up Investors Forum',
     shortTitle: 'Toronto Forum',
     route: '/investors/toronto',
-    timelineLabel: 'Proposed: June / Q3 2027 (to be confirmed)',
+    timelineLabel: 'June / Q3 2027',
     status: 'planned',
     overview:
       'An international follow-up investor engagement forum in Toronto, Canada designed to expand the North American investor network, showcase programme progress, and support bilateral trade.',

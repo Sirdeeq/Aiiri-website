@@ -6,6 +6,8 @@ import { EditorialImageFrame } from '@/components/ui/EditorialImageFrame';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { Section } from '@/components/ui/Section';
 import { BOOTCAMP_CONTENT, BOOTCAMP_MODULES } from '@/content/bootcamp';
+import { editorialImage } from '@/data/editorial-images';
+import { PricingPlansSection } from '@/components/sections/PricingPlansSection';
 import { usePageMeta } from '@/hooks/usePageMeta';
 
 export default function BootcampPage() {
@@ -29,7 +31,7 @@ export default function BootcampPage() {
           { label: 'Programme', to: '/programme' },
           { label: 'Online Bootcamp' },
         ]}
-        statusLabel="Paid Programme — Fee Details TBA"
+        statusLabel="Paid Programme"
         tone="teal"
       />
 
@@ -48,6 +50,8 @@ export default function BootcampPage() {
           </div>
         </Container>
       </Section>
+
+      <PricingPlansSection />
 
       {/* Interactive 4-Stage Learning Journey */}
       <Section>
@@ -91,7 +95,7 @@ export default function BootcampPage() {
           <div className="mt-10 grid items-center gap-10 lg:grid-cols-12">
             <div className="lg:col-span-6">
               <EditorialImageFrame
-                src={`/images/programmes/${activeModule.id}.jpg`}
+                src={editorialImage(activeModule.id)}
                 alt={activeModule.title}
                 label={activeModule.weeks}
                 caption={activeModule.summary}

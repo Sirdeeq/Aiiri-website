@@ -7,6 +7,7 @@ import { PageHeader } from '@/components/ui/PageHeader';
 import { Section } from '@/components/ui/Section';
 import { AWARDS_CONTENT } from '@/content/awards';
 import { AWARD_CATEGORIES } from '@/data/award-categories';
+import { editorialImage } from '@/data/editorial-images';
 import { usePageMeta } from '@/hooks/usePageMeta';
 
 export default function AwardsPage() {
@@ -78,7 +79,7 @@ export default function AwardsPage() {
 
             <div className="space-y-6 lg:col-span-6">
               <EditorialImageFrame
-                src="/images/events/awards-ceremony.jpg"
+                src={editorialImage(`award-${selected.id}`) ?? editorialImage('awards')}
                 alt={selected.title}
                 label={selected.targetGroup}
                 caption={selected.description}

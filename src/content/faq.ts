@@ -68,7 +68,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     category: 'Fees and payments',
     question: 'Is the Eight-Week Online Bootcamp free or paid?',
     answer:
-      'The concept note identifies Phase 2 as a paid eight-week online bootcamp. The official fee, currency, payment schedule, and refund policy have not yet been published and will be announced once confirmed.',
+      'Phase 2 is a paid eight-week online bootcamp. Published plans, amounts, and the recommended option appear on the Applications and Bootcamp pages once finance releases them. Payment is collected after selection through an official invoice.',
   },
   {
     id: 'awd-1',

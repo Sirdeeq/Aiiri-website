@@ -2,6 +2,7 @@ import { ArrowRight, Info } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { Container } from '@/components/ui/Container';
 import { EditorialImageFrame } from '@/components/ui/EditorialImageFrame';
+import { editorialImage } from '@/data/editorial-images';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { Section } from '@/components/ui/Section';
 import { usePageMeta } from '@/hooks/usePageMeta';
@@ -53,7 +54,7 @@ export default function BotswanaForumPage() {
           { label: 'Investors', to: '/investors' },
           { label: 'Botswana Forum' },
         ]}
-        statusLabel="Proposed Event — Dates Pending Confirmation"
+        statusLabel="April 2027"
       />
 
       {/* Botswana Editorial Context */}
@@ -73,7 +74,7 @@ export default function BotswanaForumPage() {
           <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
             <div className="lg:col-span-6">
               <EditorialImageFrame
-                src="/images/events/botswana-forum.jpg"
+                src={editorialImage('botswana')}
                 alt="Botswana agribusiness landscape and Southern African regional enterprise gateway"
                 label="Host Nation Gateway"
                 caption="Proposed host for the one-week onsite bootcamp and Pre-Investors Forum."

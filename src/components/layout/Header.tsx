@@ -47,7 +47,7 @@ export function Header() {
       ref={navRef}
       className="sticky top-0 z-40 border-b border-border bg-surface/95 backdrop-blur supports-[backdrop-filter]:bg-surface/85"
     >
-      <Container className="flex h-[4.5rem] items-center justify-between gap-4">
+      <Container className="flex h-20 sm:h-24 items-center justify-between gap-4">
         <Link to="/" aria-label="AAIRI Home" className="shrink-0">
           <BrandMark />
         </Link>
@@ -124,11 +124,11 @@ export function Header() {
           })}
         </nav>
 
-        {/* Right Controls */}
-        <div className="hidden items-center gap-3 lg:flex">
-          <ThemeSwitcher />
-          <Button to="/applications" size="sm">
-            Register Interest
+        {/* Right Controls — understated so the AAIRI logo remains the focal point */}
+        <div className="hidden items-center gap-2 lg:flex">
+          <ThemeSwitcher compact />
+          <Button to="/applications" variant="outline" size="sm" className="px-3 py-1.5 text-xs">
+            Register
           </Button>
         </div>
 

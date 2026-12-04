@@ -1,0 +1,155 @@
+import { Link, Navigate, useParams } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { Newspaper } from 'lucide-react';
+import { Container } from '@/components/ui/Container';
+import { EmptyState } from '@/components/ui/EmptyState';
+import { PageHeader } from '@/components/ui/PageHeader';
+import { Section } from '@/components/ui/Section';
+import { usePageMeta } from '@/hooks/usePageMeta';
+import { ApiClientError } from '@/services/api/client';
+import { getMediaBySlug, getMediaPreview, mediaAssetUrl, type PublicMediaItem } from '@/services/media/mediaService';
+
+function formatDate(value: string | null) {
+  if (!value) return '';
+  return new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(value));
+}
+
+export default function MediaDetailPage({ preview = false }: { preview?: boolean }) {
+  const { slug, token } = useParams();
+  const [item, setItem] = useState<PublicMediaItem | null>(null);
+  const [related, setRelated] = useState<PublicMediaItem[]>([]);
+  const [redirectTo, setRedirectTo] = useState<string | null>(null);
+  const [missing, setMissing] = useState(false);
+  const [unavailable, setUnavailable] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    async function load() {
+      try {
+        if (preview && token) {
+          const result = await getMediaPreview(token);
+          if (!cancelled) setItem(result.data.item);
+          return;
+        }
+        if (!slug) return;
+        const result = await getMediaBySlug(slug);
+        if (cancelled) return;
+        if (result.data.redirectTo) {
+          setRedirectTo(result.data.redirectTo);
+          return;
+        }
+        setItem(result.data.item);
+        setRelated(result.data.related || []);
+      } catch (err) {
+        if (cancelled) return;
+        if (err instanceof ApiClientError && err.status === 404) setMissing(true);
+        else setUnavailable(true);
+      }
+    }
+    void load();
+    return () => {
+      cancelled = true;
+    };
+  }, [slug, token, preview]);
+
+  usePageMeta({
+    title: item?.seo?.title || item?.title || (preview ? 'Preview' : 'Media'),
+    description: item?.seo?.description || item?.excerpt || 'Official AAIRI media item.',
+    canonicalPath: item ? `/media/${item.slug}` : '/media',
+  });
+
+  if (redirectTo) return <Navigate to={`/media/${redirectTo}`} replace />;
+
+  if (missing) {
+    return (
+      <Section>
+        <Container>
+          <EmptyState
+            icon={Newspaper}
+            title="This item is not published"
+            description="Drafts and unpublished items are not listed on the public newsroom."
+            ctaLabel="Back to Media"
+            ctaTo="/media"
+          />
+        </Container>
+      </Section>
+    );
+  }
+
+  if (unavailable) {
+    return (
+      <Section>
+        <Container>
+          <EmptyState
+            icon={Newspaper}
+            title="Newsroom is temporarily unavailable"
+            description="Published items could not be loaded. Try again shortly."
+            ctaLabel="Contact communications"
+            ctaTo="/contact?category=Media+enquiry"
+          />
+        </Container>
+      </Section>
+    );
+  }
+
+  if (!item) {
+    return (
+      <Section>
+        <Container>
+          <p className="text-sm text-muted">Loading…</p>
+        </Container>
+      </Section>
+    );
+  }
+
+  const cover = mediaAssetUrl(item.coverUrl);
+  const embed = typeof item.payload?.videoUrl === 'string' ? item.payload.videoUrl : '';
+
+  return (
+    <>
+      <PageHeader
+        eyebrow={preview ? 'Private preview' : item.categoryName || 'Media'}
+        title={item.title}
+        description={item.excerpt || 'Official AAIRI media item.'}
+        breadcrumbs={[{ label: 'Media & Updates', to: '/media' }, { label: item.title }]}
+      />
+      <Section>
+        <Container>
+          {preview ? (
+            <p className="mb-6 rounded-md border border-warning/40 bg-warning/10 px-4 py-2 text-sm">
+              This preview is not indexed and expires. Do not share the link publicly.
+            </p>
+          ) : null}
+          <p className="text-xs font-semibold uppercase tracking-wide text-muted">{formatDate(item.publishedAt)}</p>
+          {cover ? (
+            <img src={cover} alt="" className="mt-6 w-full rounded-lg border border-border object-cover" />
+          ) : null}
+          {embed ? (
+            <div className="mt-6 aspect-video overflow-hidden rounded-lg border border-border">
+              <iframe title={item.title} src={embed} className="h-full w-full" allow="fullscreen" />
+            </div>
+          ) : null}
+          {item.bodyHtml ? (
+            <div className="prose-cms mt-8 max-w-3xl" dangerouslySetInnerHTML={{ __html: item.bodyHtml }} />
+          ) : (
+            <p className="mt-8 text-sm text-muted">This item has no public body copy.</p>
+          )}
+          {related.length > 0 && (
+            <div className="mt-16 border-t border-border pt-8">
+              <h2 className="font-display text-lg font-bold">Related</h2>
+              <ul className="mt-4 grid gap-4 md:grid-cols-3">
+                {related.map((entry) => (
+                  <li key={entry.id}>
+                    <Link to={`/media/${entry.slug}`} className="font-medium hover:text-primary">
+                      {entry.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </Container>
+      </Section>
+    </>
+  );
+}

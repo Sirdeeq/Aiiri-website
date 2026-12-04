@@ -7,6 +7,7 @@ import { Container } from '@/components/ui/Container';
 import { EditorialImageFrame } from '@/components/ui/EditorialImageFrame';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { Section } from '@/components/ui/Section';
+import { editorialImage } from '@/data/editorial-images';
 import { PROGRAMME_PHASES } from '@/data/programme-phases';
 import { usePageMeta } from '@/hooks/usePageMeta';
 
@@ -141,7 +142,7 @@ export default function ProgrammePage() {
 
             <div className="lg:col-span-5">
               <EditorialImageFrame
-                src={`/images/programmes/${activePhase.id}.jpg`}
+                src={editorialImage(activePhase.id)}
                 alt={activePhase.title}
                 label={activePhase.phaseLabel}
                 caption={activePhase.expectedOutcomes[0]}

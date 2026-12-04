@@ -67,7 +67,7 @@ export const BOOTCAMP_CONTENT = {
     },
     {
       label: 'Participation Fee',
-      value: 'Paid programme — fee, schedule, and payment provider to be announced',
+      value: 'Paid programme — published plans appear below once finance releases them',
     },
     {
       label: 'Mentorship & Co-Development',

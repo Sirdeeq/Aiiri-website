@@ -1,0 +1,108 @@
+import { apiRequest, ApiClientError, getApiBaseUrl } from '@/services/api/client';
+
+export interface InvoicePayload {
+  invoice: {
+    invoiceNumber: string;
+    status: string;
+    amountDue: number | string;
+    amountPaid: number | string;
+    currency: string;
+    description: string;
+    applicationReference: string;
+    enterpriseName: string;
+    applicantEmail: string;
+    feeName: string;
+  };
+  methods: {
+    paymentsEnabled: boolean;
+    flutterwave: { enabled: boolean; label: string };
+    bankTransfer: {
+      enabled: boolean;
+      label: string;
+      details: Record<string, string> | null;
+    };
+  };
+}
+
+async function unwrap<T>(request: Promise<{ success: true; data: T }>): Promise<T> {
+  const payload = await request;
+  return payload.data;
+}
+
+export function fetchInvoice(token: string) {
+  return unwrap(apiRequest<InvoicePayload>(`/api/v1/payments/invoices/${token}`));
+}
+
+export function initFlutterwave(token: string) {
+  return unwrap(
+    apiRequest<{ checkoutUrl: string; reference: string }>('/api/v1/payments/flutterwave/initialize', {
+      method: 'POST',
+      body: { token },
+    }),
+  );
+}
+
+export function verifyFlutterwave(transactionId: string, txRef?: string) {
+  return unwrap(
+    apiRequest<{ verified: boolean; status?: string; reference: string }>('/api/v1/payments/flutterwave/verify', {
+      method: 'POST',
+      body: { transactionId, txRef },
+    }),
+  );
+}
+
+export function initBankTransfer(token: string) {
+  return unwrap(
+    apiRequest<{
+      reference: string;
+      bank: Record<string, string> | null;
+      narrationHint: string;
+      invoice: InvoicePayload['invoice'];
+    }>('/api/v1/payments/bank-transfer/initialize', { method: 'POST', body: { token } }),
+  );
+}
+
+export function paymentStatus(reference: string, token: string) {
+  return unwrap(
+    apiRequest<{
+      reference: string;
+      method: string;
+      status: string;
+      invoiceStatus: string;
+      receiptNumber: string | null;
+    }>(`/api/v1/payments/${encodeURIComponent(reference)}/status?token=${encodeURIComponent(token)}`),
+  );
+}
+
+export function paymentReceipt(reference: string, token: string) {
+  return unwrap(
+    apiRequest<{ receipt_number: string; snapshot: Record<string, unknown> }>(
+      `/api/v1/payments/${encodeURIComponent(reference)}/receipt?token=${encodeURIComponent(token)}`,
+    ),
+  );
+}
+
+export async function submitBankProof(form: FormData) {
+  const baseUrl = getApiBaseUrl();
+  if (!baseUrl) {
+    throw new ApiClientError('Backend API URL is not configured (VITE_API_BASE_URL).', 503, 'BACKEND_NOT_CONFIGURED');
+  }
+  const response = await fetch(`${baseUrl}/api/v1/payments/bank-transfer/submit`, {
+    method: 'POST',
+    headers: { Accept: 'application/json' },
+    body: form,
+  });
+  const payload = (await response.json().catch(() => null)) as
+    | { success: true; data: { submitted: boolean; reference: string } }
+    | { success: false; error: { message: string; code: string } }
+    | null;
+  if (!response.ok || !payload || !payload.success) {
+    const error = payload && 'error' in payload ? payload.error : null;
+    throw new ApiClientError(
+      error?.message ?? `Request failed with status ${response.status}`,
+      response.status,
+      error?.code ?? 'REQUEST_FAILED',
+    );
+  }
+  return payload.data;
+}

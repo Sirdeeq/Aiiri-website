@@ -1,5 +1,6 @@
 import { ChevronRight } from 'lucide-react';
 import { motion } from 'motion/react';
+import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { Badge } from './Badge';
 import { Container } from './Container';
@@ -18,6 +19,7 @@ interface PageHeaderProps {
   breadcrumbs: BreadcrumbItem[];
   statusLabel?: string;
   tone?: HeaderTone;
+  actions?: ReactNode;
 }
 
 const HEADER_TONE_CLASSES: Record<HeaderTone, string> = {
@@ -33,6 +35,7 @@ export function PageHeader({
   breadcrumbs,
   statusLabel,
   tone = 'default',
+  actions,
 }: PageHeaderProps) {
   const isContrast = tone === 'contrast' || tone === 'teal';
 
@@ -93,6 +96,7 @@ export function PageHeader({
           >
             {description}
           </p>
+          {actions ? <div className="mt-8 flex flex-wrap items-center gap-3">{actions}</div> : null}
         </motion.div>
       </Container>
     </header>

@@ -12,7 +12,7 @@ export const SITE_CONFIG = {
     title:
       'Founder & CEO, ADESEWA CONCEPT Ltd | President, Agribusiness & Value Chain, WEFA Nigeria | Global Advisor, Global Chambers',
     emails: ['ibeere@aairi.africa', 'adesewaconcept@gmail.com'],
-    phones: ['+234 803 349 8179', '+234 913 078 3287'],
+    phones: ['+234 913 078 3287'],
     website: 'https://www.aairi.africa',
   },
 } as const;

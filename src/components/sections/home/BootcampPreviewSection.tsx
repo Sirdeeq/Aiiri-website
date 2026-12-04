@@ -5,6 +5,7 @@ import { EditorialImageFrame } from '@/components/ui/EditorialImageFrame';
 import { Reveal } from '@/components/ui/Reveal';
 import { Section } from '@/components/ui/Section';
 import { HOME_CONTENT } from '@/content/home';
+import { editorialImage } from '@/data/editorial-images';
 
 export function BootcampPreviewSection() {
   return (
@@ -47,7 +48,7 @@ export function BootcampPreviewSection() {
 
           <Reveal delay={0.08} className="lg:col-span-6">
             <EditorialImageFrame
-              src="/images/programmes/bootcamp-training.jpg"
+              src={editorialImage('bootcamp')}
               alt="Agribusiness founders participating in structured investment-readiness coaching"
               label="Structured Curriculum"
               caption="Four two-week modules from business model validation to AGOA export readiness."

@@ -14,9 +14,14 @@ const TorontoForumPage = lazy(() => import('@/pages/TorontoForum/TorontoForumPag
 const PartnersPage = lazy(() => import('@/pages/Partners/PartnersPage'));
 const SponsorshipPage = lazy(() => import('@/pages/Sponsorship/SponsorshipPage'));
 const MediaPage = lazy(() => import('@/pages/Media/MediaPage'));
+const MediaDetailPage = lazy(() => import('@/pages/Media/MediaDetailPage'));
 const FAQPage = lazy(() => import('@/pages/FAQ/FAQPage'));
 const ContactPage = lazy(() => import('@/pages/Contact/ContactPage'));
 const LegalPage = lazy(() => import('@/pages/Legal/LegalPage'));
+const CheckoutPage = lazy(() => import('@/pages/payments/CheckoutPage'));
+const BankTransferPage = lazy(() => import('@/pages/payments/BankTransferPage'));
+const CallbackPage = lazy(() => import('@/pages/payments/CallbackPage'));
+const PaymentStatusPage = lazy(() => import('@/pages/payments/PaymentStatusPage'));
 const NotFoundPage = lazy(() => import('@/pages/NotFound/NotFoundPage'));
 
 function RouteFallback() {
@@ -44,10 +49,17 @@ export function AppRouter() {
           <Route path="/partners" element={<PartnersPage />} />
           <Route path="/sponsorship" element={<SponsorshipPage />} />
           <Route path="/media" element={<MediaPage />} />
+          <Route path="/blog" element={<MediaPage initialTab="Articles" />} />
+          <Route path="/media/:slug" element={<MediaDetailPage />} />
+          <Route path="/preview/:token" element={<MediaDetailPage preview />} />
           <Route path="/faq" element={<FAQPage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/privacy" element={<LegalPage type="privacy" />} />
           <Route path="/terms" element={<LegalPage type="terms" />} />
+          <Route path="/pay/callback" element={<CallbackPage />} />
+          <Route path="/pay/:token" element={<CheckoutPage />} />
+          <Route path="/pay/:token/bank-transfer" element={<BankTransferPage />} />
+          <Route path="/pay/:token/status/:reference" element={<PaymentStatusPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </Suspense>

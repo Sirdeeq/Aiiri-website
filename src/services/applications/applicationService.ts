@@ -1,9 +1,16 @@
 import { apiRequest } from '@/services/api/client';
 
 export type ApplicationDocumentType =
-  | 'pitch_deck'
+  | 'business_photos'
+  | 'founder_photo'
+  | 'national_id'
   | 'business_registration'
-  | 'financial_summary'
+  | 'pitch_deck'
+  | 'company_profile'
+  | 'financial_statements'
+  | 'product_brochure'
+  | 'website'
+  | 'product_video'
   | 'supporting_document';
 
 export interface UploadUrlRequest {
@@ -22,35 +29,91 @@ export interface UploadUrlResult {
 export interface Phase1ApplicationPayload {
   personalInfo: {
     fullName: string;
-    roleTitle: string;
+    title: string;
+    gender: string;
+    age: string;
+    country: string;
+    region: string;
     email: string;
     phone: string;
-    countryOfResidence: string;
-    inclusiveGroupFlags: string[];
+    highestEducation: string;
+    preferredLanguage: string;
+    ownerStatus: string;
+    ownerRoleOther: string;
+    inclusiveOwnershipLeadership: string;
+  };
+  entrepreneurialStory: {
+    aboutYourself: string;
+    whyStarted: string;
+    problemSolving: string;
+    motivationWhenDifficult: string;
+    challengeOvercome: string;
+    biggestLesson: string;
   };
   businessInfo: {
     enterpriseName: string;
-    countryOfOperation: string;
-    yearsInOperation: number;
-    isLegallyRegistered: boolean;
-    registrationNumber?: string;
-    websiteOrSocial?: string;
-  };
-  valueChain: {
-    primaryValueChain: string;
-    secondaryValueChains: string[];
-  };
-  developmentAndInvestment: {
-    businessStage: string;
+    location: string;
+    yearStarted: string;
+    registrationStatus: string;
+    productsOrServices: string;
+    customers: string[];
+    customersOther: string;
+    customerCountEstimate: string;
+    generatingIncome: string;
     annualRevenueBand: string;
-    scalabilitySummary: string;
-    marketPotentialSummary: string;
-    capitalNeededUsd?: number;
-    readinessNeeds: string[];
+    seekingInvestment: string;
+    investmentUses: string[];
+    investmentUseOther: string;
   };
-  socialAndEnvironmentalImpact: {
-    womenYouthPwdRetireeImpact: string;
-    environmentalSustainability: string;
+  businessHealth: {
+    strengths: string[];
+    strengthsOther: string;
+    helpNeeded: string[];
+    helpNeededOther: string;
+  };
+  vision: {
+    fiveYearGoal: string;
+    biggestObstacle: string;
+    oneChallengeThisYear: string;
+  };
+  resourcesAndPartnerships: {
+    resourcesHave: string[];
+    resourcesHaveOther: string;
+    resourcesNeed: string[];
+    resourcesNeedOther: string;
+    canContribute: string[];
+    canContributeOther: string;
+    interestedInCollaborating: string;
+    partnerTypes: string[];
+    partnerTypesOther: string;
+  };
+  climateAndCommunity: {
+    improveLives: string;
+    protectEnvironment: string;
+    climateSmartPractices: string[];
+    climateSmartOther: string;
+  };
+  growingAcrossAfrica: {
+    soldOutsideCountry: string;
+    exportCountries: string;
+    wantToSellInOtherAfricanCountries: string;
+  };
+  readinessSelfAssessment: {
+    exportReadiness: string;
+    investmentReadiness: string;
+    existingMaterials: string[];
+  };
+  commitment: {
+    whyJoinBootcamp: string;
+    hopeToAchieve: string;
+    attendAllSessions: string;
+    workWithAfricanEntrepreneurs: string;
+    mentoringAndInvestorEngagement: string;
+  };
+  supportingDocumentsInfo: {
+    requiredChecklist: string[];
+    optionalChecklist: string[];
+    websiteOrVideoLink: string;
   };
   supportingDocuments: {
     documentType: ApplicationDocumentType;
@@ -61,14 +124,27 @@ export interface Phase1ApplicationPayload {
     accurateInformationDeclared: true;
     privacyPolicyAccepted: true;
     bootcampFeeAcknowledged: true;
+    declarationFullName: string;
+    declarationEmail: string;
+    declarationWhatsapp: string;
+    declarationSignature: string;
+    declarationDate: string;
+    consentFullName: string;
+    consentEmail: string;
+    consentWhatsapp: string;
+    consentSignature: string;
+    consentDate: string;
   };
   captchaToken?: string;
+  selectedPlanSlug?: string;
 }
 
 export interface Phase1ApplicationResult {
   referenceNumber: string;
   status: 'received';
   submittedAt: string;
+  planName?: string | null;
+  checkoutPath?: string | null;
 }
 
 export interface ApplicationStatusResult {
