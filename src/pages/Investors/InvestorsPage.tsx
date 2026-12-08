@@ -1,4 +1,5 @@
 import { ArrowRight, CheckCircle2, ShieldCheck } from 'lucide-react';
+import { CollapsibleItems } from '@/components/ui/ReadMore';
 import { Button } from '@/components/ui/Button';
 import { Container } from '@/components/ui/Container';
 import { EditorialImageFrame } from '@/components/ui/EditorialImageFrame';
@@ -78,14 +79,20 @@ export default function InvestorsPage() {
                 AAIRI convenes capital providers seeking structured, impact-aligned agricultural
                 deal flow across African value chains:
               </p>
-              <ul className="mt-6 divide-y divide-hairline border-y border-hairline">
-                {TARGET_INVESTORS.map((investor) => (
-                  <li key={investor} className="flex items-center gap-3 py-3 text-sm text-fg">
-                    <CheckCircle2 className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
-                    <span>{investor}</span>
-                  </li>
-                ))}
-              </ul>
+              <div className="mt-6 divide-y divide-hairline border-y border-hairline">
+                <CollapsibleItems
+                  items={TARGET_INVESTORS}
+                  initialCount={4}
+                  as="ul"
+                  expandAt="lg"
+                  renderItem={(investor) => (
+                    <li key={investor} className="flex min-h-11 items-center gap-3 py-3 text-sm text-fg">
+                      <CheckCircle2 className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+                      <span>{investor}</span>
+                    </li>
+                  )}
+                />
+              </div>
 
               <div className="mt-8 flex flex-wrap gap-3">
                 <Button to="/contact?category=Investor+enquiry">
@@ -125,16 +132,21 @@ export default function InvestorsPage() {
             Investment-Readiness Pipeline
           </h2>
 
-          <div className="mt-10 grid divide-y divide-hairline border-y border-hairline md:grid-cols-2 md:divide-x md:divide-y-0 lg:grid-cols-4">
-            {PIPELINE_STAGES.map((stage) => (
-              <div key={stage.step} className="py-7 md:px-6 lg:first:pl-0 lg:last:pr-0">
-                <span className="font-display text-3xl font-extrabold text-primary/40">
-                  {stage.step}
-                </span>
-                <h3 className="mt-3 font-display text-lg font-bold text-fg">{stage.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">{stage.description}</p>
-              </div>
-            ))}
+          <div className="mt-10 divide-y divide-hairline border-y border-hairline md:grid md:grid-cols-2 md:divide-x md:divide-y-0 lg:grid-cols-4">
+            <CollapsibleItems
+              items={PIPELINE_STAGES}
+              initialCount={2}
+              expandAt="md"
+              renderItem={(stage) => (
+                <div key={stage.step} className="py-7 md:px-6 lg:first:pl-0 lg:last:pr-0">
+                  <span className="font-display text-3xl font-extrabold text-primary/40">
+                    {stage.step}
+                  </span>
+                  <h3 className="mt-3 font-display text-lg font-bold text-fg">{stage.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted">{stage.description}</p>
+                </div>
+              )}
+            />
           </div>
 
           <div className="mt-8 flex items-start gap-3 border-l-2 border-primary pl-4 text-xs text-muted">

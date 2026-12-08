@@ -1,5 +1,6 @@
 import { Check } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { CollapsibleItems } from '@/components/ui/ReadMore';
 import { Button } from '@/components/ui/Button';
 import { Container } from '@/components/ui/Container';
 import { listPublishedPlans, type PublicPlan } from '@/services/payments/planService';
@@ -54,14 +55,19 @@ export function PricingPlansSection() {
               <h3 className="font-display text-xl font-bold">{plan.name}</h3>
               {plan.description ? <p className="mt-2 text-sm text-muted">{plan.description}</p> : null}
               <p className="mt-5 font-display text-3xl font-extrabold">{formatMoney(plan.currency, plan.amount)}</p>
-              <ul className="mt-6 flex-1 space-y-2">
-                {plan.features.map((feature) => (
-                  <li key={feature} className="flex items-start gap-2 text-sm">
-                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
-                    <span>{feature}</span>
-                  </li>
-                ))}
-              </ul>
+              <div className="mt-6 flex-1">
+                <CollapsibleItems
+                  items={plan.features}
+                  initialCount={4}
+                  as="ul"
+                  renderItem={(feature) => (
+                    <li key={feature} className="mb-2 flex items-start gap-2 text-sm">
+                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+                      <span>{feature}</span>
+                    </li>
+                  )}
+                />
+              </div>
               <div className="mt-8">
                 <Button
                   to={`/applications?plan=${encodeURIComponent(plan.slug)}#application-form`}

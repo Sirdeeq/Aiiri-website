@@ -5,6 +5,7 @@ import { Container } from '@/components/ui/Container';
 import { EditorialImageFrame } from '@/components/ui/EditorialImageFrame';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { Section } from '@/components/ui/Section';
+import { ClampText, CollapsibleItems } from '@/components/ui/ReadMore';
 import { AWARDS_CONTENT } from '@/content/awards';
 import { AWARD_CATEGORIES } from '@/data/award-categories';
 import { editorialImage } from '@/data/editorial-images';
@@ -93,7 +94,11 @@ export default function AwardsPage() {
                 <h3 className="mt-1 font-display text-2xl font-extrabold text-fg">
                   {selected.title}
                 </h3>
-                <p className="mt-2 text-base leading-relaxed text-muted">{selected.description}</p>
+                <ClampText
+                  text={selected.description}
+                  limit={120}
+                  className="mt-2 text-base leading-relaxed text-muted"
+                />
               </div>
             </div>
           </div>
@@ -109,12 +114,17 @@ export default function AwardsPage() {
                 Target Recipients
               </p>
               <div className="divide-y divide-white/15 border-y border-white/15">
-                {AWARDS_CONTENT.targetRecipients.map((recipient) => (
-                  <div key={recipient.title} className="py-5">
-                    <h3 className="font-display text-lg font-bold">{recipient.title}</h3>
-                    <p className="mt-2 text-sm text-band-contrast-muted">{recipient.description}</p>
-                  </div>
-                ))}
+                <CollapsibleItems
+                  items={AWARDS_CONTENT.targetRecipients}
+                  initialCount={1}
+                  expandAt="lg"
+                  renderItem={(recipient) => (
+                    <div key={recipient.title} className="py-5">
+                      <h3 className="font-display text-lg font-bold">{recipient.title}</h3>
+                      <p className="mt-2 text-sm text-band-contrast-muted">{recipient.description}</p>
+                    </div>
+                  )}
+                />
               </div>
             </div>
 
@@ -122,17 +132,22 @@ export default function AwardsPage() {
               <p className="font-display text-xs font-bold uppercase tracking-[0.2em] text-accent">
                 Planned Conference Activities
               </p>
-              <ul className="mt-6 space-y-3.5">
-                {AWARDS_CONTENT.conferenceActivities.map((activity) => (
-                  <li key={activity} className="flex items-start gap-3 text-sm">
-                    <CheckCircle2
-                      className="mt-0.5 h-4 w-4 shrink-0 text-accent"
-                      aria-hidden="true"
-                    />
-                    <span>{activity}</span>
-                  </li>
-                ))}
-              </ul>
+              <div className="mt-6">
+                <CollapsibleItems
+                  items={AWARDS_CONTENT.conferenceActivities}
+                  initialCount={3}
+                  as="ul"
+                  renderItem={(activity) => (
+                    <li key={activity} className="mb-3.5 flex items-start gap-3 text-sm">
+                      <CheckCircle2
+                        className="mt-0.5 h-4 w-4 shrink-0 text-accent"
+                        aria-hidden="true"
+                      />
+                      <span>{activity}</span>
+                    </li>
+                  )}
+                />
+              </div>
               <p className="mt-6 border-t border-white/15 pt-4 text-xs text-band-contrast-muted">
                 Nomination rules, venue details, speakers, and judging panels will be published only
                 after formal confirmation.

@@ -1,5 +1,6 @@
 import { ArrowRight, CheckCircle2, Info } from 'lucide-react';
 import { useState } from 'react';
+import { CollapsibleItems } from '@/components/ui/ReadMore';
 import { Button } from '@/components/ui/Button';
 import { Container } from '@/components/ui/Container';
 import { EditorialImageFrame } from '@/components/ui/EditorialImageFrame';
@@ -113,17 +114,22 @@ export default function BootcampPage() {
               </h3>
               <p className="mt-3 text-base text-muted">{activeModule.summary}</p>
 
-              <ul className="mt-6 space-y-3 border-y border-hairline py-5">
-                {activeModule.topics.map((topic) => (
-                  <li key={topic} className="flex items-start gap-2.5 text-sm text-fg">
-                    <CheckCircle2
-                      className="mt-0.5 h-4 w-4 shrink-0 text-primary"
-                      aria-hidden="true"
-                    />
-                    <span>{topic}</span>
-                  </li>
-                ))}
-              </ul>
+              <div className="mt-6 border-y border-hairline py-5">
+                <CollapsibleItems
+                  items={activeModule.topics}
+                  initialCount={2}
+                  as="ul"
+                  renderItem={(topic) => (
+                    <li key={topic} className="mb-3 flex items-start gap-2.5 text-sm text-fg">
+                      <CheckCircle2
+                        className="mt-0.5 h-4 w-4 shrink-0 text-primary"
+                        aria-hidden="true"
+                      />
+                      <span>{topic}</span>
+                    </li>
+                  )}
+                />
+              </div>
 
               <div className="mt-6 flex items-start gap-2.5 text-xs text-muted">
                 <Info className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />

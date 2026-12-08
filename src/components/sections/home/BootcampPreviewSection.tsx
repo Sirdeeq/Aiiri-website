@@ -2,6 +2,7 @@ import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { Container } from '@/components/ui/Container';
 import { EditorialImageFrame } from '@/components/ui/EditorialImageFrame';
+import { CollapsibleItems } from '@/components/ui/ReadMore';
 import { Reveal } from '@/components/ui/Reveal';
 import { Section } from '@/components/ui/Section';
 import { HOME_CONTENT } from '@/content/home';
@@ -26,17 +27,23 @@ export function BootcampPreviewSection() {
               be announced).
             </p>
 
-            <ul className="mt-7 grid gap-x-6 gap-y-2.5 border-y border-hairline py-6 sm:grid-cols-2">
-              {HOME_CONTENT.bootcampTopics.map((topic) => (
-                <li key={topic} className="flex items-start gap-2.5 text-sm text-fg">
-                  <CheckCircle2
-                    className="mt-0.5 h-4 w-4 shrink-0 text-primary"
-                    aria-hidden="true"
-                  />
-                  <span>{topic}</span>
-                </li>
-              ))}
-            </ul>
+            <div className="mt-7 border-y border-hairline py-6">
+              <CollapsibleItems
+                items={HOME_CONTENT.bootcampTopics}
+                initialCount={4}
+                expandAt="md"
+                as="ul"
+                renderItem={(topic) => (
+                  <li key={topic} className="flex items-start gap-2.5 py-1.5 text-sm text-fg">
+                    <CheckCircle2
+                      className="mt-0.5 h-4 w-4 shrink-0 text-primary"
+                      aria-hidden="true"
+                    />
+                    <span>{topic}</span>
+                  </li>
+                )}
+              />
+            </div>
 
             <div className="mt-7">
               <Button to="/bootcamp">

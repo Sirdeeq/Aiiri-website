@@ -1,4 +1,5 @@
 import { ArrowRight, CheckCircle2, Info } from 'lucide-react';
+import { CollapsibleItems } from '@/components/ui/ReadMore';
 import { Button } from '@/components/ui/Button';
 import { Container } from '@/components/ui/Container';
 import { EditorialImageFrame } from '@/components/ui/EditorialImageFrame';
@@ -62,17 +63,23 @@ export default function TorontoForumPage() {
               <h2 className="mt-3 text-3xl font-extrabold text-fg">
                 Deepening Transatlantic Capital Connections
               </h2>
-              <ul className="mt-6 divide-y divide-hairline border-y border-hairline">
-                {TORONTO_OBJECTIVES.map((obj) => (
-                  <li key={obj} className="flex items-start gap-3 py-3.5 text-sm text-fg">
-                    <CheckCircle2
-                      className="mt-0.5 h-4 w-4 shrink-0 text-primary"
-                      aria-hidden="true"
-                    />
-                    <span>{obj}</span>
-                  </li>
-                ))}
-              </ul>
+              <div className="mt-6 divide-y divide-hairline border-y border-hairline">
+                <CollapsibleItems
+                  items={TORONTO_OBJECTIVES}
+                  initialCount={3}
+                  as="ul"
+                  expandAt="lg"
+                  renderItem={(obj) => (
+                    <li key={obj} className="flex items-start gap-3 py-3.5 text-sm text-fg">
+                      <CheckCircle2
+                        className="mt-0.5 h-4 w-4 shrink-0 text-primary"
+                        aria-hidden="true"
+                      />
+                      <span>{obj}</span>
+                    </li>
+                  )}
+                />
+              </div>
             </div>
 
             <div className="lg:col-span-6">

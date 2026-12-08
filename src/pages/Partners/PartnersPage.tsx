@@ -1,4 +1,5 @@
 import { ArrowRight, Building2, CheckCircle2 } from 'lucide-react';
+import { CollapsibleItems } from '@/components/ui/ReadMore';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { Container } from '@/components/ui/Container';
@@ -48,14 +49,20 @@ export default function PartnersPage() {
               <h2 className="mt-3 text-3xl font-extrabold text-fg">
                 Partnership Opportunities
               </h2>
-              <ul className="mt-6 divide-y divide-hairline border-y border-hairline">
-                {COLLABORATION_AREAS.map((area) => (
-                  <li key={area} className="flex items-center gap-3 py-3.5 text-sm text-fg">
-                    <CheckCircle2 className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
-                    <span>{area}</span>
-                  </li>
-                ))}
-              </ul>
+              <div className="mt-6 divide-y divide-hairline border-y border-hairline">
+                <CollapsibleItems
+                  items={COLLABORATION_AREAS}
+                  initialCount={3}
+                  as="ul"
+                  expandAt="lg"
+                  renderItem={(area) => (
+                    <li key={area} className="flex min-h-11 items-center gap-3 py-3.5 text-sm text-fg">
+                      <CheckCircle2 className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+                      <span>{area}</span>
+                    </li>
+                  )}
+                />
+              </div>
               <div className="mt-7 flex flex-wrap gap-3">
                 <Button to="/contact?category=Strategic+partnership">
                   Become a Partner

@@ -1,4 +1,5 @@
 import { ArrowDown, Info, ShieldAlert } from 'lucide-react';
+import { CollapsibleItems } from '@/components/ui/ReadMore';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { Container } from '@/components/ui/Container';
@@ -70,13 +71,18 @@ export default function ApplicationsPage() {
           </div>
 
           <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-6 lg:gap-0 lg:divide-x lg:divide-hairline">
-            {REGISTRATION_JOURNEY.map((item) => (
-              <div key={item.step} className="lg:px-5 lg:first:pl-0 lg:last:pr-0">
-                <span className="font-display text-2xl font-extrabold text-primary">{item.step}</span>
-                <h2 className="mt-2 font-display text-sm font-bold text-fg">{item.title}</h2>
-                <p className="mt-1 text-xs text-muted">{item.detail}</p>
-              </div>
-            ))}
+            <CollapsibleItems
+              items={REGISTRATION_JOURNEY}
+              initialCount={3}
+              expandAt="md"
+              renderItem={(item) => (
+                <div key={item.step} className="lg:px-5 lg:first:pl-0 lg:last:pr-0">
+                  <span className="font-display text-2xl font-extrabold text-primary">{item.step}</span>
+                  <h2 className="mt-2 font-display text-sm font-bold text-fg">{item.title}</h2>
+                  <p className="mt-1 text-xs text-muted">{item.detail}</p>
+                </div>
+              )}
+            />
           </div>
         </Container>
       </Section>
@@ -94,16 +100,22 @@ export default function ApplicationsPage() {
               <h2 className="mt-3 text-2xl font-extrabold text-fg sm:text-3xl">
                 Eight Selection Criteria
               </h2>
-              <ul className="mt-6 divide-y divide-hairline border-y border-hairline">
-                {SELECTION_CRITERIA.map((criterion, index) => (
-                  <li key={criterion} className="flex items-center gap-3 py-3 text-sm text-fg">
-                    <span className="font-display text-xs font-bold text-primary">
-                      0{index + 1}
-                    </span>
-                    <span>{criterion}</span>
-                  </li>
-                ))}
-              </ul>
+              <div className="mt-6 divide-y divide-hairline border-y border-hairline">
+                <CollapsibleItems
+                  items={SELECTION_CRITERIA}
+                  initialCount={4}
+                  as="ul"
+                  expandAt="lg"
+                  renderItem={(criterion, index) => (
+                    <li key={criterion} className="flex min-h-11 items-center gap-3 py-3 text-sm text-fg">
+                      <span className="font-display text-xs font-bold text-primary">
+                        0{index + 1}
+                      </span>
+                      <span>{criterion}</span>
+                    </li>
+                  )}
+                />
+              </div>
             </div>
 
             <div className="lg:col-span-6">

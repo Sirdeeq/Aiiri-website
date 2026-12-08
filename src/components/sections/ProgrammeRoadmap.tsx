@@ -2,6 +2,7 @@ import { ArrowRight } from 'lucide-react';
 import { motion } from 'motion/react';
 import { Link } from 'react-router-dom';
 import { Badge } from '@/components/ui/Badge';
+import { ClampText } from '@/components/ui/ReadMore';
 import { PROGRAMME_PHASES } from '@/data/programme-phases';
 
 const PHASE_NUMBERS = ['01', '02', '03A', '03B', '04'] as const;
@@ -100,7 +101,9 @@ export function ProgrammeRoadmap() {
 
             <h3 className="mt-2 font-display text-lg font-bold text-fg">{phase.title}</h3>
             <p className="mt-1 text-xs font-semibold text-accent">{phase.timelineLabel}</p>
-            <p className="mt-2 text-sm text-muted">{phase.overview}</p>
+            <div className="mt-2">
+              <ClampText text={phase.overview} limit={100} className="text-sm text-muted" />
+            </div>
 
             <Link
               to={phase.route}

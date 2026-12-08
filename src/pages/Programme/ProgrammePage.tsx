@@ -1,6 +1,7 @@
 import { ArrowRight, CheckCircle2, Info } from 'lucide-react';
 import { useState } from 'react';
 import { ProgrammeRoadmap } from '@/components/sections/ProgrammeRoadmap';
+import { CollapsibleItems } from '@/components/ui/ReadMore';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { Container } from '@/components/ui/Container';
@@ -63,21 +64,23 @@ export default function ProgrammePage() {
       {/* Interactive Phase Deep-Dive (Tabbed Editorial View) */}
       <Section>
         <Container>
-          <div className="flex flex-wrap gap-2 border-b border-hairline pb-4">
-            {PROGRAMME_PHASES.map((phase) => (
-              <button
-                key={phase.id}
-                type="button"
-                onClick={() => setSelectedId(phase.id)}
-                className={`rounded-lg px-4 py-2 text-xs font-bold transition-colors cursor-pointer ${
-                  activePhase.id === phase.id
-                    ? 'bg-primary text-primary-fg'
-                    : 'border border-border bg-surface text-muted hover:text-fg'
-                }`}
-              >
-                {phase.phaseLabel}: {phase.shortTitle}
-              </button>
-            ))}
+          <div className="-mx-4 overflow-x-auto px-4 pb-4 [scrollbar-width:thin] sm:mx-0 sm:px-0">
+            <div className="flex min-w-max gap-2 border-b border-hairline pb-4 sm:min-w-0 sm:flex-wrap">
+              {PROGRAMME_PHASES.map((phase) => (
+                <button
+                  key={phase.id}
+                  type="button"
+                  onClick={() => setSelectedId(phase.id)}
+                  className={`min-h-11 shrink-0 rounded-lg px-4 py-2 text-xs font-bold transition-colors ${
+                    activePhase.id === phase.id
+                      ? 'bg-primary text-primary-fg'
+                      : 'border border-border bg-surface text-muted hover:text-fg'
+                  }`}
+                >
+                  {phase.phaseLabel}: {phase.shortTitle}
+                </button>
+              ))}
+            </div>
           </div>
 
           <div className="mt-10 grid items-start gap-10 lg:grid-cols-12">
@@ -98,34 +101,44 @@ export default function ProgrammePage() {
                   <h3 className="font-display text-xs font-bold uppercase tracking-wider text-fg">
                     Objectives
                   </h3>
-                  <ul className="mt-3 space-y-2.5 text-sm text-muted">
-                    {activePhase.objectives.map((item) => (
-                      <li key={item} className="flex items-start gap-2">
-                        <CheckCircle2
-                          className="mt-0.5 h-4 w-4 shrink-0 text-primary"
-                          aria-hidden="true"
-                        />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
+                  <div className="mt-3">
+                    <CollapsibleItems
+                      items={activePhase.objectives}
+                      initialCount={2}
+                      as="ul"
+                      renderItem={(item) => (
+                        <li key={item} className="mb-2.5 flex items-start gap-2 text-sm text-muted">
+                          <CheckCircle2
+                            className="mt-0.5 h-4 w-4 shrink-0 text-primary"
+                            aria-hidden="true"
+                          />
+                          <span>{item}</span>
+                        </li>
+                      )}
+                    />
+                  </div>
                 </div>
 
                 <div>
                   <h3 className="font-display text-xs font-bold uppercase tracking-wider text-fg">
                     Key Activities
                   </h3>
-                  <ul className="mt-3 space-y-2.5 text-sm text-muted">
-                    {activePhase.activities.map((item) => (
-                      <li key={item} className="flex items-start gap-2">
-                        <CheckCircle2
-                          className="mt-0.5 h-4 w-4 shrink-0 text-secondary"
-                          aria-hidden="true"
-                        />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
+                  <div className="mt-3">
+                    <CollapsibleItems
+                      items={activePhase.activities}
+                      initialCount={2}
+                      as="ul"
+                      renderItem={(item) => (
+                        <li key={item} className="mb-2.5 flex items-start gap-2 text-sm text-muted">
+                          <CheckCircle2
+                            className="mt-0.5 h-4 w-4 shrink-0 text-secondary"
+                            aria-hidden="true"
+                          />
+                          <span>{item}</span>
+                        </li>
+                      )}
+                    />
+                  </div>
                 </div>
               </div>
 

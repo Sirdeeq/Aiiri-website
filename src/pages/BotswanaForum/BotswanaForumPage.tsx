@@ -1,4 +1,5 @@
 import { ArrowRight, Info } from 'lucide-react';
+import { CollapsibleItems } from '@/components/ui/ReadMore';
 import { Button } from '@/components/ui/Button';
 import { Container } from '@/components/ui/Container';
 import { EditorialImageFrame } from '@/components/ui/EditorialImageFrame';
@@ -138,11 +139,19 @@ export default function BotswanaForumPage() {
                     </span>
                     <h3 className="mt-1 font-display text-xl font-bold text-fg">{block.title}</h3>
                   </div>
-                  <ul className="space-y-2 text-sm text-muted lg:col-span-8">
-                    {block.points.map((point) => (
-                      <li key={point}>• {point}</li>
-                    ))}
-                  </ul>
+                  <div className="lg:col-span-8">
+                    <CollapsibleItems
+                      items={block.points}
+                      initialCount={2}
+                      as="ul"
+                      expandAt="lg"
+                      renderItem={(point) => (
+                        <li key={point} className="mb-2 text-sm text-muted">
+                          • {point}
+                        </li>
+                      )}
+                    />
+                  </div>
                 </div>
               </div>
             ))}

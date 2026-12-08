@@ -2,6 +2,7 @@ import { ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { Container } from '@/components/ui/Container';
 import { EditorialImageFrame } from '@/components/ui/EditorialImageFrame';
+import { CollapsibleItems } from '@/components/ui/ReadMore';
 import { Reveal } from '@/components/ui/Reveal';
 import { AWARD_CATEGORIES } from '@/data/award-categories';
 import { editorialImage } from '@/data/editorial-images';
@@ -25,19 +26,24 @@ export function AwardsPreviewSection() {
             </p>
 
             <div className="mt-8 divide-y divide-white/15 border-y border-white/15">
-              {AWARD_CATEGORIES.map((category, index) => (
-                <div key={category.id} className="flex items-baseline justify-between gap-4 py-3.5">
-                  <div className="flex items-baseline gap-3">
-                    <span className="font-display text-xs font-bold text-accent">
-                      0{index + 1}
+              <CollapsibleItems
+                items={AWARD_CATEGORIES}
+                initialCount={3}
+                expandAt="lg"
+                renderItem={(category, index) => (
+                  <div key={category.id} className="flex min-h-12 items-baseline justify-between gap-4 py-3.5">
+                    <div className="flex min-w-0 items-baseline gap-3">
+                      <span className="font-display text-xs font-bold text-accent">
+                        0{index + 1}
+                      </span>
+                      <span className="font-display text-sm font-bold leading-snug">{category.title}</span>
+                    </div>
+                    <span className="hidden shrink-0 text-xs text-band-contrast-muted lg:inline">
+                      {category.targetGroup}
                     </span>
-                    <span className="font-display text-sm font-bold">{category.title}</span>
                   </div>
-                  <span className="hidden text-xs text-band-contrast-muted sm:inline">
-                    {category.targetGroup}
-                  </span>
-                </div>
-              ))}
+                )}
+              />
             </div>
 
             <div className="mt-8">

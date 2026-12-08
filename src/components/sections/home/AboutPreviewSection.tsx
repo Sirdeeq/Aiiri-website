@@ -2,6 +2,7 @@ import { ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { Container } from '@/components/ui/Container';
 import { EditorialImageFrame } from '@/components/ui/EditorialImageFrame';
+import { ReadMore } from '@/components/ui/ReadMore';
 import { Reveal } from '@/components/ui/Reveal';
 import { Section } from '@/components/ui/Section';
 import { HOME_CONTENT } from '@/content/home';
@@ -32,12 +33,17 @@ export function AboutPreviewSection() {
             <h2 className="text-3xl font-extrabold leading-tight tracking-tight text-fg sm:text-4xl">
               {about.headline}
             </h2>
-            <p className="max-w-prose text-base leading-relaxed text-muted">
-              {about.paragraphs[0]}
-            </p>
-            <p className="max-w-prose text-base leading-relaxed text-muted">
-              {about.paragraphs[1]}
-            </p>
+            <ReadMore
+              preview={
+                <p className="max-w-prose text-base leading-relaxed text-muted">
+                  {about.paragraphs[0]}
+                </p>
+              }
+            >
+              <p className="max-w-prose text-base leading-relaxed text-muted">
+                {about.paragraphs[1]}
+              </p>
+            </ReadMore>
             <div className="pt-2">
               <Button to={about.cta.to} variant="outline">
                 {about.cta.label}

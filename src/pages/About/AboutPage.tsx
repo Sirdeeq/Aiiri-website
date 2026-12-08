@@ -6,6 +6,7 @@ import { Container } from '@/components/ui/Container';
 import { EditorialImageFrame } from '@/components/ui/EditorialImageFrame';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { Section } from '@/components/ui/Section';
+import { CollapsibleItems, ReadMore } from '@/components/ui/ReadMore';
 import { ABOUT_CONTENT } from '@/content/about';
 import { editorialImage } from '@/data/editorial-images';
 import { usePageMeta } from '@/hooks/usePageMeta';
@@ -53,11 +54,21 @@ export default function AboutPage() {
               <h2 className="text-2xl font-extrabold tracking-tight text-fg sm:text-3xl">
                 Closing the Twin Gaps in African Agribusiness.
               </h2>
-              {ABOUT_CONTENT.context.map((paragraph) => (
-                <p key={paragraph} className="max-w-prose text-base leading-relaxed text-muted">
-                  {paragraph}
-                </p>
-              ))}
+              <ReadMore
+                preview={
+                  <p className="max-w-prose text-base leading-relaxed text-muted">
+                    {ABOUT_CONTENT.context[0]}
+                  </p>
+                }
+              >
+                <div className="space-y-4">
+                  {ABOUT_CONTENT.context.slice(1).map((paragraph) => (
+                    <p key={paragraph} className="max-w-prose text-base leading-relaxed text-muted">
+                      {paragraph}
+                    </p>
+                  ))}
+                </div>
+              </ReadMore>
             </div>
           </div>
         </Container>
@@ -75,16 +86,21 @@ export default function AboutPage() {
             </h2>
           </div>
 
-          <div className="mt-10 grid divide-y divide-hairline border-y border-hairline md:grid-cols-2 md:divide-x md:divide-y-0 lg:grid-cols-4">
-            {ABOUT_CONTENT.primaryObjectives.map((obj, index) => (
-              <div key={obj.title} className="py-7 md:px-6 lg:first:pl-0 lg:last:pr-0">
-                <span className="font-display text-3xl font-extrabold text-primary/40">
-                  0{index + 1}
-                </span>
-                <h3 className="mt-3 font-display text-lg font-bold text-fg">{obj.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">{obj.text}</p>
-              </div>
-            ))}
+          <div className="mt-10 divide-y divide-hairline border-y border-hairline md:grid md:grid-cols-2 md:divide-x md:divide-y-0 lg:grid-cols-4">
+            <CollapsibleItems
+              items={ABOUT_CONTENT.primaryObjectives}
+              initialCount={2}
+              expandAt="md"
+              renderItem={(obj, index) => (
+                <div key={obj.title} className="py-7 md:px-6 lg:first:pl-0 lg:last:pr-0">
+                  <span className="font-display text-3xl font-extrabold text-primary/40">
+                    0{index + 1}
+                  </span>
+                  <h3 className="mt-3 font-display text-lg font-bold text-fg">{obj.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted">{obj.text}</p>
+                </div>
+              )}
+            />
           </div>
 
           <div className="mt-10 grid gap-6 lg:grid-cols-12">
@@ -94,16 +110,22 @@ export default function AboutPage() {
                 Supporting long-term institutional capacity, replication, and inclusive empowerment.
               </p>
             </div>
-            <ul className="grid gap-4 sm:grid-cols-2 lg:col-span-8">
-              {ABOUT_CONTENT.secondaryObjectives.map((item) => (
-                <li
-                  key={item}
-                  className="flex items-start gap-2.5 border-l-2 border-primary/40 pl-4 text-sm text-muted"
-                >
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
+            <div className="lg:col-span-8">
+              <CollapsibleItems
+                items={ABOUT_CONTENT.secondaryObjectives}
+                initialCount={2}
+                expandAt="md"
+                as="ul"
+                renderItem={(item) => (
+                  <li
+                    key={item}
+                    className="mb-4 border-l-2 border-primary/40 pl-4 text-sm text-muted"
+                  >
+                    {item}
+                  </li>
+                )}
+              />
+            </div>
           </div>
         </Container>
       </Section>
@@ -191,15 +213,20 @@ export default function AboutPage() {
             </div>
 
             <div className="divide-y divide-hairline border-y border-hairline lg:col-span-7">
-              {ABOUT_CONTENT.initiator.reportedActivities.map((activity) => (
-                <div key={activity} className="flex items-start gap-3 py-4 text-sm text-fg">
-                  <CheckCircle2
-                    className="mt-0.5 h-4 w-4 shrink-0 text-primary"
-                    aria-hidden="true"
-                  />
-                  <span>{activity}</span>
-                </div>
-              ))}
+              <CollapsibleItems
+                items={ABOUT_CONTENT.initiator.reportedActivities}
+                initialCount={2}
+                expandAt="md"
+                renderItem={(activity) => (
+                  <div key={activity} className="flex items-start gap-3 py-4 text-sm text-fg">
+                    <CheckCircle2
+                      className="mt-0.5 h-4 w-4 shrink-0 text-primary"
+                      aria-hidden="true"
+                    />
+                    <span>{activity}</span>
+                  </div>
+                )}
+              />
             </div>
           </div>
         </Container>
