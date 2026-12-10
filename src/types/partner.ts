@@ -14,12 +14,14 @@ export type PartnershipStatus =
 
 export interface PartnerProfile {
   address?: string;
-  training: string;
-  consulting: string;
-  success: string;
-  skills: string;
-  awards: string;
-  education: string;
+  phone?: string;
+  training?: string;
+  consulting?: string;
+  success?: string;
+  skills?: string;
+  awards?: string;
+  education?: string;
+  summary?: string;
 }
 
 export interface PartnerItem {
@@ -30,6 +32,7 @@ export interface PartnerItem {
   description: string;
   website?: string;
   logoPath?: string;
+  photoPath?: string;
   status: PartnershipStatus;
   publicationApproved: boolean;
   profile?: PartnerProfile;

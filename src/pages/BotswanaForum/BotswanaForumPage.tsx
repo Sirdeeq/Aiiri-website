@@ -101,8 +101,8 @@ export default function BotswanaForumPage() {
                   Register Investor Interest
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Button>
-                <Button to="/investors/toronto" variant="outline">
-                  Toronto Follow-Up Forum
+                <Button to="/investors/canada" variant="outline">
+                  Canada Follow-Up Forum
                 </Button>
               </div>
             </div>

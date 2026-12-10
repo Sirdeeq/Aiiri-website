@@ -36,4 +36,11 @@ export const AWARD_CATEGORIES: AwardCategory[] = [
       'Honouring champions building pathways for young African entrepreneurs, agri-tech founders, and skilled agribusiness professionals.',
     targetGroup: 'Ecosystem Builders & Youth Advocates',
   },
+  {
+    id: 'and-more',
+    title: 'And more',
+    description:
+      'Further recognition categories will be published as the awards programme is confirmed.',
+    targetGroup: 'Additional champions across the ecosystem',
+  },
 ];

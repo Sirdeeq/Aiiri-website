@@ -6,9 +6,10 @@ export const SITE_CONFIG = {
   supportingMessage:
     'Connecting African agribusiness SMEs with global capital and recognising leaders who champion agricultural transformation.',
   initiator: 'Adesewa Concept Ltd (ACL)',
+  initiatorWebsite: import.meta.env.VITE_ACL_SITE_URL || 'http://localhost:5174',
   applicationStatus: 'interest' as const, // 'interest' | 'open' | 'closed'
   contact: {
-    person: 'Princess Adesola O. Debbie Daramola',
+    person: '',
     title:
       'Founder & CEO, ADESEWA CONCEPT Ltd | President, Agribusiness & Value Chain, WEFA Nigeria | Global Advisor, Global Chambers',
     emails: ['ibeere@aairi.africa', 'adesewaconcept@gmail.com'],

@@ -67,12 +67,12 @@ export const BOOTCAMP_CONTENT = {
     },
     {
       label: 'Participation Fee',
-      value: 'Paid programme — published plans appear below once finance releases them',
+      value:
+        'The amount each selected participant pays. Published plans and the current fee appear below once finance releases amounts and deadline dates (8:00 pm on each deadline).',
     },
     {
       label: 'Mentorship & Co-Development',
-      value:
-        'Planned co-development with Morrison Group and tentative academic partners (Penn State University, SoongHill University)',
+      value: 'Penn State University (UPenn), Lincoln University, and others',
     },
   ],
 } as const;

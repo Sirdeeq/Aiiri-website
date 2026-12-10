@@ -26,7 +26,7 @@ const HUBS = [
     x: 470,
     y: 72,
     color: 'var(--accent)',
-    label: 'Toronto, Canada',
+    label: 'Canada',
     labelY: 50,
   },
 ];
@@ -85,7 +85,7 @@ export function CorridorMap() {
             viewBox="0 0 600 280"
             className="h-auto w-full"
             role="img"
-            aria-label="Proposed Pennsylvania, Botswana, and Toronto investment corridor"
+            aria-label="Proposed Pennsylvania, Botswana, and Canada investment corridor"
           >
             <defs>
               <filter id={`${layoutGroup}-glow`} x="-40%" y="-40%" width="180%" height="180%">

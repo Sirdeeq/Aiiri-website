@@ -8,6 +8,7 @@ import { PageHeader } from '@/components/ui/PageHeader';
 import { Section } from '@/components/ui/Section';
 import { CollapsibleItems, ReadMore } from '@/components/ui/ReadMore';
 import { ABOUT_CONTENT } from '@/content/about';
+import { PARTNERS } from '@/data/partners';
 import { editorialImage } from '@/data/editorial-images';
 import { usePageMeta } from '@/hooks/usePageMeta';
 
@@ -185,6 +186,102 @@ export default function AboutPage() {
                 </p>
               )}
             </div>
+          </div>
+        </Container>
+      </Section>
+
+      <Section tone="surface">
+        <Container>
+          <p className="font-display text-xs font-bold uppercase tracking-[0.2em] text-primary">
+            Partner Profiles
+          </p>
+          <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-fg sm:text-4xl">
+            Brainstorm, ACVC, Morrison Group, and Admin Director Adedoyin Raymond.
+          </h2>
+          <div className="mt-10 grid gap-6 lg:grid-cols-2">
+            {ABOUT_CONTENT.featuredPartnerIds.map((id) => {
+              const partner = PARTNERS.find((item) => item.id === id);
+              if (!partner) return null;
+              return (
+                <article
+                  key={partner.id}
+                  className="rounded-xl border border-hairline bg-bg p-6"
+                >
+                  {partner.photoPath ? (
+                    <div className="mb-4">
+                      <img
+                        src={partner.photoPath}
+                        alt={partner.name}
+                        className="h-20 w-20 rounded-full object-cover object-center"
+                      />
+                    </div>
+                  ) : partner.logoPath ? (
+                    <div className="mb-4 flex h-16 items-center">
+                      <img
+                        src={partner.logoPath}
+                        alt={partner.name}
+                        className="max-h-14 w-auto object-contain"
+                      />
+                    </div>
+                  ) : null}
+                  <p className="text-xs font-bold uppercase tracking-wider text-primary">
+                    {partner.role}
+                  </p>
+                  <h3 className="mt-2 font-display text-xl font-bold text-fg">{partner.name}</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-muted">
+                    {partner.profile?.summary || partner.description}
+                  </p>
+                  {partner.profile?.phone ? (
+                    <p className="mt-3 text-xs text-muted">
+                      <strong className="text-fg">Phone:</strong>{' '}
+                      <a href={`tel:${partner.profile.phone.replace(/\s+/g, '')}`} className="hover:text-primary">
+                        {partner.profile.phone}
+                      </a>
+                    </p>
+                  ) : null}
+                  {partner.profile?.address ? (
+                    <p className="mt-3 text-xs text-muted">
+                      <strong className="text-fg">Address:</strong> {partner.profile.address}
+                    </p>
+                  ) : null}
+                  {partner.profile?.training ? (
+                    <p className="mt-2 text-xs text-muted">
+                      <strong className="text-fg">Training:</strong> {partner.profile.training}
+                    </p>
+                  ) : null}
+                  {partner.profile?.consulting ? (
+                    <p className="mt-2 text-xs text-muted">
+                      <strong className="text-fg">Consulting:</strong> {partner.profile.consulting}
+                    </p>
+                  ) : null}
+                  {partner.profile?.success ? (
+                    <ReadMore
+                      preview={
+                        <p className="mt-2 text-xs text-muted">
+                          {partner.profile.success.slice(0, 140)}…
+                        </p>
+                      }
+                    >
+                      <div className="space-y-2 text-xs text-muted">
+                        <p>{partner.profile.success}</p>
+                        {partner.profile.skills ? <p>{partner.profile.skills}</p> : null}
+                        {partner.profile.awards ? (
+                          <p>
+                            <strong className="text-fg">Awards:</strong> {partner.profile.awards}
+                          </p>
+                        ) : null}
+                        {partner.profile.education ? (
+                          <p>
+                            <strong className="text-fg">Education:</strong>{' '}
+                            {partner.profile.education}
+                          </p>
+                        ) : null}
+                      </div>
+                    </ReadMore>
+                  ) : null}
+                </article>
+              );
+            })}
           </div>
         </Container>
       </Section>

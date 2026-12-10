@@ -16,7 +16,15 @@ export function Footer() {
             <p className="text-sm font-semibold text-fg">{SITE_CONFIG.positioning}</p>
             <p className="text-xs leading-relaxed text-muted">{SITE_CONFIG.supportingMessage}</p>
             <p className="text-xs text-muted">
-              Initiated by <strong className="text-fg">{SITE_CONFIG.initiator}</strong>
+              Initiated by{' '}
+              <a
+                href={SITE_CONFIG.initiatorWebsite}
+                className="font-semibold text-fg hover:text-primary hover:underline"
+                target="_blank"
+                rel="noreferrer"
+              >
+                {SITE_CONFIG.initiator}
+              </a>
             </p>
           </div>
 
@@ -71,8 +79,8 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link to="/investors/toronto" className="hover:text-primary">
-                  Toronto Forum
+                <Link to="/investors/canada" className="hover:text-primary">
+                  Canada Forum
                 </Link>
               </li>
               <li>
@@ -103,7 +111,6 @@ export function Footer() {
             <h2 className="font-display text-sm font-bold uppercase tracking-wider text-fg">
               Contact
             </h2>
-            <p className="text-xs font-semibold text-fg">{SITE_CONFIG.contact.person}</p>
             <ul className="space-y-2 text-xs text-muted">
               {SITE_CONFIG.contact.emails.map((email) => (
                 <li key={email} className="flex items-center gap-2">
@@ -129,9 +136,8 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Draft Disclaimer */}
         <div className="mt-10 rounded-lg border border-border bg-surface-elevated p-4 text-xs leading-relaxed text-muted">
-          <strong className="text-fg">Programme Governance Notice (Draft Disclaimer):</strong>{' '}
+          <strong className="text-fg">Programme Governance Notice:</strong>{' '}
           Participation in AAIRI training, bootcamps, or investor forums does not guarantee funding,
           capital commitments, visa approval, or deal completion. Programme targets, schedules, and
           tentative partnerships remain subject to formal confirmation.
@@ -139,19 +145,43 @@ export function Footer() {
 
         {/* Bottom Bar */}
         <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-6 text-xs text-muted">
-          <p>
-            &copy; {new Date().getFullYear()} {SITE_CONFIG.shortName} — Initiated by{' '}
-            {SITE_CONFIG.initiator}. All rights reserved.
+          <p className="flex flex-wrap items-center gap-3">
+            <span>
+              &copy; {new Date().getFullYear()} {SITE_CONFIG.shortName} — Initiated by{' '}
+              <a
+                href={SITE_CONFIG.initiatorWebsite}
+                className="font-semibold text-fg hover:text-primary hover:underline"
+                target="_blank"
+                rel="noreferrer"
+              >
+                {SITE_CONFIG.initiator}
+              </a>
+              .
+            </span>
+            <a
+              href={SITE_CONFIG.initiatorWebsite}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Adesewa Concept Ltd website"
+              className="inline-flex items-center"
+            >
+              <img
+                src="/branding/acl-logo-primary.png"
+                alt="Adesewa Concept Ltd"
+                className="h-8 w-auto object-contain"
+              />
+            </a>
+            <span>All rights reserved.</span>
           </p>
           <div className="flex flex-wrap items-center gap-5">
             <Link to="/contact" className="hover:text-primary">
               Contact
             </Link>
             <Link to="/privacy" className="hover:text-primary">
-              Privacy Policy (Draft)
+              Privacy Policy
             </Link>
             <Link to="/terms" className="hover:text-primary">
-              Terms (Draft)
+              Terms
             </Link>
           </div>
         </div>

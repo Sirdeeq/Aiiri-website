@@ -120,13 +120,13 @@ export const PROGRAMME_PHASES: ProgrammePhase[] = [
   {
     id: 'phase-4',
     phaseLabel: 'Phase 4',
-    title: 'Toronto Follow-Up Investors Forum',
-    shortTitle: 'Toronto Forum',
-    route: '/investors/toronto',
+    title: 'Canada Follow-Up Investors Forum',
+    shortTitle: 'Canada Forum',
+    route: '/investors/canada',
     timelineLabel: 'June / Q3 2027',
     status: 'planned',
     overview:
-      'An international follow-up investor engagement forum in Toronto, Canada designed to expand the North American investor network, showcase programme progress, and support bilateral trade.',
+      'An international follow-up investor engagement forum in Canada designed to expand the North American investor network, showcase programme progress, and support bilateral trade.',
     objectives: [
       'Expand AAIRI’s North American and international investor pipeline.',
       'Showcase Botswana Forum outcomes and investment-ready African agribusinesses.',
@@ -143,7 +143,7 @@ export const PROGRAMME_PHASES: ProgrammePhase[] = [
       'Expanded North American investor network for African agricultural value chains.',
       'Documented framework for multi-year pan-African programme replication.',
     ],
-    ctaLabel: 'Explore Toronto Forum',
-    ctaRoute: '/investors/toronto',
+    ctaLabel: 'Explore Canada Forum',
+    ctaRoute: '/investors/canada',
   },
 ];

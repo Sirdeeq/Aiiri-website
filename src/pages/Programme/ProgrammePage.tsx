@@ -16,7 +16,7 @@ export default function ProgrammePage() {
   usePageMeta({
     title: 'Programme Overview',
     description:
-      'Explore AAIRI’s four sequential phases and five components from the continent-wide Call for Applications to the Botswana and Toronto Investor Forums.',
+      'Explore AAIRI’s four sequential phases and five components from the continent-wide Call for Applications to the Botswana and Canada Investor Forums.',
     canonicalPath: '/programme',
   });
 

@@ -25,21 +25,21 @@ const INTENDED_PARTICIPANTS = [
 
 export default function TorontoForumPage() {
   usePageMeta({
-    title: 'Toronto Investors Forum',
+    title: 'Canada Investors Forum',
     description:
-      'Explore Phase 4: the proposed Toronto Follow-Up Investors Forum expanding North American capital connections for African agribusinesses.',
-    canonicalPath: '/investors/toronto',
+      'Explore Phase 4: the proposed Canada Follow-Up Investors Forum expanding North American capital connections for African agribusinesses.',
+    canonicalPath: '/investors/canada',
   });
 
   return (
     <>
       <PageHeader
-        eyebrow="Phase 04 — Toronto, Canada"
+        eyebrow="Phase 04 — Canada"
         title="Expanding African Agribusiness Opportunities Across Global Markets."
-        description="Toronto is the proposed North American host city for AAIRI’s follow-up investor engagement forum (proposed June / Q3 2027, subject to confirmation)."
+        description="Canada is the proposed North American host for AAIRI’s follow-up investor engagement forum (proposed June / Q3 2027, subject to confirmation)."
         breadcrumbs={[
           { label: 'Investors', to: '/investors' },
-          { label: 'Toronto Forum' },
+          { label: 'Canada Forum' },
         ]}
         statusLabel="Proposed Event — Dates & Venue TBA"
         tone="teal"
@@ -85,7 +85,7 @@ export default function TorontoForumPage() {
             <div className="lg:col-span-6">
               <EditorialImageFrame
                 src={editorialImage('toronto')}
-                alt="Toronto international financial district and North American investor conference setting"
+                alt="Canada international financial district and North American investor conference setting"
                 label="North American Capital Hub"
                 caption="Proposed follow-up forum expanding North American investor and trade linkages."
                 aspect="4/3"
@@ -104,7 +104,7 @@ export default function TorontoForumPage() {
                 Intended Participants
               </p>
               <h2 className="mt-3 text-2xl font-extrabold text-fg sm:text-3xl">
-                Who Will Convene in Toronto
+                Who Will Convene in Canada
               </h2>
               <div className="mt-6 flex flex-wrap gap-3">
                 <Button to="/contact?category=Investor+enquiry">

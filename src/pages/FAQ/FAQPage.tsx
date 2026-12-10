@@ -13,7 +13,7 @@ export default function FAQPage() {
   usePageMeta({
     title: 'Frequently Asked Questions',
     description:
-      'Find source-verified answers on AAIRI applications, eligibility, the eight-week online bootcamp, fees, awards, and the Botswana and Toronto forums.',
+      'Find source-verified answers on AAIRI applications, eligibility, the eight-week online bootcamp, fees, awards, and the Botswana and Canada forums.',
     canonicalPath: '/faq',
   });
 

@@ -217,7 +217,7 @@ export default function SponsorshipPage() {
                             <option value="Botswana Pre-Investors Forum">
                               Botswana Pre-Investors Forum
                             </option>
-                            <option value="Toronto Follow-Up Forum">Toronto Follow-Up Forum</option>
+                            <option value="Toronto Follow-Up Forum">Canada Follow-Up Forum</option>
                           </select>
                           {errors.focusArea && (
                             <p className="mt-1 text-xs text-error">{errors.focusArea.message}</p>

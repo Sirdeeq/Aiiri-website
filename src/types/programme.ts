@@ -55,6 +55,6 @@ export type FaqCategory =
   | 'Fees and payments'
   | 'Awards and recognition'
   | 'Botswana forum'
-  | 'Toronto forum'
+  | 'Canada forum'
   | 'Investors'
   | 'Sponsorship and partnerships';

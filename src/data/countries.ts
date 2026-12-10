@@ -33,7 +33,7 @@ export const CORRIDOR_NODES = [
   {
     id: 'toronto',
     region: 'North America — Canada',
-    location: 'Toronto, Canada',
+    location: 'Canada',
     role: 'Proposed host of the Follow-Up Investors Forum to expand North American and global impact-capital networks.',
     note: 'Venue and dates subject to confirmation; AAIRI does not operate a physical office here.',
   },

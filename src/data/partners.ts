@@ -38,19 +38,19 @@ export const PARTNERS: PartnerItem[] = [
   },
   {
     id: 'penn-state',
-    name: 'Penn State University',
+    name: 'Penn State University (UPenn)',
     role: 'Training curriculum development, technical mentorship, and agricultural research support',
     category: 'Academic and research institutions',
-    description: 'Listed as tentative academic partner in the concept note (cover page also notes UPENN).',
+    description: 'Academic partner for curriculum, mentorship, and agricultural research support.',
     status: 'Tentative',
     publicationApproved: false,
   },
   {
-    id: 'soonghill',
-    name: 'SoongHill University',
-    role: 'Training curriculum development, technical mentorship, and agricultural research support',
+    id: 'lincoln-university',
+    name: 'Lincoln University',
+    role: 'Academic partnership for agribusiness training and research collaboration',
     category: 'Academic and research institutions',
-    description: 'Listed as tentative academic partner in the concept note.',
+    description: 'Academic partner listed alongside Penn State University (UPenn).',
     status: 'Tentative',
     publicationApproved: false,
   },
@@ -101,6 +101,24 @@ export const PARTNERS: PartnerItem[] = [
     publicationApproved: false,
   },
   {
+    id: 'acvc',
+    name: 'ACVC',
+    role: 'Agribusiness and Value Chain Community — learning, clusters, and member engagement',
+    category: 'International networks',
+    description:
+      'ACVC (Agribusiness and Value Chain Community) is ACL’s ongoing platform for agribusiness owner engagement, learning, and opportunity sharing across African value chains.',
+    status: 'Confirmed',
+    publicationApproved: true,
+    profile: {
+      summary:
+        'The Agribusiness and Value Chain Community connects 2,000+ agribusiness owners through value-chain clusters, learning programmes, and state-level networks. It sits alongside the annual AVC Summit as ACL’s continuing relationship with farmers and enterprises beyond individual events.',
+      training:
+        'Value-chain learning, member engagement, and practical agribusiness knowledge sharing.',
+      consulting:
+        'Cluster organisation around commodities such as grains, tubers, poultry, aquaculture, and horticulture.',
+    },
+  },
+  {
     id: 'morrison-group',
     name: 'Morrison Group LLC',
     role: 'Training, Business Consulting & U.S.–Africa Trade Collaborator',
@@ -131,10 +149,33 @@ export const PARTNERS: PartnerItem[] = [
     name: 'Brainstorm IT Solutions Ltd',
     role: 'Digital platform and technology partner',
     category: 'Technical collaborators',
-    description: 'Digital infrastructure and programme technology collaborator.',
+    description:
+      'Brainstorm IT Solutions serves as the technology and digital systems partner, engineering the web architecture, registries, and platform solutions that power AAIRI and the AVC agribusiness ecosystem.',
     logoPath: '/branding/partners/brainstorm-it-solutions.png',
     status: 'Confirmed',
     publicationApproved: true,
+    profile: {
+      summary:
+        'Brainstorm IT Solutions Ltd (RC 827030) builds and maintains the digital infrastructure for Adesewa Concept Ltd and AAIRI, including enterprise web architecture, secure registries, and programme platforms.',
+      training: 'Digital platform enablement and programme technology support.',
+      consulting: 'Secure enterprise technology deployment for agribusiness programmes.',
+    },
+  },
+  {
+    id: 'admin-director',
+    name: 'Adedoyin Raymond',
+    role: 'Admin Director, AVC Summit',
+    category: 'Media partners',
+    description:
+      'Adedoyin Raymond is Admin Director for the AVC Summit, supporting AAIRI programme administration, partner coordination, and secretariat operations.',
+    photoPath: '/images/leadership/adedoyin-raymond.jpg',
+    status: 'Confirmed',
+    publicationApproved: false,
+    profile: {
+      summary:
+        'Adedoyin Raymond is Admin Director for the AVC Summit. She supports AAIRI delivery through programme administration, partner coordination, communications, and day-to-day secretariat operations.',
+      phone: '+234 803 492 3516',
+    },
   },
   {
     id: 'naldccam',

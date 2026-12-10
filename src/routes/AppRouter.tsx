@@ -46,6 +46,7 @@ export function AppRouter() {
           <Route path="/investors" element={<InvestorsPage />} />
           <Route path="/investors/botswana" element={<BotswanaForumPage />} />
           <Route path="/investors/toronto" element={<TorontoForumPage />} />
+          <Route path="/investors/canada" element={<TorontoForumPage />} />
           <Route path="/partners" element={<PartnersPage />} />
           <Route path="/sponsorship" element={<SponsorshipPage />} />
           <Route path="/media" element={<MediaPage />} />

@@ -21,7 +21,7 @@ export const HOME_CONTENT = {
     {
       value: '2 Forums',
       label: 'International Investor Forums',
-      note: 'Planned in Botswana & Toronto',
+      note: 'Planned in Botswana & Canada',
     },
     {
       value: '1 Week',

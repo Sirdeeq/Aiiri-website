@@ -11,7 +11,7 @@ interface LegalPageProps {
 
 export default function LegalPage({ type }: LegalPageProps) {
   const isPrivacy = type === 'privacy';
-  const title = isPrivacy ? 'Privacy Policy (Draft)' : 'Terms of Use (Draft)';
+  const title = isPrivacy ? 'Privacy Policy' : 'Terms of Use';
 
   usePageMeta({
     title,

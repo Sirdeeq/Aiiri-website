@@ -141,15 +141,28 @@ export default function PartnersPage() {
                             View Partner Profile &amp; Credentials
                           </summary>
                           <div className="mt-2.5 space-y-2 text-xs leading-relaxed text-muted">
+                            {partner.profile.summary && <p>{partner.profile.summary}</p>}
                             {partner.profile.address && (
                               <p><strong className="text-fg">Address:</strong> {partner.profile.address}</p>
                             )}
-                            <p><strong className="text-fg">Training:</strong> {partner.profile.training}</p>
-                            <p><strong className="text-fg">Consulting:</strong> {partner.profile.consulting}</p>
-                            <p><strong className="text-fg">Success:</strong> {partner.profile.success}</p>
-                            <p><strong className="text-fg">Skills &amp; Speaking:</strong> {partner.profile.skills}</p>
-                            <p><strong className="text-fg">Awards:</strong> {partner.profile.awards}</p>
-                            <p><strong className="text-fg">Education:</strong> {partner.profile.education}</p>
+                            {partner.profile.training && (
+                              <p><strong className="text-fg">Training:</strong> {partner.profile.training}</p>
+                            )}
+                            {partner.profile.consulting && (
+                              <p><strong className="text-fg">Consulting:</strong> {partner.profile.consulting}</p>
+                            )}
+                            {partner.profile.success && (
+                              <p><strong className="text-fg">Success:</strong> {partner.profile.success}</p>
+                            )}
+                            {partner.profile.skills && (
+                              <p><strong className="text-fg">Skills &amp; Speaking:</strong> {partner.profile.skills}</p>
+                            )}
+                            {partner.profile.awards && (
+                              <p><strong className="text-fg">Awards:</strong> {partner.profile.awards}</p>
+                            )}
+                            {partner.profile.education && (
+                              <p><strong className="text-fg">Education:</strong> {partner.profile.education}</p>
+                            )}
                           </div>
                         </details>
                       )}

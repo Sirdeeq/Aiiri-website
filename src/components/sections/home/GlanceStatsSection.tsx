@@ -7,12 +7,9 @@ export function GlanceStatsSection() {
   return (
     <Section tone="surface" className="py-12 sm:py-16">
       <Container>
-        <div className="mb-8 flex flex-wrap items-baseline justify-between gap-2 border-b border-hairline pb-4">
+        <div className="mb-8 border-b border-hairline pb-4">
           <p className="font-display text-xs font-bold uppercase tracking-[0.2em] text-primary">
             Programme At A Glance
-          </p>
-          <p className="text-xs text-muted">
-            Planned programme targets — not completed achievements
           </p>
         </div>
 

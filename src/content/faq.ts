@@ -8,7 +8,7 @@ export const FAQ_CATEGORIES: FaqCategory[] = [
   'Fees and payments',
   'Awards and recognition',
   'Botswana forum',
-  'Toronto forum',
+  'Canada forum',
   'Investors',
   'Sponsorship and partnerships',
 ];
@@ -86,10 +86,10 @@ export const FAQ_ITEMS: FaqItem[] = [
   },
   {
     id: 'tor-1',
-    category: 'Toronto forum',
-    question: 'What is the purpose of the Toronto Follow-Up Investors Forum?',
+    category: 'Canada forum',
+    question: 'What is the purpose of the Canada Follow-Up Investors Forum?',
     answer:
-      'The Toronto Forum is planned to expand AAIRI’s North American and international investor network, showcase Botswana Forum outcomes, and strengthen cross-border trade and investment connections. Confirmed dates and venue details will be announced.',
+      'The Canada Forum is planned to expand AAIRI’s North American and international investor network, showcase Botswana Forum outcomes, and strengthen cross-border trade and investment connections. Confirmed dates and venue details will be announced.',
   },
   {
     id: 'inv-1',

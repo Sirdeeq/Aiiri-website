@@ -117,7 +117,16 @@ export default function CheckoutPage() {
                   </Button>
                 )}
                 {!methods?.flutterwave.enabled && !methods?.bankTransfer.enabled && (
-                  <p className="text-sm text-muted">No payment methods are enabled yet.</p>
+                  <p className="text-sm text-muted">
+                    Card checkout needs a Flutterwave secret key (FLWSECK). SWIFT appears when bank details are
+                    published.
+                  </p>
+                )}
+                {methods?.bankTransfer.enabled && !methods?.flutterwave.enabled && (
+                  <p className="text-xs text-muted">
+                    Pay by international transfer using the published Polaris Bank details. Card payment stays off
+                    until a Flutterwave secret key is set.
+                  </p>
                 )}
               </div>
             )}

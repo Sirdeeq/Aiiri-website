@@ -15,7 +15,7 @@ export function CorridorSection() {
           </h2>
           <p className="mt-4 text-base text-muted">
             AAIRI proposes a structured transatlantic agricultural investment corridor linking{' '}
-            <strong className="text-fg">Pennsylvania, Botswana, and Toronto</strong> (alongside
+            <strong className="text-fg">Pennsylvania, Botswana, and Canada</strong> (alongside
             prospective Asian agricultural innovation exchange) to strengthen capital flows,
             technology transfer, policy alignment, and market access.
           </p>

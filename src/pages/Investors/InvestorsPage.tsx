@@ -35,7 +35,7 @@ const PIPELINE_STAGES = [
     step: '03',
     title: 'Investor Engagement & Matchmaking',
     description:
-      'Curated pitch sessions and one-on-one deal facilitation at the Botswana Pre-Investors Forum and Toronto Follow-Up Forum.',
+      'Curated pitch sessions and one-on-one deal facilitation at the Botswana Pre-Investors Forum and Canada Follow-Up Forum.',
   },
   {
     step: '04',
@@ -102,8 +102,8 @@ export default function InvestorsPage() {
                 <Button to="/investors/botswana" variant="outline">
                   Botswana Forum
                 </Button>
-                <Button to="/investors/toronto" variant="outline">
-                  Toronto Forum
+                <Button to="/investors/canada" variant="outline">
+                  Canada Forum
                 </Button>
               </div>
             </div>

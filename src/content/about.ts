@@ -42,6 +42,7 @@ export const ABOUT_CONTENT = {
     ],
     bio: 'Princess Adesola O. Debbie Daramola is an executive board-level leader and international civil servant spearheading the African Agribusiness Investment-Readiness & Recognition Initiative. Her work centres on enterprise capacity building, export empowerment, inclusive agricultural leadership for women, youth, and persons with disabilities, and structured transatlantic investment partnerships.',
   },
+  featuredPartnerIds: ['brainstorm-it', 'acvc', 'morrison-group', 'admin-director'] as const,
   initiator: {
     name: 'Adesewa Concept Ltd (ACL)',
     summary:
