@@ -102,7 +102,19 @@ export default function CheckoutPage() {
             </dl>
             <p className="text-sm text-muted">{invoice.description}</p>
             {invoice.status === 'paid' ? (
-              <p className="text-sm text-primary">This invoice is already paid.</p>
+              <div className="space-y-3">
+                <p className="text-sm text-primary">This invoice is paid and recorded in AAIRI finance.</p>
+                {invoice.receiptNumber ? (
+                  <p className="text-sm text-muted">
+                    Receipt <strong className="text-fg">{invoice.receiptNumber}</strong>
+                  </p>
+                ) : null}
+                {invoice.paymentReference ? (
+                  <Button to={`/pay/${token}/status/${invoice.paymentReference}`} size="sm">
+                    View receipt
+                  </Button>
+                ) : null}
+              </div>
             ) : (
               <div className="space-y-3">
                 {error && <p className="text-sm text-error">{error}</p>}

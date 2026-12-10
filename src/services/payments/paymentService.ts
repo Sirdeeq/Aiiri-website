@@ -12,6 +12,8 @@ export interface InvoicePayload {
     enterpriseName: string;
     applicantEmail: string;
     feeName: string;
+    receiptNumber?: string | null;
+    paymentReference?: string | null;
   };
   methods: {
     paymentsEnabled: boolean;
@@ -62,15 +64,34 @@ export function initBankTransfer(token: string) {
   );
 }
 
+export interface PaymentReceipt {
+  receiptNumber: string;
+  invoiceNumber: string;
+  applicationReference: string;
+  enterpriseName: string;
+  applicantEmail?: string | null;
+  feeName?: string | null;
+  amountReceived: number | string;
+  currency: string;
+  method: string;
+  paymentReference?: string | null;
+  verifiedAt?: string | null;
+}
+
+export interface PaymentStatus {
+  reference: string;
+  method: string;
+  status: string;
+  invoiceStatus: string;
+  receiptNumber: string | null;
+  receipt?: PaymentReceipt | null;
+}
+
 export function paymentStatus(reference: string, token: string) {
   return unwrap(
-    apiRequest<{
-      reference: string;
-      method: string;
-      status: string;
-      invoiceStatus: string;
-      receiptNumber: string | null;
-    }>(`/api/v1/payments/${encodeURIComponent(reference)}/status?token=${encodeURIComponent(token)}`),
+    apiRequest<PaymentStatus>(
+      `/api/v1/payments/${encodeURIComponent(reference)}/status?token=${encodeURIComponent(token)}`,
+    ),
   );
 }
 

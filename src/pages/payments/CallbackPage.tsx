@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
-import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { Container } from '@/components/ui/Container';
 import { Section } from '@/components/ui/Section';
+import { Button } from '@/components/ui/Button';
 import { PaymentRoadmap } from '@/features/payments/components/PaymentRoadmap';
 import { verifyFlutterwave } from '@/services/payments/paymentService';
 import { ApiClientError } from '@/services/api/client';
@@ -50,9 +51,9 @@ export default function CallbackPage() {
         <h1 className="font-display text-3xl font-extrabold">Payment confirmation</h1>
         <p className="text-sm text-muted">{message}</p>
         {token && (
-          <Link className="text-sm text-primary" to={`/pay/${token}`}>
+          <Button to={`/pay/${token}`} variant="outline" size="sm">
             Return to invoice
-          </Link>
+          </Button>
         )}
       </Container>
     </Section>
