@@ -4,6 +4,8 @@ import { Container } from '@/components/ui/Container';
 import { Section } from '@/components/ui/Section';
 import { Button } from '@/components/ui/Button';
 import { PaymentRoadmap } from '@/features/payments/components/PaymentRoadmap';
+import { ServerReadinessBanner, submissionButtonLabel } from '@/components/ui/ServerReadinessBanner';
+import { useProtectedSubmission } from '@/hooks/useProtectedSubmission';
 import { fetchInvoice, initFlutterwave, initBankTransfer, type InvoicePayload } from '@/services/payments/paymentService';
 import { ApiClientError } from '@/services/api/client';
 import { usePageMeta } from '@/hooks/usePageMeta';
@@ -12,7 +14,7 @@ export default function CheckoutPage() {
   const { token = '' } = useParams();
   const navigate = useNavigate();
   const [error, setError] = useState<string | null>(null);
-  const [busy, setBusy] = useState(false);
+  const { runProtected, submitting: busy, ready, status, retry } = useProtectedSubmission();
   const [data, setData] = useState<InvoicePayload | null>(null);
   const [loading, setLoading] = useState(true);
 
@@ -41,27 +43,31 @@ export default function CheckoutPage() {
   }, [token]);
 
   async function payFlutterwave() {
-    setBusy(true);
+    if (!ready) {
+      void retry();
+      return;
+    }
     setError(null);
     try {
       sessionStorage.setItem('aairi_invoice_token', token);
-      const result = await initFlutterwave(token);
-      window.location.assign(result.checkoutUrl);
+      const result = await runProtected((idempotencyKey) => initFlutterwave(token, idempotencyKey));
+      if (result?.checkoutUrl) window.location.assign(result.checkoutUrl);
     } catch (err) {
       setError(err instanceof ApiClientError ? err.message : 'Unable to start Flutterwave checkout.');
-      setBusy(false);
     }
   }
 
   async function payBank() {
-    setBusy(true);
+    if (!ready) {
+      void retry();
+      return;
+    }
     setError(null);
     try {
-      const result = await initBankTransfer(token);
-      navigate(`/pay/${token}/bank-transfer`, { state: result });
+      const result = await runProtected((idempotencyKey) => initBankTransfer(token, idempotencyKey));
+      if (result) navigate(`/pay/${token}/bank-transfer`, { state: result });
     } catch (err) {
       setError(err instanceof ApiClientError ? err.message : 'Unable to start bank transfer.');
-      setBusy(false);
     }
   }
 
@@ -117,15 +123,26 @@ export default function CheckoutPage() {
               </div>
             ) : (
               <div className="space-y-3">
+                <ServerReadinessBanner readyMessage="Submission service is ready. You can now continue to payment." />
                 {error && <p className="text-sm text-error">{error}</p>}
                 {methods?.flutterwave.enabled && (
                   <Button onClick={payFlutterwave} disabled={busy}>
-                    {methods.flutterwave.label}
+                    {submissionButtonLabel({
+                      ready,
+                      status,
+                      submitting: busy,
+                      readyLabel: methods.flutterwave.label,
+                    })}
                   </Button>
                 )}
                 {methods?.bankTransfer.enabled && (
                   <Button variant="secondary" onClick={payBank} disabled={busy}>
-                    {methods.bankTransfer.label}
+                    {submissionButtonLabel({
+                      ready,
+                      status,
+                      submitting: busy,
+                      readyLabel: methods.bankTransfer.label,
+                    })}
                   </Button>
                 )}
                 {!methods?.flutterwave.enabled && !methods?.bankTransfer.enabled && (

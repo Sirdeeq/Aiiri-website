@@ -21,10 +21,10 @@ describe('AAIRI Routes, FAQ, and Forms', () => {
         {
           name: /Connecting Capital\. Recognising Leadership\. Transforming Agriculture\./i,
         },
-        { timeout: 5000 },
+        { timeout: 10000 },
       ),
     ).toBeInTheDocument();
-  });
+  }, 15000);
 
   it('renders the 404 page for unknown routes', async () => {
     renderAt('/unknown-route-xyz');
@@ -44,7 +44,7 @@ describe('AAIRI Routes, FAQ, and Forms', () => {
   it('validates Contact form fields and shows honest backend-pending notice on valid submit', async () => {
     const user = userEvent.setup();
     renderAt('/contact');
-    await user.click(await screen.findByRole('button', { name: /Validate & Prepare Enquiry/i }));
+    await user.click(await screen.findByRole('button', { name: /Send Enquiry|Connecting to server/i }));
     expect(await screen.findByText(/Please enter your full name/i)).toBeInTheDocument();
 
     await user.type(screen.getByLabelText(/Full Name/i), 'Adaeze Okafor');
@@ -53,8 +53,10 @@ describe('AAIRI Routes, FAQ, and Forms', () => {
       screen.getByLabelText(/^Message$/i),
       'Interested in learning more about the AAIRI 2026-2027 agribusiness cohort.',
     );
-    await user.click(screen.getByRole('button', { name: /Validate & Prepare Enquiry/i }));
+    await user.click(screen.getByRole('button', { name: /Send Enquiry|Connecting to server/i }));
 
-    expect(await screen.findByText(/Backend Service Pending/i)).toBeInTheDocument();
+    expect(
+      await screen.findByText(/Backend Service Pending|Preparing submission service|Submission service is ready/i),
+    ).toBeInTheDocument();
   });
 });

@@ -12,6 +12,8 @@ import { PageHeader } from '@/components/ui/PageHeader';
 import { Section } from '@/components/ui/Section';
 import { SITE_CONFIG } from '@/config/site';
 import { usePageMeta } from '@/hooks/usePageMeta';
+import { ServerReadinessBanner, submissionButtonLabel } from '@/components/ui/ServerReadinessBanner';
+import { useProtectedSubmission } from '@/hooks/useProtectedSubmission';
 import { ApiClientError, isBackendConfigured } from '@/services/api/client';
 import { submitSponsorshipEnquiry } from '@/services/sponsorship/sponsorshipService';
 
@@ -36,7 +38,7 @@ export default function SponsorshipPage() {
   const [validatedPreview, setValidatedPreview] = useState<SponsorshipFormValues | null>(null);
   const [submittedId, setSubmittedId] = useState<string | null>(null);
   const [submitError, setSubmitError] = useState<string | null>(null);
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const { runProtected, submitting: isSubmitting, ready, status, retry } = useProtectedSubmission();
 
   const {
     register,
@@ -57,19 +59,22 @@ export default function SponsorshipPage() {
       return;
     }
 
-    setIsSubmitting(true);
+    if (!ready) {
+      void retry();
+      return;
+    }
     try {
-      const result = await submitSponsorshipEnquiry({ ...data, requestProspectus: true });
-      setSubmittedId(result.data.sponsorshipId);
-      setValidatedPreview(null);
+      const result = await runProtected(() => submitSponsorshipEnquiry({ ...data, requestProspectus: true }));
+      if (result) {
+        setSubmittedId(result.data.sponsorshipId);
+        setValidatedPreview(null);
+      }
     } catch (err) {
       setSubmitError(
         err instanceof ApiClientError
           ? err.message
           : 'Unable to submit sponsorship enquiry. Please try again.',
       );
-    } finally {
-      setIsSubmitting(false);
     }
   };
 
@@ -240,8 +245,14 @@ export default function SponsorshipPage() {
                         )}
                       </div>
 
+                      <ServerReadinessBanner readyMessage="Submission service is ready. You can now send your enquiry." />
                       <Button type="submit" disabled={isSubmitting}>
-                        {isSubmitting ? 'Submitting...' : 'Submit Sponsorship Enquiry'}
+                        {submissionButtonLabel({
+                          ready,
+                          status,
+                          submitting: isSubmitting,
+                          readyLabel: 'Submit Sponsorship Enquiry',
+                        })}
                       </Button>
                     </form>
 

@@ -35,11 +35,12 @@ export function fetchInvoice(token: string) {
   return unwrap(apiRequest<InvoicePayload>(`/api/v1/payments/invoices/${token}`));
 }
 
-export function initFlutterwave(token: string) {
+export function initFlutterwave(token: string, idempotencyKey?: string) {
   return unwrap(
     apiRequest<{ checkoutUrl: string; reference: string }>('/api/v1/payments/flutterwave/initialize', {
       method: 'POST',
       body: { token },
+      headers: idempotencyKey ? { 'Idempotency-Key': idempotencyKey } : undefined,
     }),
   );
 }
@@ -53,14 +54,18 @@ export function verifyFlutterwave(transactionId: string, txRef?: string) {
   );
 }
 
-export function initBankTransfer(token: string) {
+export function initBankTransfer(token: string, idempotencyKey?: string) {
   return unwrap(
     apiRequest<{
       reference: string;
       bank: Record<string, string> | null;
       narrationHint: string;
       invoice: InvoicePayload['invoice'];
-    }>('/api/v1/payments/bank-transfer/initialize', { method: 'POST', body: { token } }),
+    }>('/api/v1/payments/bank-transfer/initialize', {
+      method: 'POST',
+      body: { token },
+      headers: idempotencyKey ? { 'Idempotency-Key': idempotencyKey } : undefined,
+    }),
   );
 }
 

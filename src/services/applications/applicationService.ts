@@ -160,10 +160,14 @@ export async function requestApplicationUploadUrl(payload: UploadUrlRequest) {
   });
 }
 
-export async function submitPhase1Application(payload: Phase1ApplicationPayload) {
+export async function submitPhase1Application(
+  payload: Phase1ApplicationPayload,
+  options: { idempotencyKey?: string } = {},
+) {
   return apiRequest<Phase1ApplicationResult, Phase1ApplicationPayload>('/api/v1/applications', {
     method: 'POST',
     body: payload,
+    headers: options.idempotencyKey ? { 'Idempotency-Key': options.idempotencyKey } : undefined,
   });
 }
 

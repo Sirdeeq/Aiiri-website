@@ -4,6 +4,8 @@ import { Container } from '@/components/ui/Container';
 import { Section } from '@/components/ui/Section';
 import { Button } from '@/components/ui/Button';
 import { PaymentRoadmap } from '@/features/payments/components/PaymentRoadmap';
+import { ServerReadinessBanner, submissionButtonLabel } from '@/components/ui/ServerReadinessBanner';
+import { useProtectedSubmission } from '@/hooks/useProtectedSubmission';
 import { submitBankProof } from '@/services/payments/paymentService';
 import { ApiClientError } from '@/services/api/client';
 import { usePageMeta } from '@/hooks/usePageMeta';
@@ -26,7 +28,7 @@ export default function BankTransferPage() {
   const location = useLocation();
   const state = location.state as BankState | null;
   const [error, setError] = useState<string | null>(null);
-  const [busy, setBusy] = useState(false);
+  const { runProtected, submitting: busy, ready, status, retry } = useProtectedSubmission();
 
   usePageMeta({
     title: 'International bank transfer',
@@ -51,7 +53,6 @@ export default function BankTransferPage() {
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setBusy(true);
     setError(null);
     const form = new FormData(event.currentTarget);
     form.set('token', token);
@@ -59,12 +60,15 @@ export default function BankTransferPage() {
     form.set('declaredAmount', String(transfer.invoice.amountDue));
     form.set('declaredCurrency', transfer.invoice.currency);
     form.set('narration', transfer.narrationHint);
+    if (!ready) {
+      void retry();
+      return;
+    }
     try {
-      const result = await submitBankProof(form);
-      navigate(`/pay/${token}/status/${result.reference}`);
+      const result = await runProtected(() => submitBankProof(form));
+      if (result) navigate(`/pay/${token}/status/${result.reference}`);
     } catch (err) {
       setError(err instanceof ApiClientError ? err.message : 'Unable to submit proof of payment.');
-      setBusy(false);
     }
   }
 
@@ -140,9 +144,15 @@ export default function BankTransferPage() {
               <input required type="file" name="proof" accept=".pdf,.jpg,.jpeg,.png" className="mt-1 w-full text-sm" />
             </label>
           </div>
+          <ServerReadinessBanner readyMessage="Submission service is ready. You can now submit proof of payment." />
           {error && <p className="text-sm text-error">{error}</p>}
           <Button type="submit" disabled={busy}>
-            Submit proof of payment
+            {submissionButtonLabel({
+              ready,
+              status,
+              submitting: busy,
+              readyLabel: 'Submit proof of payment',
+            })}
           </Button>
         </form>
         <Link className="text-sm text-primary" to={`/pay/${token}`}>

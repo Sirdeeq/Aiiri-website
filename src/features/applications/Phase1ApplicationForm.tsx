@@ -2,6 +2,9 @@ import { Check, CheckCircle2, ChevronLeft, ChevronRight, Loader2, Plus, Trash2 }
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Button } from '@/components/ui/Button';
+import { ServerReadinessBanner, submissionButtonLabel } from '@/components/ui/ServerReadinessBanner';
+import { SubmissionStatus } from '@/components/ui/SubmissionStatus';
+import { useProtectedSubmission } from '@/hooks/useProtectedSubmission';
 import { ApiClientError } from '@/services/api/client';
 import {
   submitPhase1Application,
@@ -446,7 +449,7 @@ export function Phase1ApplicationForm() {
   const [newDocName, setNewDocName] = useState('');
   const [stepErrors, setStepErrors] = useState<Record<string, string>>({});
   const [submitError, setSubmitError] = useState<string | null>(null);
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const { runProtected, submitting: isSubmitting, ready, status, retry } = useProtectedSubmission();
   const [submittedResult, setSubmittedResult] = useState<Phase1ApplicationResult | null>(null);
   const formTopRef = useRef<HTMLFormElement>(null);
   const hasMounted = useRef(false);
@@ -729,27 +732,33 @@ export function Phase1ApplicationForm() {
   const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
     if (!validateStep(12)) return;
-    setIsSubmitting(true);
+    if (!ready) {
+      void retry();
+      return;
+    }
     setSubmitError(null);
     try {
-      const res = await submitPhase1Application({
-        ...form,
-        consent: {
-          ...form.consent,
-          accurateInformationDeclared: true,
-          privacyPolicyAccepted: true,
-          bootcampFeeAcknowledged: true,
-        },
-      });
-      setSubmittedResult(res.data);
+      const res = await runProtected((idempotencyKey) =>
+        submitPhase1Application(
+          {
+            ...form,
+            consent: {
+              ...form.consent,
+              accurateInformationDeclared: true,
+              privacyPolicyAccepted: true,
+              bootcampFeeAcknowledged: true,
+            },
+          },
+          { idempotencyKey },
+        ),
+      );
+      if (res) setSubmittedResult(res.data);
     } catch (err) {
       setSubmitError(
         err instanceof ApiClientError
           ? err.message
           : 'Unable to submit application right now. Please try again.',
       );
-    } finally {
-      setIsSubmitting(false);
     }
   };
 
@@ -2222,11 +2231,13 @@ export function Phase1ApplicationForm() {
         )}
       </div>
 
-      {submitError && (
-        <p className="mx-5 mb-2 rounded-xl border border-error/40 bg-error/10 p-3 text-sm text-error sm:mx-8">
-          {submitError}
-        </p>
-      )}
+      <div className="mx-5 mb-2 space-y-2 sm:mx-8">
+        {(activeStep === STEPS.length || !ready) && <ServerReadinessBanner />}
+        <SubmissionStatus visible={isSubmitting} />
+        {submitError && (
+          <p className="rounded-xl border border-error/40 bg-error/10 p-3 text-sm text-error">{submitError}</p>
+        )}
+      </div>
 
       <div className="sticky bottom-0 flex items-center justify-between gap-2 border-t border-hairline bg-surface/95 px-4 py-3 backdrop-blur sm:px-6">
         <Button
@@ -2256,7 +2267,12 @@ export function Phase1ApplicationForm() {
                   Submitting...
                 </>
               ) : (
-                'Submit application'
+                submissionButtonLabel({
+                  ready,
+                  status,
+                  submitting: isSubmitting,
+                  readyLabel: 'Submit Application',
+                })
               )}
             </Button>
           )}

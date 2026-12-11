@@ -63,7 +63,29 @@
 
 ---
 
-## 2. Contact Enquiry Endpoint
+## 2. Health
+
+### `GET /api/v1/health`
+
+Confirms process readiness and MySQL connectivity (`SELECT 1`, 3 second timeout). Responses are not cacheable.
+
+**200**
+```json
+{
+  "success": true,
+  "data": {
+    "status": "ready",
+    "database": "connected",
+    "timestamp": "2026-12-11T00:00:00.000Z"
+  }
+}
+```
+
+**503** when the database ping fails (`error.code`: `DB_UNAVAILABLE`). Frontends must treat HTML or non-JSON bodies as not ready.
+
+Critical `POST /api/v1/applications` and payment initialize endpoints accept an `Idempotency-Key` header. The same key with the same body returns the original result; a different body returns 409.
+
+## 3. Contact Enquiry Endpoint
 
 ### `POST /api/v1/contact`
 Handles general, agribusiness application, bootcamp, awards, media, and strategic partnership enquiries from `/contact`.

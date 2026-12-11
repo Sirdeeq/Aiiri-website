@@ -4,6 +4,7 @@ import { Container } from '@/components/ui/Container';
 import { Section } from '@/components/ui/Section';
 import { Button } from '@/components/ui/Button';
 import { PaymentRoadmap } from '@/features/payments/components/PaymentRoadmap';
+import { serverReadiness } from '@/services/api/serverReadiness';
 import { verifyFlutterwave } from '@/services/payments/paymentService';
 import { ApiClientError } from '@/services/api/client';
 import { usePageMeta } from '@/hooks/usePageMeta';
@@ -27,7 +28,12 @@ export default function CallbackPage() {
       setMessage('Flutterwave did not return a transaction id. If you paid, contact the secretariat with your invoice.');
       return;
     }
-    verifyFlutterwave(transactionId, txRef || undefined)
+    serverReadiness.ensureReady().then((ready) => {
+      if (!ready) {
+        setMessage('We are reconnecting to confirm your payment. Please wait a moment.');
+      }
+      return verifyFlutterwave(transactionId, txRef || undefined);
+    })
       .then((result) => {
         if (token) {
           navigate(`/pay/${token}/status/${result.reference}`, { replace: true });

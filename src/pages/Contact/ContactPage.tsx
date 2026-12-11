@@ -12,6 +12,8 @@ import { PageHeader } from '@/components/ui/PageHeader';
 import { Section } from '@/components/ui/Section';
 import { SITE_CONFIG } from '@/config/site';
 import { usePageMeta } from '@/hooks/usePageMeta';
+import { ServerReadinessBanner, submissionButtonLabel } from '@/components/ui/ServerReadinessBanner';
+import { useProtectedSubmission } from '@/hooks/useProtectedSubmission';
 import { ApiClientError, isBackendConfigured } from '@/services/api/client';
 import { submitContactEnquiry } from '@/services/contact/contactService';
 
@@ -55,7 +57,7 @@ export default function ContactPage() {
   const [validatedData, setValidatedData] = useState<ContactFormValues | null>(null);
   const [submittedId, setSubmittedId] = useState<string | null>(null);
   const [submitError, setSubmitError] = useState<string | null>(null);
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const { runProtected, submitting: isSubmitting, ready, status, retry } = useProtectedSubmission();
 
   const {
     register,
@@ -76,17 +78,20 @@ export default function ContactPage() {
       return;
     }
 
-    setIsSubmitting(true);
+    if (!ready) {
+      void retry();
+      return;
+    }
     try {
-      const result = await submitContactEnquiry(data);
-      setSubmittedId(result.data.enquiryId);
-      setValidatedData(null);
+      const result = await runProtected(() => submitContactEnquiry(data));
+      if (result) {
+        setSubmittedId(result.data.enquiryId);
+        setValidatedData(null);
+      }
     } catch (err) {
       setSubmitError(
         err instanceof ApiClientError ? err.message : 'Unable to send enquiry. Please try again.',
       );
-    } finally {
-      setIsSubmitting(false);
     }
   };
 
@@ -261,8 +266,15 @@ export default function ContactPage() {
                         )}
                       </div>
 
+                      <ServerReadinessBanner readyMessage="Submission service is ready. You can now send your enquiry." />
                       <Button type="submit" disabled={isSubmitting}>
-                        {isSubmitting ? 'Sending...' : 'Send Enquiry'}
+                        {submissionButtonLabel({
+                          ready,
+                          status,
+                          submitting: isSubmitting,
+                          readyLabel: 'Send Enquiry',
+                          processingLabel: 'Sending...',
+                        })}
                       </Button>
                     </form>
 

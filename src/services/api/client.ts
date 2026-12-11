@@ -51,6 +51,7 @@ export async function apiRequest<TResponse, TBody = unknown>(
     method?: 'GET' | 'POST';
     body?: TBody;
     signal?: AbortSignal;
+    headers?: Record<string, string>;
   } = {},
 ): Promise<ApiSuccessResponse<TResponse>> {
   const baseUrl = getApiBaseUrl();
@@ -67,6 +68,7 @@ export async function apiRequest<TResponse, TBody = unknown>(
     headers: {
       'Content-Type': 'application/json',
       Accept: 'application/json',
+      ...options.headers,
     },
     body: options.body !== undefined ? JSON.stringify(options.body) : undefined,
     signal: options.signal,

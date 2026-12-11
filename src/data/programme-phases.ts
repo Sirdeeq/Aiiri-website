@@ -46,7 +46,8 @@ export const PROGRAMME_PHASES: ProgrammePhase[] = [
       'Prepare enterprises for investor due diligence and cross-border trade.',
       'Assess and shortlist the most investment-ready enterprises for Botswana.',
     ],
-    targetParticipants: 'All 400 SMEs selected in Phase 1 (paid participation; fee to be announced).',
+    targetParticipants:
+      'All 400 SMEs selected in Phase 1 (paid participation; published plans appear on Applications and Bootcamp).',
     activities: [
       'Four two-week structured curriculum modules',
       'Technical mentorship with academic and industry collaborators',
