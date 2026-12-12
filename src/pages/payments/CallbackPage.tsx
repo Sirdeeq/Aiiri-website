@@ -1,9 +1,8 @@
 import { useEffect, useState } from 'react';
+import { motion } from 'motion/react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import { Container } from '@/components/ui/Container';
-import { Section } from '@/components/ui/Section';
 import { Button } from '@/components/ui/Button';
-import { PaymentRoadmap } from '@/features/payments/components/PaymentRoadmap';
+import { PaymentQuestLayout, QuestCard } from '@/features/payments/components/PaymentQuest';
 import { serverReadiness } from '@/services/api/serverReadiness';
 import { verifyFlutterwave } from '@/services/payments/paymentService';
 import { ApiClientError } from '@/services/api/client';
@@ -28,12 +27,14 @@ export default function CallbackPage() {
       setMessage('Flutterwave did not return a transaction id. If you paid, contact the secretariat with your invoice.');
       return;
     }
-    serverReadiness.ensureReady().then((ready) => {
-      if (!ready) {
-        setMessage('We are reconnecting to confirm your payment. Please wait a moment.');
-      }
-      return verifyFlutterwave(transactionId, txRef || undefined);
-    })
+    serverReadiness
+      .ensureReady()
+      .then((ready) => {
+        if (!ready) {
+          setMessage('Reconnecting to confirm your payment…');
+        }
+        return verifyFlutterwave(transactionId, txRef || undefined);
+      })
       .then((result) => {
         if (token) {
           navigate(`/pay/${token}/status/${result.reference}`, { replace: true });
@@ -51,17 +52,29 @@ export default function CallbackPage() {
   }, [navigate, token, transactionId, txRef]);
 
   return (
-    <Section>
-      <Container className="max-w-2xl space-y-6">
-        <PaymentRoadmap current={4} />
-        <h1 className="font-display text-3xl font-extrabold">Payment confirmation</h1>
-        <p className="text-sm text-muted">{message}</p>
-        {token && (
-          <Button to={`/pay/${token}`} variant="outline" size="sm">
-            Return to invoice
-          </Button>
-        )}
-      </Container>
-    </Section>
+    <PaymentQuestLayout
+      current={4}
+      eyebrow="Level 5 · Confirming"
+      title="Checking the win"
+      hint="Stay on this page. We are matching Flutterwave to your invoice."
+    >
+      <QuestCard>
+        <div className="flex items-center gap-4">
+          <motion.span
+            className="flex h-12 w-12 items-center justify-center rounded-full border-2 border-primary"
+            animate={{ rotate: 360 }}
+            transition={{ duration: 1.4, repeat: Infinity, ease: 'linear' }}
+          >
+            <span className="h-3 w-3 rounded-full bg-primary" />
+          </motion.span>
+          <p className="text-sm text-muted">{message}</p>
+        </div>
+      </QuestCard>
+      {token && (
+        <Button to={`/pay/${token}`} variant="outline" size="sm">
+          Return to invoice
+        </Button>
+      )}
+    </PaymentQuestLayout>
   );
 }

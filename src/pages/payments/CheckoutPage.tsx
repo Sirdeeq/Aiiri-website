@@ -1,10 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { Container } from '@/components/ui/Container';
-import { Section } from '@/components/ui/Section';
 import { Button } from '@/components/ui/Button';
-import { PaymentRoadmap } from '@/features/payments/components/PaymentRoadmap';
-import { ServerReadinessBanner, submissionButtonLabel } from '@/components/ui/ServerReadinessBanner';
+import { MethodQuestCard, PaymentQuestLayout, QuestCard } from '@/features/payments/components/PaymentQuest';
+import { ServerReadinessBanner } from '@/components/ui/ServerReadinessBanner';
 import { useProtectedSubmission } from '@/hooks/useProtectedSubmission';
 import { fetchInvoice, initFlutterwave, initBankTransfer, type InvoicePayload } from '@/services/payments/paymentService';
 import { ApiClientError } from '@/services/api/client';
@@ -14,13 +12,13 @@ export default function CheckoutPage() {
   const { token = '' } = useParams();
   const navigate = useNavigate();
   const [error, setError] = useState<string | null>(null);
-  const { runProtected, submitting: busy, ready, status, retry } = useProtectedSubmission();
+  const { runProtected, submitting: busy, ready, retry } = useProtectedSubmission();
   const [data, setData] = useState<InvoicePayload | null>(null);
   const [loading, setLoading] = useState(true);
 
   usePageMeta({
     title: 'Secure checkout',
-    description: 'Pay an AAIRI programme invoice through Flutterwave or international bank transfer.',
+    description: 'Pay an AAIRI programme invoice through Flutterwave or bank transfer.',
     canonicalPath: `/pay/${token}`,
   });
 
@@ -73,102 +71,87 @@ export default function CheckoutPage() {
 
   const invoice = data?.invoice;
   const methods = data?.methods;
+  const paid = invoice?.status === 'paid';
 
   return (
-    <Section>
-      <Container className="max-w-3xl space-y-8">
-        <PaymentRoadmap current={invoice?.status === 'paid' ? 5 : 2} />
-        <div>
-          <p className="font-display text-xs font-bold uppercase tracking-[0.2em] text-primary">AAIRI checkout</p>
-          <h1 className="mt-2 font-display text-3xl font-extrabold text-fg">Complete your programme payment</h1>
-        </div>
-        {loading && <p className="text-sm text-muted">Loading invoice…</p>}
-        {error && !invoice && <p className="text-sm text-error">{error}</p>}
-        {invoice && (
-          <div className="space-y-6 rounded-xl border border-border bg-surface p-6">
-            <dl className="grid gap-3 text-sm sm:grid-cols-2">
-              <div>
-                <dt className="text-muted">Invoice</dt>
-                <dd className="font-medium">{invoice.invoiceNumber}</dd>
-              </div>
-              <div>
-                <dt className="text-muted">Application</dt>
-                <dd className="font-medium">{invoice.applicationReference}</dd>
-              </div>
-              <div>
-                <dt className="text-muted">Enterprise</dt>
-                <dd className="font-medium">{invoice.enterpriseName}</dd>
-              </div>
-              <div>
-                <dt className="text-muted">Amount due</dt>
-                <dd className="font-display text-xl font-bold">
-                  {invoice.currency} {Number(invoice.amountDue).toFixed(2)}
-                </dd>
-              </div>
-            </dl>
-            <p className="text-sm text-muted">{invoice.description}</p>
-            {invoice.status === 'paid' ? (
-              <div className="space-y-3">
-                <p className="text-sm text-primary">This invoice is paid and recorded in AAIRI finance.</p>
-                {invoice.receiptNumber ? (
-                  <p className="text-sm text-muted">
-                    Receipt <strong className="text-fg">{invoice.receiptNumber}</strong>
-                  </p>
-                ) : null}
-                {invoice.paymentReference ? (
-                  <Button to={`/pay/${token}/status/${invoice.paymentReference}`} size="sm">
-                    View receipt
-                  </Button>
-                ) : null}
-              </div>
-            ) : (
-              <div className="space-y-3">
-                <ServerReadinessBanner readyMessage="Submission service is ready. You can now continue to payment." />
-                {error && <p className="text-sm text-error">{error}</p>}
+    <PaymentQuestLayout
+      current={paid ? 5 : 2}
+      eyebrow="Level 3 · Checkout"
+      title={paid ? 'Quest complete' : 'Pick your payment path'}
+      hint={
+        paid
+          ? 'This invoice is already recorded. Open your receipt anytime.'
+          : 'Card is instant. Bank transfer needs a proof upload, then finance confirmation.'
+      }
+    >
+      {loading && <p className="text-sm text-muted">Loading invoice…</p>}
+      {error && !invoice && <p className="text-sm text-error">{error}</p>}
+      {invoice && (
+        <>
+          <QuestCard>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted">Amount due</p>
+            <p className="mt-1 font-display text-4xl font-extrabold text-fg">
+              {invoice.currency} {Number(invoice.amountDue).toFixed(2)}
+            </p>
+            <p className="mt-2 text-sm text-muted">
+              {invoice.feeName} · {invoice.enterpriseName} · {invoice.invoiceNumber}
+            </p>
+          </QuestCard>
+
+          {paid ? (
+            <QuestCard delay={0.06}>
+              <p className="text-sm text-primary">Funds recorded. Receipt unlocked.</p>
+              {invoice.receiptNumber ? (
+                <p className="mt-2 text-sm text-muted">
+                  Receipt <strong className="text-fg">{invoice.receiptNumber}</strong>
+                </p>
+              ) : null}
+              {invoice.paymentReference ? (
+                <Button to={`/pay/${token}/status/${invoice.paymentReference}`} className="mt-4">
+                  View receipt
+                </Button>
+              ) : null}
+            </QuestCard>
+          ) : (
+            <div className="space-y-3">
+              <ServerReadinessBanner readyMessage="Ready. Choose a path to pay." />
+              {error && <p className="text-sm text-error">{error}</p>}
+              <div className="grid gap-3 sm:grid-cols-2">
                 {methods?.flutterwave.enabled && (
-                  <Button onClick={payFlutterwave} disabled={busy}>
-                    {submissionButtonLabel({
-                      ready,
-                      status,
-                      submitting: busy,
-                      readyLabel: methods.flutterwave.label,
-                    })}
-                  </Button>
+                  <MethodQuestCard
+                    accent
+                    title="Pay online"
+                    xp="+60 XP"
+                    description="Card or mobile money through Flutterwave. Fastest unlock."
+                    label={busy ? 'Opening checkout…' : methods.flutterwave.label}
+                    disabled={busy}
+                    onClick={() => void payFlutterwave()}
+                  />
                 )}
                 {methods?.bankTransfer.enabled && (
-                  <Button variant="secondary" onClick={payBank} disabled={busy}>
-                    {submissionButtonLabel({
-                      ready,
-                      status,
-                      submitting: busy,
-                      readyLabel: methods.bankTransfer.label,
-                    })}
-                  </Button>
-                )}
-                {!methods?.flutterwave.enabled && !methods?.bankTransfer.enabled && (
-                  <p className="text-sm text-muted">
-                    Card checkout needs a Flutterwave secret key (FLWSECK). SWIFT appears when bank details are
-                    published.
-                  </p>
-                )}
-                {methods?.bankTransfer.enabled && !methods?.flutterwave.enabled && (
-                  <p className="text-xs text-muted">
-                    Pay by international transfer using the published Polaris Bank details. Card payment stays off
-                    until a Flutterwave secret key is set.
-                  </p>
+                  <MethodQuestCard
+                    title="Bank transfer"
+                    xp="+40 XP"
+                    description="Copy the account details, send the amount, then upload your receipt."
+                    label={busy ? 'Opening transfer…' : methods.bankTransfer.label}
+                    disabled={busy}
+                    onClick={() => void payBank()}
+                  />
                 )}
               </div>
-            )}
-          </div>
-        )}
-        <p className="text-xs text-muted">
-          Card details are collected by Flutterwave, not by AAIRI. SWIFT transfers require finance verification before a
-          receipt is issued.{' '}
-          <Link className="text-primary" to="/contact">
-            Contact the secretariat
-          </Link>
-        </p>
-      </Container>
-    </Section>
+              {!methods?.flutterwave.enabled && !methods?.bankTransfer.enabled && (
+                <p className="text-sm text-muted">Payment methods are not published on this invoice yet.</p>
+              )}
+            </div>
+          )}
+        </>
+      )}
+      <p className="text-xs text-muted">
+        Card details stay with Flutterwave. Bank proofs are reviewed before a receipt is issued.{' '}
+        <Link className="text-primary" to="/contact">
+          Contact the secretariat
+        </Link>
+      </p>
+    </PaymentQuestLayout>
   );
 }

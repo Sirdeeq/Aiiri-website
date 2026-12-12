@@ -54,17 +54,49 @@ export function verifyFlutterwave(transactionId: string, txRef?: string) {
   );
 }
 
+export interface PendingPaymentReceipt {
+  receiptNumber: string | null;
+  status: string;
+  title: string;
+  invoiceNumber: string;
+  applicationReference?: string;
+  enterpriseName: string;
+  paymentReference: string;
+  amount: number | string;
+  currency: string;
+  proofFileName: string | null;
+  submittedAt: string;
+}
+
+export interface BankTransferSession {
+  reference: string;
+  bank: Record<string, string> | null;
+  narrationHint: string;
+  invoice: InvoicePayload['invoice'];
+  sentAt: string | null;
+  proofDueAt: string | null;
+  windowMs: number;
+  proofSubmitted: boolean;
+  proofFileName: string | null;
+  attemptStatus: string;
+  pendingReceipt: PendingPaymentReceipt | null;
+}
+
 export function initBankTransfer(token: string, idempotencyKey?: string) {
   return unwrap(
-    apiRequest<{
-      reference: string;
-      bank: Record<string, string> | null;
-      narrationHint: string;
-      invoice: InvoicePayload['invoice'];
-    }>('/api/v1/payments/bank-transfer/initialize', {
+    apiRequest<BankTransferSession>('/api/v1/payments/bank-transfer/initialize', {
       method: 'POST',
       body: { token },
       headers: idempotencyKey ? { 'Idempotency-Key': idempotencyKey } : undefined,
+    }),
+  );
+}
+
+export function markBankTransferSent(token: string, reference: string) {
+  return unwrap(
+    apiRequest<BankTransferSession>('/api/v1/payments/bank-transfer/sent', {
+      method: 'POST',
+      body: { token, reference },
     }),
   );
 }
@@ -90,6 +122,8 @@ export interface PaymentStatus {
   invoiceStatus: string;
   receiptNumber: string | null;
   receipt?: PaymentReceipt | null;
+  pendingReceipt?: PendingPaymentReceipt | null;
+  proofFileName?: string | null;
 }
 
 export function paymentStatus(reference: string, token: string) {
@@ -119,7 +153,7 @@ export async function submitBankProof(form: FormData) {
     body: form,
   });
   const payload = (await response.json().catch(() => null)) as
-    | { success: true; data: { submitted: boolean; reference: string } }
+    | { success: true; data: { submitted: boolean; reference: string; pendingReceipt: PendingPaymentReceipt | null } }
     | { success: false; error: { message: string; code: string } }
     | null;
   if (!response.ok || !payload || !payload.success) {

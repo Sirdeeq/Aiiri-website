@@ -1,10 +1,9 @@
 import { useEffect, useState } from 'react';
 import { CheckCircle2, Clock3, Printer } from 'lucide-react';
+import { motion } from 'motion/react';
 import { useParams } from 'react-router-dom';
-import { Container } from '@/components/ui/Container';
-import { Section } from '@/components/ui/Section';
 import { Button } from '@/components/ui/Button';
-import { PaymentRoadmap } from '@/features/payments/components/PaymentRoadmap';
+import { PaymentQuestLayout, QuestCard } from '@/features/payments/components/PaymentQuest';
 import { paymentStatus, type PaymentReceipt, type PaymentStatus } from '@/services/payments/paymentService';
 import { ApiClientError } from '@/services/api/client';
 import { usePageMeta } from '@/hooks/usePageMeta';
@@ -15,8 +14,8 @@ function money(currency: string | undefined, amount: number | string | undefined
 }
 
 function methodLabel(method: string) {
-  if (method === 'flutterwave') return 'Pay online (Flutterwave)';
-  if (method === 'bank_transfer') return 'International bank transfer';
+  if (method === 'flutterwave') return 'Pay online';
+  if (method === 'bank_transfer') return 'Bank transfer';
   return method.replaceAll('_', ' ');
 }
 
@@ -67,99 +66,121 @@ export default function PaymentStatusPage() {
   const step = paid ? 5 : status?.status === 'awaiting_verification' ? 4 : 3;
 
   return (
-    <Section>
-      <Container className="max-w-2xl space-y-8">
-        <PaymentRoadmap current={step} />
-
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <div>
-            <p className="font-display text-xs font-bold uppercase tracking-[0.2em] text-primary">
-              {paid ? 'Official receipt' : 'Payment status'}
-            </p>
-            <h1 className="mt-2 font-display text-3xl font-extrabold text-fg">
-              {paid ? 'Payment received' : 'Payment in progress'}
-            </h1>
-            <p className="mt-2 max-w-lg text-sm text-muted">
-              {paid
-                ? 'This confirmation is recorded in AAIRI finance. Keep the receipt number for the secretariat.'
-                : status?.method === 'bank_transfer'
-                  ? 'Finance will confirm the Polaris transfer before a receipt is issued.'
-                  : 'We are waiting for Flutterwave to confirm this payment.'}
-            </p>
-          </div>
-          {paid && (
-            <Button type="button" variant="outline" size="sm" onClick={() => window.print()}>
-              <Printer className="h-4 w-4" aria-hidden="true" />
-              Print receipt
-            </Button>
-          )}
+    <PaymentQuestLayout
+      current={step}
+      eyebrow={paid ? 'Boss fight cleared' : 'Level 5 · Verification'}
+      title={paid ? 'Receipt unlocked' : 'Proof in play'}
+      hint={
+        paid
+          ? 'This confirmation is recorded in AAIRI finance. Save the receipt number.'
+          : status?.method === 'bank_transfer'
+            ? 'Finance is matching your proof to the transfer. Your receipt appears when they confirm.'
+            : 'Waiting for Flutterwave to confirm this payment.'
+      }
+    >
+      {paid && (
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-24 flex justify-center gap-3">
+          {['✦', '★', '◆', '●', '✧'].map((mark, index) => (
+            <motion.span
+              key={mark + index}
+              className="text-primary"
+              initial={{ y: 12, opacity: 0, scale: 0.6 }}
+              animate={{ y: [-8, 6, -8], opacity: [0.2, 1, 0.2], scale: 1 }}
+              transition={{ duration: 2.4, delay: index * 0.12, repeat: Infinity, ease: 'easeInOut' }}
+            >
+              {mark}
+            </motion.span>
+          ))}
         </div>
+      )}
 
-        {error && (
-          <p className="rounded-xl border border-error/40 bg-error/10 p-4 text-sm text-error">{error}</p>
-        )}
+      {error && <p className="rounded-xl border border-error/40 bg-error/10 p-4 text-sm text-error">{error}</p>}
 
-        {status && (
-          <article className="overflow-hidden rounded-2xl border border-border bg-surface shadow-[0_12px_40px_rgba(0,0,0,0.08)]">
-            <div
-              className={`flex items-center gap-3 px-6 py-4 ${
-                paid ? 'bg-success/12 text-success' : 'bg-primary/10 text-primary'
+      {status && (
+        <QuestCard>
+          <div className="flex items-center gap-3">
+            <motion.span
+              initial={{ scale: 0.7, rotate: -12 }}
+              animate={{ scale: 1, rotate: 0 }}
+              transition={{ type: 'spring', bounce: 0.45, visualDuration: 0.45 }}
+              className={`flex h-12 w-12 items-center justify-center rounded-2xl ${
+                paid ? 'bg-success/15 text-success' : 'bg-primary/12 text-primary'
               }`}
             >
-              {paid ? (
-                <CheckCircle2 className="h-6 w-6 shrink-0" aria-hidden="true" />
-              ) : (
-                <Clock3 className="h-6 w-6 shrink-0" aria-hidden="true" />
-              )}
-              <div>
-                <p className="text-sm font-semibold">
-                  {paid ? 'Verified and recorded' : methodLabel(status.method)}
-                </p>
-                <p className="text-xs opacity-80">
-                  Payment {status.status.replaceAll('_', ' ')} · Invoice {status.invoiceStatus.replaceAll('_', ' ')}
-                </p>
-              </div>
+              {paid ? <CheckCircle2 className="h-7 w-7" /> : <Clock3 className="h-7 w-7" />}
+            </motion.span>
+            <div>
+              <p className="font-display text-lg font-bold">{paid ? '+100 XP · Verified' : methodLabel(status.method)}</p>
+              <p className="text-xs text-muted">
+                {status.status.replaceAll('_', ' ')} · invoice {status.invoiceStatus.replaceAll('_', ' ')}
+              </p>
             </div>
+          </div>
 
-            <div className="px-6 py-6">
-              {paid && receipt ? (
-                <>
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted">Amount received</p>
-                  <p className="mt-1 font-display text-4xl font-extrabold text-fg">
-                    {money(receipt.currency, receipt.amountReceived)}
-                  </p>
-                  <dl className="mt-6">
-                    <ReceiptRow label="Receipt" value={receipt.receiptNumber} />
-                    <ReceiptRow label="Payment reference" value={receipt.paymentReference || status.reference} />
-                    <ReceiptRow label="Invoice" value={receipt.invoiceNumber} />
-                    <ReceiptRow label="Application" value={receipt.applicationReference} />
-                    <ReceiptRow label="Enterprise" value={receipt.enterpriseName} />
-                    {receipt.feeName ? <ReceiptRow label="Plan" value={receipt.feeName} /> : null}
-                    <ReceiptRow label="Method" value={methodLabel(receipt.method || status.method)} />
-                    <ReceiptRow label="Verified" value={formatWhen(receipt.verifiedAt)} />
-                  </dl>
-                </>
-              ) : (
-                <dl>
-                  <ReceiptRow label="Payment reference" value={status.reference} />
-                  <ReceiptRow label="Method" value={methodLabel(status.method)} />
-                  <ReceiptRow label="Payment" value={status.status.replaceAll('_', ' ')} />
-                  <ReceiptRow label="Invoice" value={status.invoiceStatus.replaceAll('_', ' ')} />
+          <div className="mt-6">
+            {paid && receipt ? (
+              <>
+                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted">Amount received</p>
+                <p className="mt-1 font-display text-4xl font-extrabold text-fg">
+                  {money(receipt.currency, receipt.amountReceived)}
+                </p>
+                <dl className="mt-6">
+                  <ReceiptRow label="Receipt" value={receipt.receiptNumber} />
+                  <ReceiptRow label="Payment reference" value={receipt.paymentReference || status.reference} />
+                  <ReceiptRow label="Invoice" value={receipt.invoiceNumber} />
+                  <ReceiptRow label="Enterprise" value={receipt.enterpriseName} />
+                  {receipt.feeName ? <ReceiptRow label="Plan" value={receipt.feeName} /> : null}
+                  <ReceiptRow label="Verified" value={formatWhen(receipt.verifiedAt)} />
                 </dl>
-              )}
-            </div>
-          </article>
-        )}
+              </>
+            ) : status.pendingReceipt ? (
+              <>
+                <div className="flex items-center justify-between gap-3">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted">
+                    {status.pendingReceipt.title}
+                  </p>
+                  <span className="rounded-full bg-primary/12 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-primary">
+                    Pending
+                  </span>
+                </div>
+                <p className="mt-1 font-display text-4xl font-extrabold text-fg">
+                  {money(status.pendingReceipt.currency, status.pendingReceipt.amount)}
+                </p>
+                <dl className="mt-6">
+                  <ReceiptRow label="Payment reference" value={status.pendingReceipt.paymentReference} />
+                  <ReceiptRow label="Invoice" value={status.pendingReceipt.invoiceNumber} />
+                  <ReceiptRow label="Enterprise" value={status.pendingReceipt.enterpriseName} />
+                  {status.pendingReceipt.proofFileName ? (
+                    <ReceiptRow label="Uploaded receipt" value={status.pendingReceipt.proofFileName} />
+                  ) : null}
+                  <ReceiptRow label="Status" value={status.status.replaceAll('_', ' ')} />
+                </dl>
+              </>
+            ) : (
+              <dl>
+                <ReceiptRow label="Payment reference" value={status.reference} />
+                <ReceiptRow label="Path" value={methodLabel(status.method)} />
+                <ReceiptRow label="Status" value={status.status.replaceAll('_', ' ')} />
+              </dl>
+            )}
+          </div>
+        </QuestCard>
+      )}
 
-        <div className="flex flex-wrap gap-3 print:hidden">
-          <Button to={`/pay/${token}`} variant="outline" size="sm">
-            Back to invoice
+      <div className="flex flex-wrap gap-3 print:hidden">
+        {paid && (
+          <Button type="button" variant="outline" size="sm" onClick={() => window.print()}>
+            <Printer className="h-4 w-4" aria-hidden="true" />
+            Print receipt
           </Button>
-          <Button to="/contact" variant="ghost" size="sm">
-            Contact the secretariat
-          </Button>
-        </div>
-      </Container>
-    </Section>
+        )}
+        <Button to={`/pay/${token}`} variant="outline" size="sm">
+          Back to invoice
+        </Button>
+        <Button to="/contact" variant="ghost" size="sm">
+          Contact the secretariat
+        </Button>
+      </div>
+    </PaymentQuestLayout>
   );
 }
