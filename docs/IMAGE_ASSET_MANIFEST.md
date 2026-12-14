@@ -15,7 +15,7 @@ All image components use `EditorialImageFrame` with graceful, theme-aware illust
 | File Path | Page & Placement | Aspect | Recommended Size | Visual Direction |
 | --- | --- | --- | --- | --- |
 | `public/images/hero/aairi-hero.jpg` | Home — Hero | 4:5 | 1200×1500 | African agribusiness entrepreneur in modern agro-processing or commercial farm setting |
-| `public/images/agriculture/agribusiness-enterprise.jpg` | Home — About Preview | 4:3 | 1600×1200 | Modern African agro-processing facility or agricultural logistics hub |
+| `public/images/agriculture/agro-processing-value-chain.jpg` | Home — About Preview & Agro-Processing value chain | 4:3 | 1600×1200 | Modern African agro-processing facility and agricultural value-chain operations |
 | `public/images/agriculture/crop-production.jpg` | Home — Value Chain #01 | 4:3 | 1200×900 | Commercial crop production & mechanised harvesting |
 | `public/images/agriculture/livestock-dairy.jpg` | Home — Value Chain #02 | 4:3 | 1200×900 | Modern livestock & dairy processing operations |
 | `public/images/agriculture/aquaculture.jpg` | Home — Value Chain #03 | 4:3 | 1200×900 | Sustainable commercial aquaculture & fisheries |

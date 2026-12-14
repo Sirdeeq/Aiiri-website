@@ -1,4 +1,19 @@
 User-agent: *
 Allow: /
+Disallow: /pay/
+Disallow: /preview/
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+User-agent: Yandex
+Allow: /
 
 Sitemap: https://www.aairi.africa/sitemap.xml
+Sitemap: https://aairi.africa/sitemap.xml

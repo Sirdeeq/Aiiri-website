@@ -68,7 +68,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     category: 'Fees and payments',
     question: 'Is the Eight-Week Online Bootcamp free or paid?',
     answer:
-      'Phase 2 is a paid eight-week online bootcamp. Published plans, amounts, and the recommended option appear on the Applications and Bootcamp pages once finance releases them. Payment is collected after selection through an official invoice.',
+      'The Call for Applications uses one live fee at a time: Early Bird USD 75 (6–27 Dec 2026), Minders USD 100 (27 Dec 2026–11 Jan 2027), then Regular USD 150 (11–25 Jan 2027). The date, not a plan picker, sets the amount. Payment is collected through an official invoice after you apply.',
   },
   {
     id: 'awd-1',

@@ -1,5 +1,6 @@
 import { HelpCircle, Search } from 'lucide-react';
 import { useMemo, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { Accordion } from '@/components/ui/Accordion';
 import { Container } from '@/components/ui/Container';
 import { EmptyState } from '@/components/ui/EmptyState';
@@ -17,7 +18,8 @@ export default function FAQPage() {
     canonicalPath: '/faq',
   });
 
-  const [query, setQuery] = useState('');
+  const [searchParams] = useSearchParams();
+  const [query, setQuery] = useState(() => searchParams.get('q') || '');
   const [selectedCategory, setSelectedCategory] = useState<'All' | FaqCategory>('All');
 
   const filteredItems = useMemo(() => {

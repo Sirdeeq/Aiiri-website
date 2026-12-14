@@ -6,7 +6,7 @@ import { ReadMore } from '@/components/ui/ReadMore';
 import { Reveal } from '@/components/ui/Reveal';
 import { Section } from '@/components/ui/Section';
 import { HOME_CONTENT } from '@/content/home';
-import { editorialImage } from '@/data/editorial-images';
+import { editorialImage, editorialImageFallback } from '@/data/editorial-images';
 
 export function AboutPreviewSection() {
   const { about } = HOME_CONTENT;
@@ -18,11 +18,13 @@ export function AboutPreviewSection() {
           <Reveal className="lg:col-span-6">
             <EditorialImageFrame
               src={editorialImage('aboutPreview')}
+              fallbackSrc={editorialImageFallback('aboutPreview')}
               alt="Modern African agro-processing and agricultural value chain operations"
               label="Continental Mandate"
               caption="Bridging enterprise readiness, policy recognition, and global capital."
               aspect="4/3"
               tone="teal"
+              loading="eager"
             />
           </Reveal>
 

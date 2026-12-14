@@ -1,0 +1,22 @@
+{
+  "name": "AAIRI — African Agribusiness Investment-Readiness & Recognition Initiative",
+  "short_name": "AAIRI",
+  "description": "Connecting African agribusiness SMEs with global capital and recognising leaders who champion agricultural transformation.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "lang": "en",
+  "dir": "ltr",
+  "background_color": "#071208",
+  "theme_color": "#4aa348",
+  "categories": ["business", "education", "finance"],
+  "icons": [
+    {
+      "src": "/branding/aairi-logo.jpeg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}

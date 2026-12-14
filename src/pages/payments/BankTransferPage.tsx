@@ -103,6 +103,7 @@ export default function BankTransferPage() {
     title: 'Pay by bank transfer',
     description: 'Copy the account details, send the invoiced amount, then upload your payment receipt.',
     canonicalPath: `/pay/${token}/bank-transfer`,
+    index: false,
   });
 
   useEffect(() => {

@@ -20,6 +20,7 @@ export default function CheckoutPage() {
     title: 'Secure checkout',
     description: 'Pay an AAIRI programme invoice through Flutterwave or bank transfer.',
     canonicalPath: `/pay/${token}`,
+    index: false,
   });
 
   useEffect(() => {

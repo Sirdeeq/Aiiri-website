@@ -6,6 +6,7 @@ type VisualTone = 'green' | 'teal' | 'gold';
 
 interface EditorialImageFrameProps {
   src?: string;
+  fallbackSrc?: string;
   alt: string;
   label: string;
   caption?: string;
@@ -13,6 +14,7 @@ interface EditorialImageFrameProps {
   tone?: VisualTone;
   className?: string;
   imgClassName?: string;
+  loading?: 'lazy' | 'eager';
 }
 
 const ASPECT_CLASSES: Record<AspectRatio, string> = {
@@ -31,6 +33,7 @@ const TONE_ACCENTS: Record<VisualTone, string> = {
 
 export function EditorialImageFrame({
   src,
+  fallbackSrc,
   alt,
   label,
   caption,
@@ -38,33 +41,48 @@ export function EditorialImageFrame({
   tone = 'green',
   className = '',
   imgClassName = 'object-center',
+  loading = 'lazy',
 }: EditorialImageFrameProps) {
+  const [activeSrc, setActiveSrc] = useState(src);
   const [imgFailed, setImgFailed] = useState(false);
-  const showImage = Boolean(src) && !imgFailed;
+  const showImage = Boolean(activeSrc) && !imgFailed;
 
   useEffect(() => {
+    setActiveSrc(src);
     setImgFailed(false);
   }, [src]);
+
+  const handleError = () => {
+    if (fallbackSrc && activeSrc !== fallbackSrc) {
+      setActiveSrc(fallbackSrc);
+      return;
+    }
+    setImgFailed(true);
+  };
 
   return (
     <figure className={`group relative overflow-hidden rounded-xl border border-border ${className}`}>
       <div className={`relative w-full overflow-hidden ${ASPECT_CLASSES[aspect]}`}>
         {showImage ? (
           <>
-            <motion.img
-              src={src}
-              alt={alt}
-              loading="lazy"
-              referrerPolicy="no-referrer"
-              onError={() => setImgFailed(true)}
+            <motion.div
+              className="h-full w-full"
               initial={{ scale: 1.04 }}
               whileInView={{ scale: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-              className={`h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.04] ${imgClassName}`}
-            />
+            >
+              <img
+                src={activeSrc}
+                alt={alt}
+                loading={loading}
+                decoding="async"
+                onError={handleError}
+                className={`h-full w-full object-cover ${imgClassName} transition-transform duration-700 group-hover:scale-[1.04]`}
+              />
+            </motion.div>
             <div
-              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-black/25"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-black/20"
               aria-hidden="true"
             />
             <div className="absolute inset-0 flex flex-col justify-between p-6 sm:p-8">
@@ -75,8 +93,10 @@ export function EditorialImageFrame({
                 <span className="h-2 w-2 rounded-full bg-accent" aria-hidden="true" />
               </div>
               <div className="max-w-md">
-                <p className="font-display text-sm font-semibold text-white sm:text-base">{alt}</p>
-                {caption && <p className="mt-1 text-xs text-white/80">{caption}</p>}
+                <p className="font-display text-sm font-semibold text-white drop-shadow-sm sm:text-base">
+                  {alt}
+                </p>
+                {caption && <p className="mt-1 text-xs text-white/85 drop-shadow-sm">{caption}</p>}
               </div>
             </div>
           </>

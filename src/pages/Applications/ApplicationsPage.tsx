@@ -25,7 +25,7 @@ const REGISTRATION_JOURNEY = [
   { step: '01', title: 'Review Eligibility', detail: 'Confirm sector alignment and SME readiness criteria.' },
   { step: '02', title: 'Complete Application', detail: 'Submit enterprise profile once Phase 1 opens.' },
   { step: '03', title: 'Selection Notice', detail: 'Receive cohort selection or registration instructions.' },
-  { step: '04', title: 'Approved Payment', detail: 'Pay the published plan on your official invoice link after selection.' },
+  { step: '04', title: 'Approved Payment', detail: 'Pay the fee that is open for today’s date on your official invoice link.' },
   { step: '05', title: 'Confirmation', detail: 'Receive official onboarding credentials and schedule.' },
   { step: '06', title: 'Programme Prep', detail: 'Prepare baseline enterprise data for Weeks 1–2.' },
 ];

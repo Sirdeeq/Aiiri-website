@@ -6,8 +6,10 @@ import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { Container } from '@/components/ui/Container';
 import { EditorialImageFrame } from '@/components/ui/EditorialImageFrame';
+import { EditorialSlideshow } from '@/components/ui/EditorialSlideshow';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { Section } from '@/components/ui/Section';
+import { AWARD_LEADER_SLIDES } from '@/data/award-leaders';
 import { editorialImage } from '@/data/editorial-images';
 import { PROGRAMME_PHASES } from '@/data/programme-phases';
 import { usePageMeta } from '@/hooks/usePageMeta';
@@ -154,14 +156,29 @@ export default function ProgrammePage() {
             </div>
 
             <div className="lg:col-span-5">
-              <EditorialImageFrame
-                src={editorialImage(activePhase.id)}
-                alt={activePhase.title}
-                label={activePhase.phaseLabel}
-                caption={activePhase.expectedOutcomes[0]}
-                aspect="4/3"
-                tone="teal"
-              />
+              {activePhase.id === 'phase-3a' ? (
+                <EditorialSlideshow
+                  slides={AWARD_LEADER_SLIDES.map((leader) => ({
+                    id: leader.id,
+                    src: leader.src,
+                    title: leader.name,
+                    caption: leader.caption,
+                    imgClassName: leader.imgClassName,
+                  }))}
+                  label={activePhase.phaseLabel}
+                  aspect="4/3"
+                />
+              ) : (
+                <EditorialImageFrame
+                  src={editorialImage(activePhase.id)}
+                  alt={activePhase.title}
+                  label={activePhase.phaseLabel}
+                  caption={activePhase.expectedOutcomes[0]}
+                  aspect="4/3"
+                  tone="teal"
+                  imgClassName={activePhase.id === 'phase-2' ? 'object-center' : undefined}
+                />
+              )}
             </div>
           </div>
         </Container>

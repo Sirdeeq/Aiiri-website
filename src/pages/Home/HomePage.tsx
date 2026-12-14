@@ -17,7 +17,7 @@ export default function HomePage() {
   usePageMeta({
     title: 'AAIRI | African Agribusiness Investment-Readiness & Recognition Initiative',
     description:
-      'Connecting African agribusiness SMEs with global capital and recognising leaders who champion agricultural transformation.',
+      'Official AAIRI website (aairi.africa): investment-readiness for African agribusiness SMEs, an eight-week bootcamp, Botswana and Canada investor forums, and awards for agricultural transformation leaders.',
     canonicalPath: '/',
   });
 

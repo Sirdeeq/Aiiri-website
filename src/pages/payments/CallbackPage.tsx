@@ -20,6 +20,7 @@ export default function CallbackPage() {
     title: 'Payment confirmation',
     description: 'Confirming a Flutterwave payment for an AAIRI invoice.',
     canonicalPath: '/pay/callback',
+    index: false,
   });
 
   useEffect(() => {

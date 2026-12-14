@@ -51,6 +51,7 @@ export default function PaymentStatusPage() {
     title: status?.receiptNumber ? 'Payment receipt' : 'Payment status',
     description: 'Official AAIRI programme payment confirmation.',
     canonicalPath: `/pay/${token}/status/${reference}`,
+    index: false,
   });
 
   useEffect(() => {

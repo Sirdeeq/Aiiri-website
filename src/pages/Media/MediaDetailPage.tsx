@@ -1,6 +1,6 @@
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { useEffect, useState } from 'react';
-import { Newspaper } from 'lucide-react';
+import { Download, Newspaper } from 'lucide-react';
 import { Container } from '@/components/ui/Container';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { PageHeader } from '@/components/ui/PageHeader';
@@ -104,6 +104,11 @@ export default function MediaDetailPage({ preview = false }: { preview?: boolean
 
   const cover = mediaAssetUrl(item.coverUrl);
   const embed = typeof item.payload?.videoUrl === 'string' ? item.payload.videoUrl : '';
+  const uploadedVideo = mediaAssetUrl(item.videoAssetUrl);
+  const gallery = item.gallery || [];
+  const documentAsset = item.documentAsset;
+  const documentUrl = mediaAssetUrl(documentAsset?.url);
+  const documentNote = typeof item.payload?.documentNote === 'string' ? item.payload.documentNote : '';
 
   return (
     <>
@@ -124,16 +129,47 @@ export default function MediaDetailPage({ preview = false }: { preview?: boolean
           {cover ? (
             <img src={cover} alt="" className="mt-6 w-full rounded-lg border border-border object-cover" />
           ) : null}
+          {gallery.length > 0 ? (
+            <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {gallery.map((photo) => {
+                const src = mediaAssetUrl(photo.url);
+                return src ? (
+                  <img
+                    key={photo.id}
+                    src={src}
+                    alt={photo.alt || item.title}
+                    className="h-56 w-full rounded-lg border border-border object-cover"
+                  />
+                ) : null;
+              })}
+            </div>
+          ) : null}
           {embed ? (
             <div className="mt-6 aspect-video overflow-hidden rounded-lg border border-border">
-              <iframe title={item.title} src={embed} className="h-full w-full" allow="fullscreen" />
+              <iframe title={item.title} src={embed} className="h-full w-full" allow="fullscreen" allowFullScreen />
+            </div>
+          ) : null}
+          {uploadedVideo ? (
+            <video src={uploadedVideo} className="mt-6 w-full rounded-lg border border-border" controls />
+          ) : null}
+          {documentUrl ? (
+            <div className="mt-6 rounded-lg border border-border bg-surface-elevated p-4">
+              {documentNote ? <p className="text-sm text-muted">{documentNote}</p> : null}
+              <a
+                href={documentUrl}
+                className="mt-2 inline-flex items-center gap-2 text-sm font-semibold text-primary"
+                download={documentAsset?.filename}
+              >
+                <Download className="h-4 w-4" aria-hidden="true" />
+                Download {documentAsset?.filename || 'document'}
+              </a>
             </div>
           ) : null}
           {item.bodyHtml ? (
             <div className="prose-cms mt-8 max-w-3xl" dangerouslySetInnerHTML={{ __html: item.bodyHtml }} />
-          ) : (
+          ) : !gallery.length && !embed && !uploadedVideo && !documentUrl ? (
             <p className="mt-8 text-sm text-muted">This item has no public body copy.</p>
-          )}
+          ) : null}
           {related.length > 0 && (
             <div className="mt-16 border-t border-border pt-8">
               <h2 className="font-display text-lg font-bold">Related</h2>

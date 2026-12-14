@@ -1,6 +1,5 @@
 import { Check, CheckCircle2, ChevronLeft, ChevronRight, Loader2, Plus, Trash2 } from 'lucide-react';
-import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Button } from '@/components/ui/Button';
 import { ServerReadinessBanner, submissionButtonLabel } from '@/components/ui/ServerReadinessBanner';
 import { SubmissionStatus } from '@/components/ui/SubmissionStatus';
@@ -12,7 +11,8 @@ import {
   type Phase1ApplicationPayload,
   type Phase1ApplicationResult,
 } from '@/services/applications/applicationService';
-import { listPublishedPlans, type PublicPlan } from '@/services/payments/planService';
+import { listPublishedPlans } from '@/services/payments/planService';
+import { listCountriesWithStates } from '@/services/geo/countryStateService';
 
 const STEPS = [
   { step: 1, title: 'Founder Profile' },
@@ -29,6 +29,43 @@ const STEPS = [
   { step: 12, title: 'Declaration and Data Protection' },
 ];
 
+const TITLE_OPTIONS = [
+  'Mr.',
+  'Mrs.',
+  'Ms.',
+  'Miss',
+  'Dr.',
+  'Prof.',
+  'Engr.',
+  'Chief',
+  'Prince',
+  'Princess',
+  'Hon.',
+  'Other',
+];
+const GENDER_OPTIONS = ['Female', 'Male', 'Non-binary', 'Prefer not to say', 'Other'];
+const EDUCATION_OPTIONS = [
+  'No formal education',
+  'Primary',
+  'Secondary / High school',
+  'Vocational / Technical',
+  'Diploma / Certificate',
+  "Bachelor's degree",
+  "Master's degree",
+  'Doctorate / PhD',
+  'Other',
+];
+const LANGUAGE_OPTIONS = [
+  'English',
+  'French',
+  'Portuguese',
+  'Arabic',
+  'Swahili',
+  'Yoruba',
+  'Hausa',
+  'Igbo',
+  'Other',
+];
 const OWNER_OPTIONS = ['Yes, sole owner', 'Yes, co-owner', 'N/A', 'Other'];
 const INCLUSION_OPTIONS = ['Yes', 'No', 'Prefer not to say', 'N/A'];
 const REGISTRATION_OPTIONS = ['Registered', 'Registration in Progress', 'Not Yet Registered', 'N/A'];
@@ -227,9 +264,9 @@ const DOC_TYPES: { value: ApplicationDocumentType; label: string }[] = [
 ];
 
 const FIELD =
-  'mt-1.5 w-full rounded-lg border border-border bg-input-bg px-3 py-2 text-sm text-fg outline-none transition-colors focus:border-primary';
+  'mt-1.5 w-full min-h-11 rounded-lg border border-border bg-input-bg px-3 py-2.5 text-sm text-fg outline-none transition-colors focus:border-primary';
 const CHOICE =
-  'inline-flex max-w-full cursor-pointer items-center gap-1.5 rounded-full border border-border bg-input-bg px-2.5 py-1 text-[13px] leading-tight text-fg transition-colors hover:border-primary/60 has-[:checked]:border-primary has-[:checked]:bg-primary/15';
+  'inline-flex max-w-full min-h-11 cursor-pointer items-center gap-2 rounded-lg border border-border bg-input-bg px-3 py-2 text-sm leading-tight text-fg transition-colors hover:border-primary/60 has-[:checked]:border-primary has-[:checked]:bg-primary/15';
 
 const INITIAL_STATE: Phase1ApplicationPayload = {
   personalInfo: {
@@ -374,6 +411,184 @@ function Field({
   );
 }
 
+function NativeSelect({
+  value,
+  onChange,
+  options,
+  placeholder = 'Select an option',
+  disabled = false,
+}: {
+  value: string;
+  onChange: (value: string) => void;
+  options: string[];
+  placeholder?: string;
+  disabled?: boolean;
+}) {
+  return (
+    <select
+      className={`${FIELD} cursor-pointer appearance-auto disabled:cursor-not-allowed disabled:opacity-60`}
+      value={value}
+      disabled={disabled}
+      onChange={(event) => onChange(event.target.value)}
+    >
+      <option value="" disabled>
+        {placeholder}
+      </option>
+      {options.map((option) => (
+        <option key={option} value={option}>
+          {option}
+        </option>
+      ))}
+    </select>
+  );
+}
+
+function uniqueOptions(options: string[]) {
+  const seen = new Set<string>();
+  return options.filter((option) => {
+    const key = option.toLowerCase();
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
+
+function rankTypeaheadOptions(options: string[], query: string) {
+  const unique = uniqueOptions(options);
+  const needle = query.trim().toLowerCase();
+  if (!needle) return unique.slice(0, 80);
+  return unique
+    .map((option) => {
+      const lower = option.toLowerCase();
+      let score = -1;
+      if (lower === needle) score = 0;
+      else if (lower.startsWith(needle)) score = 1;
+      else if (lower.split(/[\s,()/.-]+/).some((word) => word.startsWith(needle))) score = 2;
+      else if (lower.includes(needle)) score = 3;
+      return { option, score };
+    })
+    .filter((item) => item.score >= 0)
+    .sort((a, b) => a.score - b.score || a.option.localeCompare(b.option))
+    .map((item) => item.option)
+    .slice(0, 80);
+}
+
+function TypeaheadSelect({
+  value,
+  onChange,
+  options,
+  placeholder = 'Search and select',
+  disabled = false,
+}: {
+  value: string;
+  onChange: (value: string) => void;
+  options: string[];
+  placeholder?: string;
+  disabled?: boolean;
+}) {
+  const rootRef = useRef<HTMLDivElement>(null);
+  const focusedRef = useRef(false);
+  const [open, setOpen] = useState(false);
+  const [query, setQuery] = useState(value);
+  const [highlight, setHighlight] = useState(0);
+
+  useEffect(() => {
+    if (!focusedRef.current) setQuery(value);
+  }, [value]);
+
+  useEffect(() => {
+    function handlePointer(event: MouseEvent) {
+      if (!rootRef.current?.contains(event.target as Node)) {
+        focusedRef.current = false;
+        setOpen(false);
+        setQuery(value);
+      }
+    }
+    document.addEventListener('mousedown', handlePointer);
+    return () => document.removeEventListener('mousedown', handlePointer);
+  }, [value]);
+
+  const filtered = useMemo(() => rankTypeaheadOptions(options, query), [options, query]);
+
+  function choose(option: string) {
+    onChange(option);
+    setQuery(option);
+    setOpen(false);
+  }
+
+  return (
+    <div ref={rootRef} className="relative">
+      <input
+        className={`${FIELD} disabled:cursor-not-allowed disabled:opacity-60`}
+        value={query}
+        disabled={disabled}
+        placeholder={placeholder}
+        autoComplete="off"
+        autoCorrect="off"
+        autoCapitalize="off"
+        spellCheck={false}
+        role="combobox"
+        aria-expanded={open}
+        aria-autocomplete="list"
+        onFocus={() => {
+          focusedRef.current = true;
+          if (!disabled) setOpen(true);
+        }}
+        onChange={(event) => {
+          setQuery(event.target.value);
+          setHighlight(0);
+          setOpen(true);
+          if (value) onChange('');
+        }}
+        onKeyDown={(event) => {
+          if (event.key === 'ArrowDown') {
+            event.preventDefault();
+            setOpen(true);
+            setHighlight((index) => Math.min(index + 1, Math.max(filtered.length - 1, 0)));
+          } else if (event.key === 'ArrowUp') {
+            event.preventDefault();
+            setHighlight((index) => Math.max(index - 1, 0));
+          } else if (event.key === 'Enter' && open && filtered[highlight]) {
+            event.preventDefault();
+            choose(filtered[highlight]);
+          } else if (event.key === 'Escape') {
+            setOpen(false);
+            setQuery(value);
+          }
+        }}
+      />
+      {open && !disabled ? (
+        <ul
+          role="listbox"
+          className="absolute z-20 mt-1 max-h-56 w-full overflow-auto rounded-lg border border-border bg-bg py-1 shadow-lg"
+        >
+          {filtered.length ? (
+            filtered.map((option, index) => (
+              <li key={`${option}-${index}`}>
+                <button
+                  type="button"
+                  role="option"
+                  aria-selected={option === value}
+                  className={`flex w-full px-3 py-2 text-left text-sm ${
+                    index === highlight ? 'bg-primary/15 text-fg' : 'text-fg hover:bg-hover'
+                  }`}
+                  onMouseEnter={() => setHighlight(index)}
+                  onMouseDown={(event) => event.preventDefault()}
+                  onClick={() => choose(option)}
+                >
+                  {option}
+                </button>
+              </li>
+            ))
+          ) : (
+            <li className="px-3 py-2 text-sm text-muted">No matches</li>
+          )}
+        </ul>
+      ) : null}
+    </div>
+  );
+}
+
 function RadioGroup({
   name,
   options,
@@ -392,7 +607,7 @@ function RadioGroup({
           <input
             type="radio"
             name={name}
-            className="size-3.5 shrink-0 accent-primary"
+            className="size-4 shrink-0 accent-primary"
             checked={value === option}
             onChange={() => onChange(option)}
           />
@@ -418,7 +633,7 @@ function CheckboxGroup({
         <label key={option} className={CHOICE}>
           <input
             type="checkbox"
-            className="size-3.5 shrink-0 accent-primary"
+            className="size-4 shrink-0 accent-primary"
             checked={selected.includes(option)}
             onChange={() => onToggle(option)}
           />
@@ -439,9 +654,8 @@ function WordHint({ value, max }: { value: string; max: number }) {
 }
 
 export function Phase1ApplicationForm() {
-  const [searchParams] = useSearchParams();
-  const [plans, setPlans] = useState<PublicPlan[]>([]);
   const [activeStep, setActiveStep] = useState(1);
+  const [countries, setCountries] = useState<{ name: string; states: string[] }[]>([]);
   const [form, setForm] = useState<Phase1ApplicationPayload>(INITIAL_STATE);
   const [declarationConfirmed, setDeclarationConfirmed] = useState(false);
   const [dataProtectionAccepted, setDataProtectionAccepted] = useState(false);
@@ -463,18 +677,18 @@ export function Phase1ApplicationForm() {
   }, [activeStep]);
 
   useEffect(() => {
-    const preset = searchParams.get('plan') || '';
     listPublishedPlans()
-      .then((items) => {
-        setPlans(items);
-        setForm((previous) => {
-          if (previous.selectedPlanSlug) return previous;
-          const match = items.find((item) => item.slug === preset) || items.find((item) => item.isRecommended);
-          return { ...previous, selectedPlanSlug: match?.slug || items[0]?.slug || '' };
-        });
+      .then((schedule) => {
+        const plan = schedule.currentPlan;
+        if (plan?.slug) {
+          setForm((previous) => ({ ...previous, selectedPlanSlug: plan.slug }));
+        }
       })
-      .catch(() => setPlans([]));
-  }, [searchParams]);
+      .catch(() => undefined);
+    listCountriesWithStates()
+      .then(setCountries)
+      .catch(() => setCountries([]));
+  }, []);
 
   useEffect(() => {
     if (activeStep !== 12) return;
@@ -501,6 +715,12 @@ export function Phase1ApplicationForm() {
     });
   }, [activeStep]);
 
+  const countryNames = useMemo(() => countries.map((item) => item.name), [countries]);
+  const stateOptions = useMemo(
+    () => countries.find((item) => item.name === form.personalInfo.country)?.states || [],
+    [countries, form.personalInfo.country],
+  );
+
   const toggleArrayItem = (list: string[], item: string, max?: number) => {
     if (list.includes(item)) return list.filter((entry) => entry !== item);
     if (max && list.length >= max) return list;
@@ -514,8 +734,11 @@ export function Phase1ApplicationForm() {
     if (step === 1) {
       if (personalInfo.fullName.trim().length < 2) errors.fullName = 'Full name is required.';
       if (personalInfo.title.trim().length < 2) errors.title = 'Title is required.';
-      if (personalInfo.gender.trim().length < 1) errors.gender = 'Gender is required.';
-      if (!/^\d{1,3}$/.test(personalInfo.age.trim())) errors.age = 'Age is required.';
+      if (personalInfo.gender.trim().length < 1) errors.gender = 'Please select your gender.';
+      const ageValue = Number(personalInfo.age);
+      if (!Number.isInteger(ageValue) || ageValue < 16 || ageValue > 99) {
+        errors.age = 'Enter your age as a number between 16 and 99.';
+      }
       if (personalInfo.country.trim().length < 2) errors.country = 'Country is required.';
       if (personalInfo.region.trim().length < 2) errors.region = 'County / province / region / state is required.';
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(personalInfo.email.trim())) {
@@ -853,32 +1076,6 @@ export function Phase1ApplicationForm() {
       </div>
 
       <div className="space-y-4 px-4 py-4 sm:px-6 sm:py-5">
-        {plans.length > 0 && (
-          <div className="rounded-lg border border-border bg-bg p-3">
-            <p className="text-xs font-semibold uppercase tracking-wide text-primary">Programme plan</p>
-            <div className="mt-2 grid gap-2 sm:grid-cols-3">
-              {plans.map((plan) => {
-                const selected = form.selectedPlanSlug === plan.slug;
-                return (
-                  <button
-                    key={plan.id}
-                    type="button"
-                    onClick={() => setForm((previous) => ({ ...previous, selectedPlanSlug: plan.slug }))}
-                    className={`rounded-lg border px-3 py-2 text-left text-sm ${
-                      selected ? 'border-primary bg-primary/10' : 'border-border'
-                    }`}
-                  >
-                    <span className="font-semibold">{plan.name}</span>
-                    {plan.isRecommended ? <span className="ml-2 text-[10px] uppercase text-primary">Recommended</span> : null}
-                    <span className="mt-1 block text-xs text-muted">
-                      {plan.currency} {Number(plan.amount).toLocaleString()}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        )}
         {activeStep === 1 && (
           <>
             <p className="text-xs leading-snug text-muted sm:text-sm">
@@ -895,56 +1092,85 @@ export function Phase1ApplicationForm() {
                   }
                 />
               </Field>
-              <Field
-                label="Title"
-                required
-                hint="Mr., Mrs., Ms., Miss, Dr., Prince, Princess, Cmdr., etc."
-                error={stepErrors.title}
-              >
-                <input
-                  className={FIELD}
+              <Field label="Title" required error={stepErrors.title}>
+                <NativeSelect
                   value={form.personalInfo.title}
-                  onChange={(e) =>
-                    setForm((p) => ({ ...p, personalInfo: { ...p.personalInfo, title: e.target.value } }))
+                  options={TITLE_OPTIONS}
+                  placeholder="Select title"
+                  onChange={(title) =>
+                    setForm((p) => ({ ...p, personalInfo: { ...p.personalInfo, title } }))
                   }
                 />
               </Field>
               <Field label="Gender" required error={stepErrors.gender}>
-                <input
-                  className={FIELD}
+                <NativeSelect
                   value={form.personalInfo.gender}
-                  onChange={(e) =>
-                    setForm((p) => ({ ...p, personalInfo: { ...p.personalInfo, gender: e.target.value } }))
+                  options={GENDER_OPTIONS}
+                  placeholder="Select gender"
+                  onChange={(gender) =>
+                    setForm((p) => ({ ...p, personalInfo: { ...p.personalInfo, gender } }))
                   }
                 />
               </Field>
               <Field label="Age" required error={stepErrors.age}>
                 <input
-                  className={FIELD}
+                  type="number"
                   inputMode="numeric"
+                  min={16}
+                  max={99}
+                  step={1}
+                  className={FIELD}
                   value={form.personalInfo.age}
                   onChange={(e) =>
-                    setForm((p) => ({ ...p, personalInfo: { ...p.personalInfo, age: e.target.value } }))
+                    setForm((p) => ({
+                      ...p,
+                      personalInfo: {
+                        ...p.personalInfo,
+                        age: e.target.value.replace(/[^\d]/g, '').slice(0, 2),
+                      },
+                    }))
                   }
                 />
               </Field>
               <Field label="Country" required error={stepErrors.country}>
-                <input
-                  className={FIELD}
+                <TypeaheadSelect
                   value={form.personalInfo.country}
-                  onChange={(e) =>
-                    setForm((p) => ({ ...p, personalInfo: { ...p.personalInfo, country: e.target.value } }))
+                  options={countryNames}
+                  placeholder={countryNames.length ? 'Search country' : 'Loading countries…'}
+                  disabled={!countryNames.length}
+                  onChange={(country) =>
+                    setForm((p) => ({
+                      ...p,
+                      personalInfo: { ...p.personalInfo, country, region: '' },
+                    }))
                   }
                 />
               </Field>
               <Field label="County / Province / Region / State" required error={stepErrors.region}>
-                <input
-                  className={FIELD}
-                  value={form.personalInfo.region}
-                  onChange={(e) =>
-                    setForm((p) => ({ ...p, personalInfo: { ...p.personalInfo, region: e.target.value } }))
-                  }
-                />
+                {stateOptions.length ? (
+                  <TypeaheadSelect
+                    value={form.personalInfo.region}
+                    options={stateOptions}
+                    placeholder="Search state / region"
+                    disabled={!form.personalInfo.country}
+                    onChange={(region) =>
+                      setForm((p) => ({
+                        ...p,
+                        personalInfo: { ...p.personalInfo, region },
+                      }))
+                    }
+                  />
+                ) : (
+                  <input
+                    className={`${FIELD} disabled:cursor-not-allowed disabled:opacity-60`}
+                    placeholder={form.personalInfo.country ? 'Type state / region' : 'Select a country first'}
+                    disabled={!form.personalInfo.country}
+                    value={form.personalInfo.region}
+                    onChange={(e) =>
+                      setForm((p) => ({ ...p, personalInfo: { ...p.personalInfo, region: e.target.value } }))
+                    }
+                  />
+                )}
               </Field>
               <Field label="Email Address" required error={stepErrors.email}>
                 <input
@@ -967,25 +1193,27 @@ export function Phase1ApplicationForm() {
                 />
               </Field>
               <Field label="Highest Level of Education" required error={stepErrors.highestEducation}>
-                <input
-                  className={FIELD}
+                <NativeSelect
                   value={form.personalInfo.highestEducation}
-                  onChange={(e) =>
+                  options={EDUCATION_OPTIONS}
+                  placeholder="Select education level"
+                  onChange={(highestEducation) =>
                     setForm((p) => ({
                       ...p,
-                      personalInfo: { ...p.personalInfo, highestEducation: e.target.value },
+                      personalInfo: { ...p.personalInfo, highestEducation },
                     }))
                   }
                 />
               </Field>
               <Field label="Preferred Language" required error={stepErrors.preferredLanguage}>
-                <input
-                  className={FIELD}
+                <NativeSelect
                   value={form.personalInfo.preferredLanguage}
-                  onChange={(e) =>
+                  options={LANGUAGE_OPTIONS}
+                  placeholder="Select language"
+                  onChange={(preferredLanguage) =>
                     setForm((p) => ({
                       ...p,
-                      personalInfo: { ...p.personalInfo, preferredLanguage: e.target.value },
+                      personalInfo: { ...p.personalInfo, preferredLanguage },
                     }))
                   }
                 />
@@ -1854,7 +2082,7 @@ export function Phase1ApplicationForm() {
                 <select
                   value={newDocType}
                   onChange={(e) => setNewDocType(e.target.value as ApplicationDocumentType)}
-                  className="rounded-lg border border-border bg-input-bg px-3.5 py-2.5 text-sm text-fg"
+                  className={`${FIELD} mt-0 cursor-pointer appearance-auto`}
                 >
                   {DOC_TYPES.map((dt) => (
                     <option key={dt.value} value={dt.value}>

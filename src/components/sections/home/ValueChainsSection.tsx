@@ -97,10 +97,11 @@ export function ValueChainsSection() {
           <div className="order-2 lg:order-1 lg:col-span-5">
             <div className="lg:sticky lg:top-24">
               <EditorialImageFrame
+                key={selected.id}
                 src={editorialImage(selected.id)}
                 alt={selected.title}
                 label="Value Chain Focus"
-                caption={selected.title}
+                caption={teaser}
                 aspect="4/3"
                 tone="green"
               />

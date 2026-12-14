@@ -2,7 +2,9 @@ import { MapPin } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { useEffect, useId, useState } from 'react';
 import { Badge } from '@/components/ui/Badge';
+import { EditorialImageFrame } from '@/components/ui/EditorialImageFrame';
 import { CORRIDOR_NODES } from '@/data/countries';
+import { editorialImage } from '@/data/editorial-images';
 
 const HUBS = [
   {
@@ -258,7 +260,7 @@ export function CorridorMap() {
 
       <div className="lg:col-span-5">
         <Badge variant="default">Proposed Corridor Hub</Badge>
-        <div className="relative min-h-[12rem]">
+        <div className="relative mt-4">
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={activeNode.id}
@@ -267,13 +269,19 @@ export function CorridorMap() {
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: reduceMotion ? 0 : 0.32, ease: EASE }}
             >
-              <p className="mt-4 text-xs font-bold uppercase tracking-widest text-primary">
-                {activeNode.region}
-              </p>
-              <h3 className="mt-2 font-display text-2xl font-extrabold text-fg sm:text-3xl">
+              <EditorialImageFrame
+                src={editorialImage(activeNode.id)}
+                alt={activeNode.location}
+                label="Corridor location"
+                caption={activeNode.region}
+                aspect="16/9"
+                tone="teal"
+                loading="eager"
+              />
+              <h3 className="mt-4 font-display text-2xl font-extrabold text-fg sm:text-3xl">
                 {activeNode.location}
               </h3>
-              <p className="mt-4 text-base leading-relaxed text-muted">{activeNode.role}</p>
+              <p className="mt-3 text-base leading-relaxed text-muted">{activeNode.role}</p>
               <p className="mt-5 border-t border-hairline pt-4 text-xs text-muted">{activeNode.note}</p>
             </motion.div>
           </AnimatePresence>

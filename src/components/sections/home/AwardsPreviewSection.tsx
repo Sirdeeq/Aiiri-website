@@ -1,11 +1,11 @@
 import { ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { Container } from '@/components/ui/Container';
-import { EditorialImageFrame } from '@/components/ui/EditorialImageFrame';
+import { EditorialSlideshow } from '@/components/ui/EditorialSlideshow';
 import { CollapsibleItems } from '@/components/ui/ReadMore';
 import { Reveal } from '@/components/ui/Reveal';
 import { AWARD_CATEGORIES } from '@/data/award-categories';
-import { editorialImage } from '@/data/editorial-images';
+import { AWARD_LEADER_SLIDES } from '@/data/award-leaders';
 
 export function AwardsPreviewSection() {
   return (
@@ -55,13 +55,16 @@ export function AwardsPreviewSection() {
           </Reveal>
 
           <Reveal delay={0.08} className="lg:col-span-6">
-            <EditorialImageFrame
-              src={editorialImage('awards')}
-              alt="International policy dialogue and agricultural leadership recognition conference"
-              label="Flagship Recognition"
-              caption="Honouring policy leadership, impact investment, and agricultural innovation."
+            <EditorialSlideshow
+              slides={AWARD_LEADER_SLIDES.map((leader) => ({
+                id: leader.id,
+                src: leader.src,
+                title: leader.name,
+                caption: leader.caption,
+                imgClassName: leader.imgClassName,
+              }))}
+              label="Contributing Leaders"
               aspect="4/5"
-              tone="gold"
             />
           </Reveal>
         </div>

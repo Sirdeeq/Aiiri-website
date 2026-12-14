@@ -8,6 +8,7 @@ export default function NotFoundPage() {
   usePageMeta({
     title: 'Page Not Found',
     description: 'The requested AAIRI page could not be found.',
+    index: false,
   });
 
   return (

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OpenSearchDescription xmlns="http://a9.com/-/spec/opensearch/1.1/">
+  <ShortName>AAIRI</ShortName>
+  <Description>Search AAIRI — African agribusiness investment-readiness</Description>
+  <InputEncoding>UTF-8</InputEncoding>
+  <Image width="16" height="16" type="image/jpeg">https://www.aairi.africa/branding/aairi-logo.jpeg</Image>
+  <Url type="text/html" method="get" template="https://www.aairi.africa/faq?q={searchTerms}"/>
+</OpenSearchDescription>
