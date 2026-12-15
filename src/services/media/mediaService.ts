@@ -17,7 +17,7 @@ export interface PublicMediaItem {
   bodyHtml?: string;
   seo?: { title?: string; description?: string };
   tags?: { id: number; name: string; slug: string }[];
-  gallery?: { id: number; url: string; alt?: string }[];
+  gallery?: { id: number; url: string; alt?: string; caption?: string }[];
   videoAssetUrl?: string | null;
   documentAsset?: { id: number; url: string; filename: string; mimeType: string } | null;
 }

@@ -1,14 +1,14 @@
-import { FileText, Image, Newspaper, Video } from 'lucide-react';
-import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Newspaper } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { EditorialMasonry } from '@/components/media/EditorialMasonry';
+import { GalleryFilters } from '@/components/media/GalleryFilters';
+import { GalleryFloatingNav } from '@/components/media/GalleryFloatingNav';
+import { GalleryLightbox } from '@/components/media/GalleryLightbox';
+import type { GalleryPhoto } from '@/components/media/galleryTypes';
 import { Container } from '@/components/ui/Container';
-import { EditorialImageFrame } from '@/components/ui/EditorialImageFrame';
-import { editorialImage } from '@/data/editorial-images';
 import { EmptyState } from '@/components/ui/EmptyState';
-import { PageHeader } from '@/components/ui/PageHeader';
-import { Section } from '@/components/ui/Section';
 import { usePageMeta } from '@/hooks/usePageMeta';
-import { ApiClientError } from '@/services/api/client';
 import { listMedia, mediaAssetUrl, mediaTypeQuery, type PublicMediaItem } from '@/services/media/mediaService';
 
 type MediaCategory =
@@ -20,34 +20,72 @@ type MediaCategory =
   | 'Videos'
   | 'Documents';
 
-const MEDIA_TABS: { label: MediaCategory; icon: typeof Newspaper }[] = [
-  { label: 'All', icon: Newspaper },
-  { label: 'Articles', icon: Newspaper },
-  { label: 'Announcements', icon: Newspaper },
-  { label: 'Press Releases', icon: FileText },
-  { label: 'Photo Gallery', icon: Image },
-  { label: 'Videos', icon: Video },
-  { label: 'Documents', icon: FileText },
+const MEDIA_TABS: MediaCategory[] = [
+  'All',
+  'Articles',
+  'Announcements',
+  'Press Releases',
+  'Photo Gallery',
+  'Videos',
+  'Documents',
 ];
 
-function formatDate(value: string | null) {
+function yearOf(value: string | null) {
   if (!value) return '';
-  return new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(value));
+  return String(new Date(value).getFullYear());
+}
+
+function photosFromItems(items: PublicMediaItem[], flattenGalleries: boolean): GalleryPhoto[] {
+  const photos: GalleryPhoto[] = [];
+  items.forEach((item) => {
+    const year = yearOf(item.publishedAt);
+    const category = item.categoryName || item.contentType.replaceAll('_', ' ');
+    if (flattenGalleries && item.contentType === 'gallery' && item.gallery?.length) {
+      item.gallery.forEach((photo) => {
+        const src = mediaAssetUrl(photo.url);
+        if (!src) return;
+        photos.push({
+          id: `${item.id}-${photo.id}`,
+          src,
+          alt: photo.alt || item.title,
+          caption: photo.caption || item.title,
+          category,
+          year,
+          href: `/media/${item.slug}`,
+        });
+      });
+      return;
+    }
+    const cover = mediaAssetUrl(item.coverUrl);
+    if (!cover) return;
+    photos.push({
+      id: item.id,
+      src: cover,
+      alt: item.title,
+      caption: item.title,
+      category,
+      year,
+      href: `/media/${item.slug}`,
+    });
+  });
+  return photos;
 }
 
 export default function MediaPage({ initialTab = 'All' }: { initialTab?: MediaCategory }) {
   usePageMeta({
-    title: initialTab === 'Articles' ? 'Blog' : 'Media & Updates',
+    title: initialTab === 'Articles' ? 'Blog' : 'Media & Gallery',
     description:
-      'Official AAIRI programme announcements, press releases, approved photo and video galleries, and downloadable documents.',
+      'AAIRI visual journal — events, workshops, field visits, conferences, and documentary photography from African agribusiness programmes.',
     canonicalPath: initialTab === 'Articles' ? '/blog' : '/media',
   });
 
+  const navigate = useNavigate();
+  const filterRef = useRef<HTMLDivElement>(null);
   const [activeTab, setActiveTab] = useState<MediaCategory>(initialTab);
   const [items, setItems] = useState<PublicMediaItem[]>([]);
-  const [featured, setFeatured] = useState<PublicMediaItem | null>(null);
   const [error, setError] = useState<'empty' | 'unavailable' | null>(null);
   const [loading, setLoading] = useState(true);
+  const [lightbox, setLightbox] = useState<number | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -55,18 +93,13 @@ export default function MediaPage({ initialTab = 'All' }: { initialTab?: MediaCa
       setLoading(true);
       setError(null);
       try {
-        const [list, featureList] = await Promise.all([
-          listMedia({ type: mediaTypeQuery(activeTab), pageSize: 24 }),
-          listMedia({ featured: true, pageSize: 1 }),
-        ]);
+        const list = await listMedia({ type: mediaTypeQuery(activeTab), pageSize: 48 });
         if (cancelled) return;
         setItems(list.data.items);
-        setFeatured(featureList.data.items[0] || null);
         if (list.data.items.length === 0) setError('empty');
-      } catch (err) {
+      } catch {
         if (cancelled) return;
-        if (err instanceof ApiClientError && err.code === 'BACKEND_NOT_CONFIGURED') setError('unavailable');
-        else setError('unavailable');
+        setError('unavailable');
         setItems([]);
       } finally {
         if (!cancelled) setLoading(false);
@@ -78,76 +111,49 @@ export default function MediaPage({ initialTab = 'All' }: { initialTab?: MediaCa
     };
   }, [activeTab]);
 
-  const featuredCover = mediaAssetUrl(featured?.coverUrl);
+  const flatten = activeTab === 'All' || activeTab === 'Photo Gallery';
+  const photos = useMemo(() => photosFromItems(items, flatten), [items, flatten]);
+
+  function openPhoto(index: number) {
+    const photo = photos[index];
+    if (flatten && activeTab === 'Photo Gallery') {
+      setLightbox(index);
+      return;
+    }
+    if (photo?.href) navigate(photo.href);
+    else setLightbox(index);
+  }
 
   return (
-    <>
-      <PageHeader
-        eyebrow="Media Centre"
-        title={initialTab === 'Articles' ? 'Blog' : 'Media & Updates'}
-        description="Official programme announcements, press releases, approved event galleries, and downloadable documents appear here only after they are published."
-        breadcrumbs={[{ label: initialTab === 'Articles' ? 'Blog' : 'Media & Updates' }]}
-      />
-
-      <Section>
+    <div className="bg-bg pb-24">
+      <div className="border-b border-hairline px-4 py-8 sm:px-8 sm:py-10">
         <Container>
-          <div className="mb-10 grid items-center gap-8 border-b border-hairline pb-10 lg:grid-cols-12">
-            <div className="lg:col-span-7">
-              {featured && featuredCover ? (
-                <Link to={`/media/${featured.slug}`} className="block">
-                  <img src={featuredCover} alt="" className="aspect-video w-full rounded-lg object-cover" />
-                  <p className="mt-3 font-display text-lg font-bold">{featured.title}</p>
-                </Link>
-              ) : (
-                <EditorialImageFrame
-                  src={editorialImage('media')}
-                  alt="AAIRI 2026–2027 official media and communications archive"
-                  label="Featured Media Slot"
-                  caption="Approved press photography and programme highlights will appear here."
-                  aspect="16/9"
-                  tone="green"
-                />
-              )}
-            </div>
-            <div className="lg:col-span-5">
-              <p className="font-display text-xs font-bold uppercase tracking-[0.2em] text-primary">
-                Press &amp; Communications
-              </p>
-              <h2 className="mt-3 text-2xl font-extrabold text-fg sm:text-3xl">
-                Official Newsroom &amp; Approved Documents
-              </h2>
-              <p className="mt-3 text-sm leading-relaxed text-muted">
-                All media releases, event galleries, and downloadable prospectuses published in this centre are
-                vetted by Adesewa Concept Ltd and AAIRI’s communications partners.
-              </p>
-            </div>
+          <p className="font-display text-[11px] font-bold uppercase tracking-[0.22em] text-primary">AAIRI Media</p>
+          <div className="mt-2 flex flex-wrap items-end justify-between gap-4">
+            <h1 className="font-display text-3xl font-extrabold tracking-tight text-fg sm:text-4xl">
+              Visual Journal
+            </h1>
+            <p className="max-w-md text-sm leading-relaxed text-muted">
+              Events, workshops, field visits, conferences, and community photography from the AAIRI programme.
+            </p>
           </div>
-
-          <div className="flex flex-wrap gap-2 pb-6">
-            {MEDIA_TABS.map((tab) => {
-              const Icon = tab.icon;
-              const isActive = activeTab === tab.label;
-              return (
-                <button
-                  key={tab.label}
-                  type="button"
-                  onClick={() => setActiveTab(tab.label)}
-                  className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold transition-colors cursor-pointer ${
-                    isActive
-                      ? 'bg-primary text-primary-fg'
-                      : 'border border-border bg-surface text-muted hover:text-fg'
-                  }`}
-                >
-                  <Icon className="h-3.5 w-3.5" aria-hidden="true" />
-                  {tab.label}
-                </button>
-              );
-            })}
+          <div ref={filterRef} className="mt-6">
+            <GalleryFilters options={MEDIA_TABS} value={activeTab} onChange={(value) => setActiveTab(value as MediaCategory)} />
           </div>
+        </Container>
+      </div>
 
-          {loading && <p className="text-sm text-muted">Loading published items…</p>}
+      {loading ? (
+        <div className="columns-1 gap-1 p-1 sm:columns-2 min-[1100px]:columns-3">
+          {Array.from({ length: 9 }, (_, index) => (
+            <div key={index} className="mb-1 h-64 animate-pulse bg-surface-elevated" />
+          ))}
+        </div>
+      ) : null}
 
-          {!loading && error === 'unavailable' && (
+      {!loading && error === 'unavailable' ? (
+        <Container>
+          <div className="py-16">
             <EmptyState
               icon={Newspaper}
               title="Newsroom is temporarily unavailable"
@@ -155,45 +161,35 @@ export default function MediaPage({ initialTab = 'All' }: { initialTab?: MediaCa
               ctaLabel="Submit a Media Enquiry"
               ctaTo="/contact?category=Media+enquiry"
             />
-          )}
+          </div>
+        </Container>
+      ) : null}
 
-          {!loading && error === 'empty' && (
+      {!loading && error === 'empty' ? (
+        <Container>
+          <div className="py-16">
             <EmptyState
               icon={Newspaper}
-              title={`No approved ${activeTab === 'All' ? 'media items' : activeTab.toLowerCase()} published yet`}
-              description="In line with AAIRI’s content governance standards, no placeholder press releases, unapproved photographs, or unconfirmed announcements are displayed."
+              title="No published photographs yet"
+              description="Approved galleries appear here after they are published from the AAIRI media desk."
               ctaLabel="Submit a Media Enquiry"
               ctaTo="/contact?category=Media+enquiry"
             />
-          )}
-
-          {!loading && items.length > 0 && (
-            <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {items.map((item) => {
-                const cover = mediaAssetUrl(item.coverUrl);
-                return (
-                  <li key={item.id} className="overflow-hidden rounded-lg border border-border bg-surface">
-                    <Link to={`/media/${item.slug}`} className="block hover:opacity-90">
-                      {cover ? (
-                        <img src={cover} alt="" className="aspect-video w-full object-cover" />
-                      ) : (
-                        <div className="aspect-video bg-surface-elevated" />
-                      )}
-                      <div className="p-4">
-                        <p className="text-[11px] font-semibold uppercase tracking-wide text-muted">
-                          {item.categoryName || item.contentType.replaceAll('_', ' ')} · {formatDate(item.publishedAt)}
-                        </p>
-                        <h3 className="mt-2 font-display text-lg font-bold">{item.title}</h3>
-                        {item.excerpt ? <p className="mt-2 line-clamp-3 text-sm text-muted">{item.excerpt}</p> : null}
-                      </div>
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-          )}
+          </div>
         </Container>
-      </Section>
-    </>
+      ) : null}
+
+      {!loading && photos.length > 0 ? (
+        <div className="px-1 pt-1">
+          <EditorialMasonry photos={photos} onSelect={openPhoto} />
+        </div>
+      ) : null}
+
+      <GalleryFloatingNav
+        countLabel={`${photos.length} frames`}
+        onFilter={() => filterRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' })}
+      />
+      <GalleryLightbox photos={photos} index={lightbox} onClose={() => setLightbox(null)} onIndex={setLightbox} />
+    </div>
   );
 }
