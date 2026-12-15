@@ -16,6 +16,18 @@ function formatDate(value: string | null) {
   return new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(value));
 }
 
+function MediaImage({ src, alt, className }: { src: string; alt: string; className?: string }) {
+  const [failed, setFailed] = useState(false);
+  if (failed) {
+    return (
+      <div className={`flex items-center justify-center bg-surface-elevated text-sm text-muted ${className || ''}`}>
+        Image unavailable
+      </div>
+    );
+  }
+  return <img src={src} alt={alt} className={className} onError={() => setFailed(true)} />;
+}
+
 export default function MediaDetailPage({ preview = false }: { preview?: boolean }) {
   const { slug, token } = useParams();
   const [item, setItem] = useState<PublicMediaItem | null>(null);
@@ -53,6 +65,10 @@ export default function MediaDetailPage({ preview = false }: { preview?: boolean
       cancelled = true;
     };
   }, [slug, token, preview]);
+
+  useEffect(() => {
+    if (!preview && item?.id) trackContentView(item.id, `/media/${item.slug}`, item.title);
+  }, [item?.id, item?.slug, item?.title, preview]);
 
   usePageMeta({
     title: item?.seo?.title || item?.title || (preview ? 'Preview' : 'Media'),
@@ -111,10 +127,7 @@ export default function MediaDetailPage({ preview = false }: { preview?: boolean
   const documentAsset = item.documentAsset;
   const documentUrl = mediaAssetUrl(documentAsset?.url);
   const documentNote = typeof item.payload?.documentNote === 'string' ? item.payload.documentNote : '';
-
-  useEffect(() => {
-    if (!preview && item?.id) trackContentView(item.id, `/media/${item.slug}`, item.title);
-  }, [item?.id, item?.slug, item?.title, preview]);
+  const isPdf = Boolean(documentAsset?.mimeType?.includes('pdf') || documentUrl?.toLowerCase().includes('.pdf'));
 
   return (
     <>
@@ -132,20 +145,21 @@ export default function MediaDetailPage({ preview = false }: { preview?: boolean
             </p>
           ) : null}
           <p className="text-xs font-semibold uppercase tracking-wide text-muted">{formatDate(item.publishedAt)}</p>
-          {cover ? (
-            <img src={cover} alt="" className="mt-6 w-full rounded-lg border border-border object-cover" />
+          {cover && gallery.length === 0 ? (
+            <MediaImage src={cover} alt={item.title} className="mt-6 w-full rounded-lg border border-border bg-surface object-contain" />
           ) : null}
           {gallery.length > 0 ? (
             <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {gallery.map((photo) => {
                 const src = mediaAssetUrl(photo.url);
                 return src ? (
-                  <img
-                    key={photo.id}
-                    src={src}
-                    alt={photo.alt || item.title}
-                    className="h-56 w-full rounded-lg border border-border object-cover"
-                  />
+                  <a key={photo.id} href={src} target="_blank" rel="noreferrer" className="block overflow-hidden rounded-lg border border-border bg-surface">
+                    <MediaImage
+                      src={src}
+                      alt={photo.alt || item.title}
+                      className="h-64 w-full object-contain"
+                    />
+                  </a>
                 ) : null;
               })}
             </div>
@@ -159,11 +173,14 @@ export default function MediaDetailPage({ preview = false }: { preview?: boolean
             <video src={uploadedVideo} className="mt-6 w-full rounded-lg border border-border" controls />
           ) : null}
           {documentUrl ? (
-            <div className="mt-6 rounded-lg border border-border bg-surface-elevated p-4">
+            <div className="mt-6 space-y-4 rounded-lg border border-border bg-surface-elevated p-4">
               {documentNote ? <p className="text-sm text-muted">{documentNote}</p> : null}
+              {isPdf ? (
+                <iframe title={item.title} src={documentUrl} className="h-[70vh] w-full rounded-md border border-border bg-surface" />
+              ) : null}
               <a
                 href={documentUrl}
-                className="mt-2 inline-flex items-center gap-2 text-sm font-semibold text-primary"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-primary"
                 download={documentAsset?.filename}
                 onClick={() => {
                   if (item.id) void recordDownload(item.id);
@@ -174,7 +191,7 @@ export default function MediaDetailPage({ preview = false }: { preview?: boolean
               </a>
             </div>
           ) : null}
-          {item.contentType !== 'gallery' && item.bodyHtml ? (
+          {item.contentType !== 'gallery' && item.bodyHtml?.trim() ? (
             <div className="prose-cms mt-8 max-w-3xl" dangerouslySetInnerHTML={{ __html: item.bodyHtml }} />
           ) : !gallery.length && !embed && !uploadedVideo && !documentUrl && item.contentType !== 'gallery' ? (
             <p className="mt-8 text-sm text-muted">This item has no public body copy.</p>

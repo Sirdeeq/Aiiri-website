@@ -48,7 +48,12 @@ export function mediaAssetUrl(path: string | null | undefined) {
   if (path.startsWith('http://') || path.startsWith('https://')) return path;
   const base = getApiBaseUrl();
   if (!base) return null;
-  return `${base}${path.startsWith('/') ? path : `/${path}`}`;
+  const normalisedPath = path.startsWith('/') ? path : `/${path}`;
+  const requestPath =
+    base.endsWith('/api/v1') && normalisedPath.startsWith('/api/v1/')
+      ? normalisedPath.slice('/api/v1'.length)
+      : normalisedPath;
+  return `${base}${requestPath}`;
 }
 
 export async function listMedia(params: {
