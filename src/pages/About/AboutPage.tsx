@@ -199,8 +199,10 @@ export default function AboutPage() {
         <Container>
           <div className="grid gap-10 lg:grid-cols-12">
             <div className="lg:col-span-5">
-              <Badge variant="default">Initiating Organisation — Prior Track Record</Badge>
-              <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-fg">
+              <p className="font-display text-sm font-extrabold uppercase tracking-[0.18em] text-primary">
+                Initiating Organisation — Prior Track Record
+              </p>
+              <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-fg sm:text-4xl">
                 {ABOUT_CONTENT.initiator.name}
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-muted">

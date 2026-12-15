@@ -1,8 +1,12 @@
 import { useEffect, type ReactNode } from 'react';
 import { useLocation } from 'react-router-dom';
 import { AnnouncementBar } from '@/components/layout/AnnouncementBar';
+import { WhatsAppJoinWidget } from '@/components/community/WhatsAppJoinWidget';
 import { Footer } from '@/components/layout/Footer';
 import { Header } from '@/components/layout/Header';
+import { AnalyticsListener } from '@/components/analytics/AnalyticsListener';
+import { CookieConsent } from '@/components/privacy/CookieConsent';
+import { SiteUtilities } from '@/components/navigation/SiteUtilities';
 
 interface MainLayoutProps {
   children: ReactNode;
@@ -29,6 +33,10 @@ export function MainLayout({ children }: MainLayoutProps) {
         {children}
       </main>
       <Footer />
+      <SiteUtilities />
+      <WhatsAppJoinWidget />
+      <CookieConsent />
+      <AnalyticsListener />
     </div>
   );
 }

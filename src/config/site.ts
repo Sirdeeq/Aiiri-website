@@ -6,7 +6,7 @@ export const SITE_CONFIG = {
   supportingMessage:
     'Connecting African agribusiness SMEs with global capital and recognising leaders who champion agricultural transformation.',
   initiator: 'Adesewa Concept Ltd (ACL)',
-  initiatorWebsite: import.meta.env.VITE_ACL_SITE_URL || 'http://localhost:5174',
+  initiatorWebsite: import.meta.env.VITE_ACL_SITE_URL || 'https://adesewaconcept.com',
   applicationStatus: 'interest' as const, // 'interest' | 'open' | 'closed'
   contact: {
     person: '',

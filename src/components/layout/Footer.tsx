@@ -174,12 +174,22 @@ export function Footer() {
             <span>All rights reserved.</span>
           </p>
           <div className="flex flex-wrap items-center gap-5">
+            <button type="button" className="hover:text-primary" onClick={() => window.history.length > 1 ? window.history.back() : (window.location.href = '/')}>
+              Previous page
+            </button>
             <Link to="/contact" className="hover:text-primary">
               Contact
             </Link>
             <Link to="/privacy" className="hover:text-primary">
               Privacy Policy
             </Link>
+            <button
+              type="button"
+              className="hover:text-primary"
+              onClick={() => window.dispatchEvent(new Event('aairi:open-cookie-settings'))}
+            >
+              Cookie settings
+            </button>
             <Link to="/terms" className="hover:text-primary">
               Terms
             </Link>

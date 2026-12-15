@@ -13,6 +13,7 @@ import {
 } from '@/services/applications/applicationService';
 import { listPublishedPlans } from '@/services/payments/planService';
 import { listCountriesWithStates } from '@/services/geo/countryStateService';
+import { AVC_WHATSAPP, openWhatsAppJoin } from '@/config/community';
 
 const STEPS = [
   { step: 1, title: 'Founder Profile' },
@@ -975,7 +976,10 @@ export function Phase1ApplicationForm() {
           { idempotencyKey },
         ),
       );
-      if (res) setSubmittedResult(res.data);
+      if (res) {
+        setSubmittedResult(res.data);
+        openWhatsAppJoin();
+      }
     } catch (err) {
       setSubmitError(
         err instanceof ApiClientError
@@ -1013,6 +1017,28 @@ export function Phase1ApplicationForm() {
           ) : null}
           .
         </p>
+        <div className="mx-auto mt-8 max-w-md overflow-hidden rounded-2xl border border-border text-left">
+          <img src={AVC_WHATSAPP.flyerSrc} alt={AVC_WHATSAPP.flyerAlt} className="w-full object-contain" />
+          <div className="space-y-3 p-4">
+            <p className="text-sm font-semibold text-fg">{AVC_WHATSAPP.title}</p>
+            <p className="text-xs leading-relaxed text-muted">{AVC_WHATSAPP.body}</p>
+            <a
+              href={AVC_WHATSAPP.groupUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex w-full items-center justify-center rounded-full bg-[#25D366] px-4 py-3 text-sm font-bold text-white hover:bg-[#1ebe5d]"
+            >
+              Join group
+            </a>
+            <button
+              type="button"
+              onClick={openWhatsAppJoin}
+              className="w-full text-center text-xs font-semibold text-primary underline-offset-4 hover:underline"
+            >
+              Open flyer
+            </button>
+          </div>
+        </div>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           {submittedResult.checkoutPath ? (
             <Button to={submittedResult.checkoutPath}>Pay selected plan</Button>

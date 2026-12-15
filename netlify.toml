@@ -2,6 +2,9 @@
   command = "npm run build"
   publish = "dist"
 
+[build.environment]
+  VITE_ACL_SITE_URL = "https://adesewaconcept.com"
+
 [[headers]]
   for = "/*"
   [headers.values]

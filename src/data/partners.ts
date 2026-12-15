@@ -19,11 +19,11 @@ export const PARTNERS: PartnerItem[] = [
   },
   {
     id: 'govt-pennsylvania',
-    name: 'Commonwealth of Pennsylvania (USA)',
+    name: 'Department of Community and Economic Development',
     role: 'Policy framework support & U.S. Commercial Services trade facilitation',
     category: 'Government institutions',
-    description: 'Transatlantic policy and trade facilitation collaborator.',
-    logoPath: '/branding/partners/commonwealth-of-pennsylvania.jpg',
+    description: 'Pennsylvania Department of Community and Economic Development — transatlantic policy and trade facilitation collaborator.',
+    logoPath: '/branding/partners/pennsylvania-business-pa.png',
     status: 'Confirmed',
     publicationApproved: true,
   },
@@ -57,12 +57,19 @@ export const PARTNERS: PartnerItem[] = [
   {
     id: 'acbc',
     name: 'African & Caribbean Business Council (ACBC)',
-    role: 'Pan-African agricultural network, policy advocacy, and sector expertise',
+    role: 'International trade, diaspora networks, and policy advocacy',
     category: 'International networks',
-    description: 'Transatlantic business and policy advocacy collaborator.',
+    description:
+      'The African & Caribbean Business Council (ACBC) facilitates commercial bridges, trade missions, export development, and bilateral investment channels between African agribusiness leaders and the international diaspora business community.',
     logoPath: '/branding/partners/acbc.jpg',
     status: 'Confirmed',
     publicationApproved: true,
+    profile: {
+      summary:
+        'The African & Caribbean Business Council (ACBC) is a transatlantic business and policy advocacy collaborator connecting African agribusinesses with diaspora commercial networks.',
+      training: 'International trade missions and export development.',
+      consulting: 'Bilateral commercial networks and investment forums for agricultural value chains.',
+    },
   },
   {
     id: 'global-chambers',
@@ -165,16 +172,16 @@ export const PARTNERS: PartnerItem[] = [
   {
     id: 'admin-director',
     name: 'Adedoyin Raymond',
-    role: 'Admin Director, AVC Summit',
+    role: 'Admin Director, Adesewa Concept Ltd',
     category: 'Media partners',
     description:
-      'Adedoyin Raymond is Admin Director for the AVC Summit, supporting AAIRI programme administration, partner coordination, and secretariat operations.',
+      'Adedoyin Raymond is Admin Director of Adesewa Concept Ltd, supporting AAIRI programme administration, partner coordination, and secretariat operations.',
     photoPath: '/images/leadership/adedoyin-raymond.jpg',
     status: 'Confirmed',
     publicationApproved: false,
     profile: {
       summary:
-        'Adedoyin Raymond is Admin Director for the AVC Summit. She supports AAIRI delivery through programme administration, partner coordination, communications, and day-to-day secretariat operations.',
+        'Adedoyin Raymond is Admin Director of Adesewa Concept Ltd. She supports AAIRI delivery through programme administration, partner coordination, communications, and day-to-day secretariat operations.',
       phone: '+234 803 492 3516',
     },
   },

@@ -8,6 +8,8 @@ import { Section } from '@/components/ui/Section';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { ApiClientError } from '@/services/api/client';
 import { getMediaBySlug, getMediaPreview, mediaAssetUrl, type PublicMediaItem } from '@/services/media/mediaService';
+import { LikeButton } from '@/components/content/LikeButton';
+import { recordDownload, trackContentView } from '@/services/analytics/tracker';
 
 function formatDate(value: string | null) {
   if (!value) return '';
@@ -110,6 +112,10 @@ export default function MediaDetailPage({ preview = false }: { preview?: boolean
   const documentUrl = mediaAssetUrl(documentAsset?.url);
   const documentNote = typeof item.payload?.documentNote === 'string' ? item.payload.documentNote : '';
 
+  useEffect(() => {
+    if (!preview && item?.id) trackContentView(item.id, `/media/${item.slug}`, item.title);
+  }, [item?.id, item?.slug, item?.title, preview]);
+
   return (
     <>
       <PageHeader
@@ -159,6 +165,9 @@ export default function MediaDetailPage({ preview = false }: { preview?: boolean
                 href={documentUrl}
                 className="mt-2 inline-flex items-center gap-2 text-sm font-semibold text-primary"
                 download={documentAsset?.filename}
+                onClick={() => {
+                  if (item.id) void recordDownload(item.id);
+                }}
               >
                 <Download className="h-4 w-4" aria-hidden="true" />
                 Download {documentAsset?.filename || 'document'}
@@ -170,6 +179,7 @@ export default function MediaDetailPage({ preview = false }: { preview?: boolean
           ) : !gallery.length && !embed && !uploadedVideo && !documentUrl && item.contentType !== 'gallery' ? (
             <p className="mt-8 text-sm text-muted">This item has no public body copy.</p>
           ) : null}
+          {!preview ? <LikeButton contentId={item.id} /> : null}
           {related.length > 0 && (
             <div className="mt-16 border-t border-border pt-8">
               <h2 className="font-display text-lg font-bold">Related</h2>
