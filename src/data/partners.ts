@@ -101,12 +101,13 @@ export const PARTNERS: PartnerItem[] = [
     publicationApproved: false,
   },
   {
-    id: 'acvc',
-    name: 'ACVC',
+    id: 'avcc',
+    name: 'AVCC',
     role: 'Agribusiness and Value Chain Community — learning, clusters, and member engagement',
     category: 'International networks',
     description:
-      'ACVC (Agribusiness and Value Chain Community) is ACL’s ongoing platform for agribusiness owner engagement, learning, and opportunity sharing across African value chains.',
+      'AVCC (Agribusiness and Value Chain Community) is ACL’s ongoing platform for agribusiness owner engagement, learning, and opportunity sharing across African value chains.',
+    logoPath: '/branding/partners/avcc.png',
     status: 'Confirmed',
     publicationApproved: true,
     profile: {

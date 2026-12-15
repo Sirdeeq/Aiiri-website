@@ -7,7 +7,7 @@ export const PROGRAMME_PHASES: ProgrammePhase[] = [
     title: 'Call for Applications',
     shortTitle: 'Applications',
     route: '/applications',
-    timelineLabel: 'Dec 2026 – Jan 2027',
+    timelineLabel: 'Dec 2026 – 25 Jan 2027',
     timelineNote:
       'Applications are open for Phase 1 intake.',
     status: 'planned',
@@ -95,7 +95,7 @@ export const PROGRAMME_PHASES: ProgrammePhase[] = [
     title: 'Botswana Onsite Bootcamp & Pre-Investors Forum',
     shortTitle: 'Botswana Forum',
     route: '/investors/botswana',
-    timelineLabel: 'April 2027',
+    timelineLabel: 'June 2027',
     status: 'planned',
     overview:
       'An intensive one-week onsite programme in Botswana for the top selected SMEs, combining pitch refinement and enterprise exposure visits with structured investor matchmaking.',
@@ -124,7 +124,7 @@ export const PROGRAMME_PHASES: ProgrammePhase[] = [
     title: 'Canada Follow-Up Investors Forum',
     shortTitle: 'Canada Forum',
     route: '/investors/canada',
-    timelineLabel: 'June / Q3 2027',
+    timelineLabel: 'June 2027',
     status: 'planned',
     overview:
       'An international follow-up investor engagement forum in Canada designed to expand the North American investor network, showcase programme progress, and support bilateral trade.',

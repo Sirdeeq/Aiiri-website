@@ -109,13 +109,18 @@ export default function SponsorshipPage() {
                   Prospectus &amp; Packages
                 </h2>
                 <p className="mt-2 text-sm text-muted">
-                  Official sponsorship tiers, pricing, and benefit schedules are currently being
-                  finalised by the AAIRI secretariat. No unapproved tiers or guaranteed exposure
-                  commitments are published here.
+                  Phase 2 online bootcamp sponsorship covers all 8 cohorts (400 farmers). Call for
+                  Applications: December 2026–25 January 2027. Bootcamp: February–March 2027.
+                  Botswana Pre-Investors Forum and Canada Investors Forum: June 2027.
                 </p>
-                <div className="mt-4 flex items-center gap-2 text-xs text-muted">
-                  <FileText className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
-                  <span>Approved sponsorship prospectus PDF will be linked here once released.</span>
+                <div className="mt-4">
+                  <a
+                    href="/docs/AAIRI_2026-2027_Bootcamp_Sponsorship_Package.pdf"
+                    className="inline-flex items-center gap-2 text-sm font-semibold text-primary underline-offset-4 hover:underline"
+                  >
+                    <FileText className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    Download the Bootcamp sponsorship package (PDF)
+                  </a>
                 </div>
               </div>
             </div>

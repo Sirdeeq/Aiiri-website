@@ -8,7 +8,8 @@ import { editorialImage } from '@/data/editorial-images';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { Section } from '@/components/ui/Section';
-import { PARTNERS } from '@/data/partners';
+import { useDirectoryPartners } from '@/hooks/usePartners';
+import { resolvePartnerAsset } from '@/services/partners/partnerService';
 import { usePageMeta } from '@/hooks/usePageMeta';
 
 const COLLABORATION_AREAS = [
@@ -28,7 +29,7 @@ export default function PartnersPage() {
     canonicalPath: '/partners',
   });
 
-  const approvedPartners = PARTNERS.filter((p) => p.publicationApproved);
+  const { partners: approvedPartners } = useDirectoryPartners();
 
   return (
     <>
@@ -115,7 +116,7 @@ export default function PartnersPage() {
                     <div className="flex h-28 items-center justify-center rounded-md border border-border/70 bg-logo-surface p-4">
                       {partner.logoPath ? (
                         <img
-                          src={partner.logoPath}
+                          src={resolvePartnerAsset(partner.logoPath)}
                           alt={partner.name}
                           loading="lazy"
                           className="max-h-20 w-auto object-contain"

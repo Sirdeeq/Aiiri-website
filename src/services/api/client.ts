@@ -63,7 +63,12 @@ export async function apiRequest<TResponse, TBody = unknown>(
     );
   }
 
-  const response = await fetch(`${baseUrl}${path}`, {
+  const normalisedPath = path.startsWith('/') ? path : `/${path}`;
+  const requestPath =
+    baseUrl.endsWith('/api/v1') && normalisedPath.startsWith('/api/v1/')
+      ? normalisedPath.slice('/api/v1'.length)
+      : normalisedPath;
+  const response = await fetch(`${baseUrl}${requestPath}`, {
     method: options.method ?? 'GET',
     headers: {
       'Content-Type': 'application/json',

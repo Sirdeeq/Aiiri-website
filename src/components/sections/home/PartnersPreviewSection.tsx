@@ -4,6 +4,8 @@ import { Container } from '@/components/ui/Container';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { Section } from '@/components/ui/Section';
 import { PARTNERS } from '@/data/partners';
+import { useDirectoryPartners } from '@/hooks/usePartners';
+import { resolvePartnerAsset } from '@/services/partners/partnerService';
 import type { PartnerCategory } from '@/types/partner';
 
 const DISPLAY_CATEGORIES: PartnerCategory[] = [
@@ -15,7 +17,7 @@ const DISPLAY_CATEGORIES: PartnerCategory[] = [
 ];
 
 export function PartnersPreviewSection() {
-  const approvedPartners = PARTNERS.filter((partner) => partner.publicationApproved);
+  const { partners: approvedPartners } = useDirectoryPartners();
 
   return (
     <Section tone="surface">
@@ -62,7 +64,7 @@ export function PartnersPreviewSection() {
                 >
                   {partner.logoPath ? (
                     <img
-                      src={partner.logoPath}
+                      src={resolvePartnerAsset(partner.logoPath)}
                       alt={partner.name}
                       loading="lazy"
                       className="max-h-20 w-auto object-contain"

@@ -55,7 +55,7 @@ export default function BotswanaForumPage() {
           { label: 'Investors', to: '/investors' },
           { label: 'Botswana Forum' },
         ]}
-        statusLabel="April 2027"
+        statusLabel="June 2027"
       />
 
       {/* Botswana Editorial Context */}
@@ -66,9 +66,9 @@ export default function BotswanaForumPage() {
             <p>
               <strong className="text-fg">Clarifications Pending:</strong> The concept note cites
               both <em>10–30 enterprises</em> (Sections 3, 4.2, 4.4, 7) and <em>10–20 SMEs</em>{' '}
-              (Section 4 table), and references both <em>December 2026</em> (cover page) and{' '}
-              <em>April 2027</em> (Sections 4 &amp; 4.3). Travel sponsorship, visa terms,
-              accommodation, and exact venue details will be published only once formally confirmed.
+              (Section 4 table). The Pre-Investors Forum is scheduled for <em>June 2027</em>.
+              Travel sponsorship, visa terms, accommodation, and exact venue details will be
+              published only once formally confirmed.
             </p>
           </div>
 

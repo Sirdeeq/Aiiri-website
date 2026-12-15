@@ -36,12 +36,12 @@ export default function TorontoForumPage() {
       <PageHeader
         eyebrow="Phase 04 — Canada"
         title="Expanding African Agribusiness Opportunities Across Global Markets."
-        description="Canada is the proposed North American host for AAIRI’s follow-up investor engagement forum (proposed June / Q3 2027, subject to confirmation)."
+        description="Canada is the proposed North American host for AAIRI’s follow-up Investors Forum in June 2027, subject to confirmation of venue and programme."
         breadcrumbs={[
           { label: 'Investors', to: '/investors' },
           { label: 'Canada Forum' },
         ]}
-        statusLabel="Proposed Event — Dates & Venue TBA"
+        statusLabel="June 2027"
         tone="teal"
       />
 

@@ -165,9 +165,9 @@ export default function MediaDetailPage({ preview = false }: { preview?: boolean
               </a>
             </div>
           ) : null}
-          {item.bodyHtml ? (
+          {item.contentType !== 'gallery' && item.bodyHtml ? (
             <div className="prose-cms mt-8 max-w-3xl" dangerouslySetInnerHTML={{ __html: item.bodyHtml }} />
-          ) : !gallery.length && !embed && !uploadedVideo && !documentUrl ? (
+          ) : !gallery.length && !embed && !uploadedVideo && !documentUrl && item.contentType !== 'gallery' ? (
             <p className="mt-8 text-sm text-muted">This item has no public body copy.</p>
           ) : null}
           {related.length > 0 && (

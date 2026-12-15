@@ -54,10 +54,10 @@ export default function ProgrammePage() {
           <div className="mt-10 flex items-start gap-3 border-l-2 border-warning pl-4 text-xs leading-relaxed text-muted">
             <Info className="mt-0.5 h-4 w-4 shrink-0 text-warning" aria-hidden="true" />
             <p>
-              <strong className="text-fg">Schedule Governance Note:</strong> Where the concept note
-              contains conflicting date references (e.g., Dec 2026 vs April 2027 for Botswana, or
-              10–20 vs 10–30 shortlisted SMEs), final dates and cohort numbers remain pending
-              confirmation.
+              <strong className="text-fg">Schedule:</strong> Call for Applications runs December
+              2026–25 January 2027; the online bootcamp is February–March 2027; the Botswana
+              Pre-Investors Forum and Canada Investors Forum are both in June 2027. Shortlist size
+              (10–20 vs 10–30 SMEs) remains pending confirmation.
             </p>
           </div>
         </Container>
