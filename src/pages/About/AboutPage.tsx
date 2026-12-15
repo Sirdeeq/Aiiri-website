@@ -7,10 +7,10 @@ import { EditorialImageFrame } from '@/components/ui/EditorialImageFrame';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { Section } from '@/components/ui/Section';
 import { CollapsibleItems, ReadMore } from '@/components/ui/ReadMore';
+import { PartnerProfilesSection } from '@/components/sections/about/PartnerProfilesSection';
 import { ABOUT_CONTENT } from '@/content/about';
 import { editorialImage } from '@/data/editorial-images';
 import { useAboutPartners } from '@/hooks/usePartners';
-import { resolvePartnerAsset } from '@/services/partners/partnerService';
 import { usePageMeta } from '@/hooks/usePageMeta';
 
 export default function AboutPage() {
@@ -192,131 +192,7 @@ export default function AboutPage() {
         </Container>
       </Section>
 
-      <Section tone="surface">
-        <Container>
-          <div className="max-w-3xl">
-            <p className="font-display text-xs font-bold uppercase tracking-[0.2em] text-primary">
-              Partner Profiles
-            </p>
-            <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-fg sm:text-4xl">
-              The collaborators shaping AAIRI delivery.
-            </h2>
-            <p className="mt-3 text-sm leading-relaxed text-muted sm:text-base">
-              Featured partners appear here in the order set from the AAIRI admin. Hide a profile in
-              admin to remove it from this page without deleting the record.
-            </p>
-          </div>
-
-          <div className="mt-12 space-y-0 divide-y divide-hairline border-y border-hairline">
-            {featuredPartners.map((partner, index) => {
-              const visual = resolvePartnerAsset(partner.photoPath || partner.logoPath);
-              const isPortrait = Boolean(partner.photoPath);
-              return (
-                <article
-                  key={partner.id}
-                  className="grid items-start gap-8 py-10 lg:grid-cols-12 lg:gap-12"
-                >
-                  <div className="lg:col-span-4">
-                    {visual ? (
-                      isPortrait ? (
-                        <EditorialImageFrame
-                          src={visual}
-                          alt={partner.name}
-                          label={`0${index + 1}`}
-                          caption={partner.category}
-                          aspect="4/5"
-                          tone={index % 2 === 0 ? 'gold' : 'green'}
-                          imgClassName="object-top"
-                        />
-                      ) : (
-                        <div className="flex min-h-44 items-center justify-center rounded-2xl border border-hairline bg-logo-surface p-8">
-                          <img src={visual} alt={partner.name} className="max-h-24 w-auto object-contain" />
-                        </div>
-                      )
-                    ) : (
-                      <div className="flex min-h-44 items-center justify-center rounded-2xl bg-primary/10">
-                        <span className="font-display text-4xl font-extrabold text-primary/40">
-                          0{index + 1}
-                        </span>
-                      </div>
-                    )}
-                  </div>
-
-                  <div className="lg:col-span-8">
-                    <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary">{partner.role}</p>
-                    <h3 className="mt-2 font-display text-2xl font-bold tracking-tight text-fg sm:text-3xl">
-                      {partner.name}
-                    </h3>
-                    <p className="mt-4 max-w-prose text-sm leading-relaxed text-muted sm:text-base">
-                      {partner.profile?.summary || partner.description}
-                    </p>
-                    <dl className="mt-5 grid gap-3 text-sm text-muted sm:grid-cols-2">
-                      {partner.profile?.phone ? (
-                        <div>
-                          <dt className="text-[11px] font-bold uppercase tracking-wider text-fg">Phone</dt>
-                          <dd>
-                            <a href={`tel:${partner.profile.phone.replace(/\s+/g, '')}`} className="hover:text-primary">
-                              {partner.profile.phone}
-                            </a>
-                          </dd>
-                        </div>
-                      ) : null}
-                      {partner.profile?.address ? (
-                        <div>
-                          <dt className="text-[11px] font-bold uppercase tracking-wider text-fg">Address</dt>
-                          <dd>{partner.profile.address}</dd>
-                        </div>
-                      ) : null}
-                    </dl>
-                    {partner.profile?.training || partner.profile?.consulting || partner.profile?.success ? (
-                      <div className="mt-5">
-                        <ReadMore
-                          preview={
-                            <p className="text-sm leading-relaxed text-muted">
-                              {partner.profile.training ||
-                                partner.profile.consulting ||
-                                partner.profile.success?.slice(0, 160)}
-                            </p>
-                          }
-                        >
-                          <div className="space-y-3 text-sm leading-relaxed text-muted">
-                            {partner.profile.training ? (
-                              <p>
-                                <strong className="text-fg">Training. </strong>
-                                {partner.profile.training}
-                              </p>
-                            ) : null}
-                            {partner.profile.consulting ? (
-                              <p>
-                                <strong className="text-fg">Consulting. </strong>
-                                {partner.profile.consulting}
-                              </p>
-                            ) : null}
-                            {partner.profile.success ? <p>{partner.profile.success}</p> : null}
-                            {partner.profile.skills ? <p>{partner.profile.skills}</p> : null}
-                            {partner.profile.awards ? (
-                              <p>
-                                <strong className="text-fg">Awards. </strong>
-                                {partner.profile.awards}
-                              </p>
-                            ) : null}
-                            {partner.profile.education ? (
-                              <p>
-                                <strong className="text-fg">Education. </strong>
-                                {partner.profile.education}
-                              </p>
-                            ) : null}
-                          </div>
-                        </ReadMore>
-                      </div>
-                    ) : null}
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-        </Container>
-      </Section>
+      <PartnerProfilesSection partners={featuredPartners} />
 
       {/* Initiating Organisation — ACL (Separated from AAIRI Targets) */}
       <Section tone="elevated">

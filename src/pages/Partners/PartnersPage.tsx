@@ -114,9 +114,9 @@ export default function PartnersPage() {
                     className="flex flex-col justify-between rounded-lg border border-border bg-surface p-6"
                   >
                     <div className="flex h-28 items-center justify-center rounded-md border border-border/70 bg-logo-surface p-4">
-                      {partner.logoPath ? (
+                      {partner.logoPath || partner.photoPath ? (
                         <img
-                          src={resolvePartnerAsset(partner.logoPath)}
+                          src={resolvePartnerAsset(partner.logoPath || partner.photoPath)}
                           alt={partner.name}
                           loading="lazy"
                           className="max-h-20 w-auto object-contain"

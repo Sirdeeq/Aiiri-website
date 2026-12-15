@@ -18,6 +18,12 @@ interface PublicPartner {
   profile?: PartnerItem['profile'];
 }
 
+export interface PartnerCatalog {
+  directory: PartnerItem[];
+  about: PartnerItem[];
+  categoryCounts: Record<string, number>;
+}
+
 function toItem(item: PublicPartner): PartnerItem {
   return {
     id: item.id,
@@ -34,6 +40,18 @@ function toItem(item: PublicPartner): PartnerItem {
   };
 }
 
+function fallbackCatalog(): PartnerCatalog {
+  const directory = PARTNERS.filter((partner) => partner.publicationApproved);
+  const about = ABOUT_CONTENT.featuredPartnerIds
+    .map((id) => PARTNERS.find((partner) => partner.id === id))
+    .filter((partner): partner is PartnerItem => Boolean(partner));
+  const categoryCounts: Record<string, number> = {};
+  PARTNERS.forEach((partner) => {
+    categoryCounts[partner.category] = (categoryCounts[partner.category] || 0) + 1;
+  });
+  return { directory, about, categoryCounts };
+}
+
 export function resolvePartnerAsset(path?: string | null) {
   if (!path) return undefined;
   if (path.startsWith('http://') || path.startsWith('https://')) return path;
@@ -45,24 +63,29 @@ export function resolvePartnerAsset(path?: string | null) {
   return path;
 }
 
-export async function fetchDirectoryPartners(): Promise<PartnerItem[]> {
+export async function fetchPartnerCatalog(): Promise<PartnerCatalog> {
   try {
-    const result = await apiRequest<{ items: PublicPartner[] }>('/api/v1/partners');
-    if (Array.isArray(result.data.items)) return result.data.items.map(toItem);
+    const result = await apiRequest<{
+      directory: PublicPartner[];
+      about: PublicPartner[];
+      categoryCounts: Record<string, number>;
+    }>('/api/v1/partners/catalog');
+    return {
+      directory: (result.data.directory || []).map(toItem),
+      about: (result.data.about || []).map(toItem),
+      categoryCounts: result.data.categoryCounts || {},
+    };
   } catch {
-    // Fall back to the bundled catalogue if the API is offline.
+    return fallbackCatalog();
   }
-  return PARTNERS.filter((partner) => partner.publicationApproved);
+}
+
+export async function fetchDirectoryPartners(): Promise<PartnerItem[]> {
+  const catalog = await fetchPartnerCatalog();
+  return catalog.directory;
 }
 
 export async function fetchAboutPartners(): Promise<PartnerItem[]> {
-  try {
-    const result = await apiRequest<{ items: PublicPartner[] }>('/api/v1/partners/about');
-    if (Array.isArray(result.data.items)) return result.data.items.map(toItem);
-  } catch {
-    // Fall back to featured static profiles.
-  }
-  return ABOUT_CONTENT.featuredPartnerIds
-    .map((id) => PARTNERS.find((partner) => partner.id === id))
-    .filter((partner): partner is PartnerItem => Boolean(partner));
+  const catalog = await fetchPartnerCatalog();
+  return catalog.about;
 }

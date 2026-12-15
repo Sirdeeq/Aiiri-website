@@ -1,16 +1,18 @@
 import { useEffect, useState } from 'react';
 import type { PartnerItem } from '@/types/partner';
-import { fetchAboutPartners, fetchDirectoryPartners } from '@/services/partners/partnerService';
+import { fetchPartnerCatalog, type PartnerCatalog } from '@/services/partners/partnerService';
 
-export function useDirectoryPartners() {
-  const [partners, setPartners] = useState<PartnerItem[]>([]);
+const emptyCatalog: PartnerCatalog = { directory: [], about: [], categoryCounts: {} };
+
+export function usePartnerCatalog() {
+  const [catalog, setCatalog] = useState<PartnerCatalog>(emptyCatalog);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     let active = true;
-    void fetchDirectoryPartners().then((items) => {
+    void fetchPartnerCatalog().then((data) => {
       if (active) {
-        setPartners(items);
+        setCatalog(data);
         setLoading(false);
       }
     });
@@ -19,25 +21,15 @@ export function useDirectoryPartners() {
     };
   }, []);
 
-  return { partners, loading };
+  return { ...catalog, loading };
+}
+
+export function useDirectoryPartners() {
+  const { directory, loading } = usePartnerCatalog();
+  return { partners: directory as PartnerItem[], loading };
 }
 
 export function useAboutPartners() {
-  const [partners, setPartners] = useState<PartnerItem[]>([]);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    let active = true;
-    void fetchAboutPartners().then((items) => {
-      if (active) {
-        setPartners(items);
-        setLoading(false);
-      }
-    });
-    return () => {
-      active = false;
-    };
-  }, []);
-
-  return { partners, loading };
+  const { about, loading } = usePartnerCatalog();
+  return { partners: about as PartnerItem[], loading };
 }

@@ -3,8 +3,7 @@ import { Button } from '@/components/ui/Button';
 import { Container } from '@/components/ui/Container';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { Section } from '@/components/ui/Section';
-import { PARTNERS } from '@/data/partners';
-import { useDirectoryPartners } from '@/hooks/usePartners';
+import { usePartnerCatalog } from '@/hooks/usePartners';
 import { resolvePartnerAsset } from '@/services/partners/partnerService';
 import type { PartnerCategory } from '@/types/partner';
 
@@ -17,7 +16,7 @@ const DISPLAY_CATEGORIES: PartnerCategory[] = [
 ];
 
 export function PartnersPreviewSection() {
-  const { partners: approvedPartners } = useDirectoryPartners();
+  const { directory: approvedPartners, categoryCounts } = usePartnerCatalog();
 
   return (
     <Section tone="surface">
@@ -48,7 +47,7 @@ export function PartnersPreviewSection() {
               <span className="font-display text-xs font-bold text-primary">0{index + 1}</span>
               <p className="mt-1 font-display text-sm font-bold text-fg">{category}</p>
               <p className="mt-1 text-xs text-muted">
-                {PARTNERS.filter((p) => p.category === category).length} in concept note
+                {categoryCounts[category] || 0} recorded partners
               </p>
             </div>
           ))}
@@ -62,9 +61,9 @@ export function PartnersPreviewSection() {
                   key={partner.id}
                   className="flex h-28 items-center justify-center rounded-lg border border-border bg-logo-surface p-4 text-center shadow-sm"
                 >
-                  {partner.logoPath ? (
+                  {partner.logoPath || partner.photoPath ? (
                     <img
-                      src={resolvePartnerAsset(partner.logoPath)}
+                      src={resolvePartnerAsset(partner.logoPath || partner.photoPath)}
                       alt={partner.name}
                       loading="lazy"
                       className="max-h-20 w-auto object-contain"
