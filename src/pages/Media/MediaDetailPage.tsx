@@ -1,13 +1,12 @@
-import { Link, Navigate, useParams } from 'react-router-dom';
+import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
 import { useEffect, useMemo, useState } from 'react';
 import { Download, Newspaper } from 'lucide-react';
 import { EditorialMasonry } from '@/components/media/EditorialMasonry';
 import { GalleryFloatingNav } from '@/components/media/GalleryFloatingNav';
 import { GalleryLightbox } from '@/components/media/GalleryLightbox';
-import type { GalleryPhoto } from '@/components/media/galleryTypes';
+import { mediaListPath, type GalleryPhoto, type MediaCategory } from '@/components/media/galleryTypes';
 import { Container } from '@/components/ui/Container';
 import { EmptyState } from '@/components/ui/EmptyState';
-import { Section } from '@/components/ui/Section';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { ApiClientError } from '@/services/api/client';
 import { getMediaBySlug, getMediaPreview, mediaAssetUrl, type PublicMediaItem } from '@/services/media/mediaService';
@@ -22,6 +21,18 @@ function yearOf(value: string | null) {
 function formatDate(value: string | null) {
   if (!value) return '';
   return new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(value));
+}
+
+function tabForType(contentType: string): MediaCategory {
+  const map: Record<string, MediaCategory> = {
+    article: 'Articles',
+    announcement: 'Announcements',
+    press_release: 'Press Releases',
+    gallery: 'Photo Gallery',
+    video: 'Videos',
+    document: 'Documents',
+  };
+  return map[contentType] || 'All';
 }
 
 function photosFromItem(item: PublicMediaItem): GalleryPhoto[] {
@@ -46,31 +57,77 @@ function photosFromItem(item: PublicMediaItem): GalleryPhoto[] {
   return [{ id: 'cover', src: cover, alt: item.title, caption: item.title, category, year }];
 }
 
-function CompactHeader({ item, preview }: { item: PublicMediaItem; preview?: boolean }) {
+function JournalHeader({
+  item,
+  preview,
+  compact,
+}: {
+  item: PublicMediaItem;
+  preview?: boolean;
+  compact?: boolean;
+}) {
   return (
-    <div className="border-b border-hairline bg-bg px-4 py-8 sm:px-8 sm:py-10">
+    <header className={`border-b border-hairline bg-bg ${compact ? 'px-4 py-6 sm:px-8 sm:py-8' : 'px-4 py-10 sm:px-8 sm:py-14'}`}>
       <Container>
         <p className="font-display text-[11px] font-bold uppercase tracking-[0.2em] text-primary">
           {preview ? 'Private preview' : 'AAIRI Visual Journal'}
         </p>
-        <h1 className="mt-2 max-w-4xl font-display text-3xl font-extrabold tracking-tight text-fg sm:text-5xl">
+        <h1
+          className={`mt-2 max-w-4xl font-display font-extrabold tracking-tight text-fg ${
+            compact ? 'text-2xl sm:text-4xl' : 'text-3xl sm:text-5xl'
+          }`}
+        >
           {item.title}
         </h1>
-        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
-          {item.excerpt || 'Official AAIRI media.'}
-        </p>
+        {item.excerpt ? (
+          <p className={`mt-3 max-w-2xl leading-relaxed text-muted ${compact ? 'text-sm' : 'text-sm sm:text-base'}`}>
+            {item.excerpt}
+          </p>
+        ) : null}
         <p className="mt-4 text-[11px] font-semibold uppercase tracking-[0.16em] text-muted">
           {[item.categoryName || item.contentType.replaceAll('_', ' '), formatDate(item.publishedAt)]
             .filter(Boolean)
             .join(' · ')}
         </p>
       </Container>
-    </div>
+    </header>
+  );
+}
+
+function ArticleBody({
+  item,
+  preview,
+  onOpenCover,
+}: {
+  item: PublicMediaItem;
+  preview?: boolean;
+  onOpenCover?: () => void;
+}) {
+  const cover = mediaAssetUrl(item.coverUrl);
+  return (
+    <article className="px-4 py-10 sm:px-8">
+      <Container>
+        <div className="mx-auto max-w-3xl">
+          {cover ? (
+            <button type="button" className="mb-8 block w-full overflow-hidden" onClick={onOpenCover}>
+              <img src={cover} alt={item.title} className="w-full object-cover" />
+            </button>
+          ) : null}
+          {item.bodyHtml?.trim() ? (
+            <div className="prose-cms" dangerouslySetInnerHTML={{ __html: item.bodyHtml }} />
+          ) : (
+            <p className="text-sm text-muted">{item.excerpt}</p>
+          )}
+          {!preview ? <LikeButton contentId={item.id} /> : null}
+        </div>
+      </Container>
+    </article>
   );
 }
 
 export default function MediaDetailPage({ preview = false }: { preview?: boolean }) {
   const { slug, token } = useParams();
+  const navigate = useNavigate();
   const [item, setItem] = useState<PublicMediaItem | null>(null);
   const [related, setRelated] = useState<PublicMediaItem[]>([]);
   const [redirectTo, setRedirectTo] = useState<string | null>(null);
@@ -122,93 +179,92 @@ export default function MediaDetailPage({ preview = false }: { preview?: boolean
 
   if (redirectTo) return <Navigate to={`/media/${redirectTo}`} replace />;
 
-  if (missing) {
+  if (missing || unavailable) {
     return (
-      <Section>
+      <div className="px-4 py-16">
         <Container>
           <EmptyState
             icon={Newspaper}
-            title="This item is not published"
-            description="Drafts and unpublished items are not listed on the public newsroom."
+            title={missing ? 'This item is not published' : 'Newsroom is temporarily unavailable'}
+            description={
+              missing
+                ? 'Drafts and unpublished items are not listed on the public newsroom.'
+                : 'Published items could not be loaded. Try again shortly.'
+            }
             ctaLabel="Back to Media"
             ctaTo="/media"
           />
         </Container>
-      </Section>
-    );
-  }
-
-  if (unavailable) {
-    return (
-      <Section>
-        <Container>
-          <EmptyState
-            icon={Newspaper}
-            title="Newsroom is temporarily unavailable"
-            description="Published items could not be loaded. Try again shortly."
-            ctaLabel="Contact communications"
-            ctaTo="/contact?category=Media+enquiry"
-          />
-        </Container>
-      </Section>
+      </div>
     );
   }
 
   if (!item) {
     return (
-      <Section>
+      <div className="px-4 py-16">
         <Container>
           <p className="text-sm text-muted">Loading…</p>
         </Container>
-      </Section>
+      </div>
     );
   }
 
+  const type = item.contentType;
+  const activeTab = tabForType(type);
   const embed = typeof item.payload?.videoUrl === 'string' ? item.payload.videoUrl : '';
   const uploadedVideo = mediaAssetUrl(item.videoAssetUrl);
   const documentAsset = item.documentAsset;
   const documentUrl = mediaAssetUrl(documentAsset?.url);
   const documentNote = typeof item.payload?.documentNote === 'string' ? item.payload.documentNote : '';
   const isPdf = Boolean(documentAsset?.mimeType?.includes('pdf') || documentUrl?.toLowerCase().includes('.pdf'));
-  const isVisual = item.contentType === 'gallery' || photos.length > 1;
-  const typeLabel = item.contentType.replaceAll('_', ' ');
+  const isGallery = type === 'gallery';
 
   return (
-    <div className="bg-bg pb-24">
-      <CompactHeader item={item} preview={preview} />
+    <div className="bg-bg pb-28">
+      <JournalHeader item={item} preview={preview} compact={isGallery} />
 
-      {isVisual ? (
-        <div className="px-1 pt-1 sm:px-1">
+      {isGallery ? (
+        <div className="px-1 pt-1">
           <EditorialMasonry photos={photos} onSelect={setLightbox} />
         </div>
-      ) : (
-        <Section>
+      ) : null}
+
+      {type === 'video' ? (
+        <div className="px-4 py-8 sm:px-8">
           <Container>
-            {item.contentType === 'video' && (embed || uploadedVideo) ? (
-              <div className="overflow-hidden rounded-sm border border-border">
-                {embed ? (
-                  <div className="aspect-video">
-                    <iframe title={item.title} src={embed} className="h-full w-full" allow="fullscreen" allowFullScreen />
-                  </div>
-                ) : (
-                  <video src={uploadedVideo || undefined} className="w-full" controls />
-                )}
-              </div>
+            <div className="overflow-hidden border border-border bg-black">
+              {embed ? (
+                <div className="aspect-video">
+                  <iframe title={item.title} src={embed} className="h-full w-full" allow="fullscreen" allowFullScreen />
+                </div>
+              ) : uploadedVideo ? (
+                <video src={uploadedVideo} className="aspect-video w-full" controls />
+              ) : photos[0] ? (
+                <img src={photos[0].src} alt={item.title} className="aspect-video w-full object-cover" />
+              ) : null}
+            </div>
+            {item.bodyHtml?.trim() ? (
+              <div className="prose-cms mx-auto mt-8 max-w-3xl" dangerouslySetInnerHTML={{ __html: item.bodyHtml }} />
             ) : null}
+            {!preview ? <LikeButton contentId={item.id} /> : null}
+          </Container>
+        </div>
+      ) : null}
 
-            {item.contentType !== 'video' && photos[0] ? (
-              <button type="button" className="block w-full" onClick={() => setLightbox(0)}>
-                <img src={photos[0].src} alt={photos[0].alt} className="max-h-[70vh] w-full object-cover" />
-              </button>
-            ) : null}
-
-            {documentUrl ? (
-              <div className="mt-8 space-y-4 border border-border bg-surface p-5">
-                {documentNote ? <p className="text-sm text-muted">{documentNote}</p> : null}
-                {isPdf ? <iframe title={item.title} src={documentUrl} className="h-[70vh] w-full border border-border bg-surface" /> : null}
+      {type === 'document' ? (
+        <div className="px-4 py-8 sm:px-8">
+          <Container>
+            <div className="border border-border bg-surface p-5 sm:p-8">
+              {documentNote ? <p className="mb-4 text-sm text-muted">{documentNote}</p> : null}
+              {isPdf && documentUrl ? (
+                <iframe title={item.title} src={documentUrl} className="h-[70vh] w-full border border-border bg-bg" />
+              ) : photos[0] ? (
+                <img src={photos[0].src} alt={item.title} className="w-full object-contain" />
+              ) : null}
+              {documentUrl ? (
                 <a
                   href={documentUrl}
-                  className="inline-flex items-center gap-2 text-sm font-semibold text-primary"
+                  className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-primary"
                   download={documentAsset?.filename}
                   onClick={() => {
                     if (item.id) void recordDownload(item.id);
@@ -217,25 +273,24 @@ export default function MediaDetailPage({ preview = false }: { preview?: boolean
                   <Download className="h-4 w-4" aria-hidden="true" />
                   Download {documentAsset?.filename || 'document'}
                 </a>
-              </div>
-            ) : null}
-
-            {item.bodyHtml?.trim() ? (
-              <div className="prose-cms mt-10 max-w-3xl" dangerouslySetInnerHTML={{ __html: item.bodyHtml }} />
-            ) : null}
-
+              ) : null}
+            </div>
             {!preview ? <LikeButton contentId={item.id} /> : null}
           </Container>
-        </Section>
-      )}
+        </div>
+      ) : null}
 
-      {isVisual && item.bodyHtml?.trim() ? (
+      {type === 'article' || type === 'announcement' || type === 'press_release' ? (
+        <ArticleBody item={item} preview={preview} onOpenCover={() => setLightbox(0)} />
+      ) : null}
+
+      {isGallery && item.bodyHtml?.trim() ? (
         <Container>
           <div className="prose-cms mx-auto max-w-3xl py-10" dangerouslySetInnerHTML={{ __html: item.bodyHtml }} />
         </Container>
       ) : null}
 
-      {isVisual && !preview ? (
+      {isGallery && !preview ? (
         <Container>
           <LikeButton contentId={item.id} />
         </Container>
@@ -243,7 +298,7 @@ export default function MediaDetailPage({ preview = false }: { preview?: boolean
 
       {related.length > 0 ? (
         <Container>
-          <div className="mt-16 border-t border-hairline py-10">
+          <div className="mt-10 border-t border-hairline py-10">
             <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-muted">Related</p>
             <ul className="mt-4 grid gap-4 md:grid-cols-3">
               {related.map((entry) => (
@@ -258,8 +313,14 @@ export default function MediaDetailPage({ preview = false }: { preview?: boolean
         </Container>
       ) : null}
 
-      <GalleryFloatingNav countLabel={`${photos.length || 1} · ${typeLabel}`} />
-      <GalleryLightbox photos={photos} index={lightbox} onClose={() => setLightbox(null)} onIndex={setLightbox} />
+      <GalleryFloatingNav
+        active={activeTab}
+        onSelect={(tab) => navigate(mediaListPath(tab))}
+        countLabel={isGallery ? `${photos.length} frames` : undefined}
+      />
+      {photos.length ? (
+        <GalleryLightbox photos={photos} index={lightbox} onClose={() => setLightbox(null)} onIndex={setLightbox} />
+      ) : null}
     </div>
   );
 }

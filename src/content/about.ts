@@ -42,6 +42,32 @@ export const ABOUT_CONTENT = {
     ],
     bio: 'Princess Adesola O. Debbie Daramola is an executive board-level leader and international civil servant spearheading the African Agribusiness Investment-Readiness & Recognition Initiative. Her work centres on enterprise capacity building, export empowerment, inclusive agricultural leadership for women, youth, and persons with disabilities, and structured transatlantic investment partnerships.',
   },
+  collaborators: [
+    {
+      id: 'kevin-morrison',
+      name: 'Mr Kevin Morrison',
+      organisation: 'Morrison Group LLC',
+      photo: '/images/leadership/kevin-morrison.jpg',
+      roles: [
+        'Principal, Morrison Group LLC',
+        'AAIRI bootcamp training collaborator',
+        'U.S.–Africa trade and business consulting',
+      ],
+      bio: 'Mr Kevin Morrison leads Morrison Group LLC, a diversified U.S. firm with interests in agriculture, training, and business consulting. Morrison Group is a confirmed AAIRI technical collaborator and bootcamp co-lead, supporting enterprise training alongside Adesewa Concept Ltd. He has travelled with African & Caribbean Business Council trade missions since 2012 and works across Ghana, Nigeria, Kenya, Botswana, South Africa and other African markets to strengthen U.S.–Africa commercial relationships.',
+    },
+    {
+      id: 'azuka-ayiam',
+      name: 'Dr Azuka Ayiam',
+      organisation: 'African & Caribbean Business Council (ACBC)',
+      photo: '/images/leadership/azuka-ayiam.jpg',
+      roles: [
+        'President, African & Caribbean Business Council (ACBC)',
+        'Founder, VICA',
+        'Pennsylvania engagement and American faculty of trainers',
+      ],
+      bio: 'Dr Azuka Ayiam is President of the African & Caribbean Business Council (ACBC), AAIRI’s transatlantic business and policy advocacy collaborator connecting African agribusinesses with diaspora commercial networks, trade missions, and export development. He is founder of VICA and is instrumental to Pennsylvania engagement and to the American faculty of trainers supporting AAIRI delivery.',
+    },
+  ],
   featuredPartnerIds: ['acbc', 'avcc', 'morrison-group', 'brainstorm-it', 'admin-director'] as const,
   initiator: {
     name: 'Adesewa Concept Ltd (ACL)',

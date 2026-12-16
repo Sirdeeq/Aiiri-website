@@ -46,7 +46,7 @@ export function GalleryImage({
             transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
           />
         )}
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent px-3 pb-2.5 pt-10 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent px-3 pb-2.5 pt-10 opacity-100 transition-opacity duration-300 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-visible:opacity-100">
           <p className="font-display text-[11px] font-semibold tracking-wide text-white">{caption || alt}</p>
           {(category || year) && (
             <p className="mt-0.5 text-[10px] uppercase tracking-[0.16em] text-white/75">

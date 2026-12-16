@@ -8,6 +8,30 @@ export type GalleryPhoto = {
   href?: string;
 };
 
+export type MediaCategory =
+  | 'All'
+  | 'Articles'
+  | 'Announcements'
+  | 'Press Releases'
+  | 'Photo Gallery'
+  | 'Videos'
+  | 'Documents';
+
+export const MEDIA_TABS: MediaCategory[] = [
+  'All',
+  'Articles',
+  'Announcements',
+  'Press Releases',
+  'Photo Gallery',
+  'Videos',
+  'Documents',
+];
+
+export function mediaListPath(tab: MediaCategory) {
+  if (tab === 'All') return '/media';
+  return `/media?type=${encodeURIComponent(tab)}`;
+}
+
 export const MASONRY_ASPECTS = [
   'aspect-[4/5]',
   'aspect-[3/4]',

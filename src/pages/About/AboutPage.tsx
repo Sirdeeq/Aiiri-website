@@ -17,7 +17,7 @@ export default function AboutPage() {
   usePageMeta({
     title: 'About AAIRI',
     description:
-      'Learn about AAIRI’s objectives, strategic value proposition, leadership by Princess Adesola O. Debbie Daramola, and initiating organisation Adesewa Concept Ltd.',
+      'Learn about AAIRI’s objectives, leadership by Princess Adesola O. Debbie Daramola, transatlantic collaborators, and initiating organisation Adesewa Concept Ltd.',
     canonicalPath: '/about',
   });
 
@@ -188,6 +188,51 @@ export default function AboutPage() {
                 </p>
               )}
             </div>
+          </div>
+        </Container>
+      </Section>
+
+      <Section tone="surface">
+        <Container>
+          <div className="max-w-3xl">
+            <p className="font-display text-sm font-extrabold uppercase tracking-[0.22em] text-primary">
+              Transatlantic Collaborators
+            </p>
+            <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-fg sm:text-4xl">
+              U.S. training, trade, and Pennsylvania engagement.
+            </h2>
+            <p className="mt-3 max-w-prose text-sm leading-relaxed text-muted sm:text-base">
+              Programme collaborators supporting AAIRI bootcamp delivery, diaspora commercial networks, and
+              American faculty engagement alongside Adesewa Concept Ltd.
+            </p>
+          </div>
+
+          <div className="mt-12 grid gap-12 lg:grid-cols-2 lg:gap-14">
+            {ABOUT_CONTENT.collaborators.map((person, index) => (
+              <article key={person.id} className="grid gap-6 sm:grid-cols-[14rem_minmax(0,1fr)] sm:items-start">
+                <EditorialImageFrame
+                  src={person.photo}
+                  alt={person.name}
+                  label={person.organisation}
+                  caption={person.roles[0]}
+                  aspect="4/5"
+                  tone={index === 0 ? 'gold' : 'teal'}
+                  imgClassName="object-top"
+                />
+                <div className="min-w-0">
+                  <Badge variant={index === 0 ? 'accent' : 'primary'}>{person.organisation}</Badge>
+                  <h3 className="mt-3 font-display text-2xl font-extrabold tracking-tight text-fg">{person.name}</h3>
+                  <ul className="mt-3 divide-y divide-hairline border-y border-hairline">
+                    {person.roles.map((role) => (
+                      <li key={role} className="py-2 text-sm font-medium text-primary">
+                        {role}
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="mt-4 text-sm leading-relaxed text-muted">{person.bio}</p>
+                </div>
+              </article>
+            ))}
           </div>
         </Container>
       </Section>

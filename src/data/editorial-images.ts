@@ -8,6 +8,8 @@ export const EDITORIAL_IMAGES: Record<string, string> = {
   aboutPreview: FACTORY_FLOOR,
   aboutOverview: crop('photo-1605000797499-95a51c5269ae'),
   leadership: '/images/leadership/princess-adesola.png',
+  kevinMorrison: '/images/leadership/kevin-morrison.jpg',
+  azukaAyiam: '/images/leadership/azuka-ayiam.jpg',
   bootcamp: '/images/bootcamp/investment-readiness.jpg',
   'weeks-1-2': crop('photo-1464226184884-fa280b87c399'),
   'weeks-3-4': crop('photo-1554224155-6726b3ff858f'),
