@@ -1,10 +1,10 @@
-import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
+import { Link, Navigate, useParams } from 'react-router-dom';
 import { useEffect, useMemo, useState } from 'react';
 import { Download, Newspaper } from 'lucide-react';
 import { EditorialMasonry } from '@/components/media/EditorialMasonry';
-import { GalleryFloatingNav } from '@/components/media/GalleryFloatingNav';
 import { GalleryLightbox } from '@/components/media/GalleryLightbox';
-import { mediaListPath, type GalleryPhoto, type MediaCategory } from '@/components/media/galleryTypes';
+import { type GalleryPhoto } from '@/components/media/galleryTypes';
+import { MediaCard } from '@/components/media/MediaGrid';
 import { Container } from '@/components/ui/Container';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { usePageMeta } from '@/hooks/usePageMeta';
@@ -21,18 +21,6 @@ function yearOf(value: string | null) {
 function formatDate(value: string | null) {
   if (!value) return '';
   return new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(value));
-}
-
-function tabForType(contentType: string): MediaCategory {
-  const map: Record<string, MediaCategory> = {
-    article: 'Articles',
-    announcement: 'Announcements',
-    press_release: 'Press Releases',
-    gallery: 'Photo Gallery',
-    video: 'Videos',
-    document: 'Documents',
-  };
-  return map[contentType] || 'All';
 }
 
 function photosFromItem(item: PublicMediaItem): GalleryPhoto[] {
@@ -72,6 +60,13 @@ function JournalHeader({
         <p className="font-display text-[11px] font-bold uppercase tracking-[0.2em] text-primary">
           {preview ? 'Private preview' : 'AAIRI Visual Journal'}
         </p>
+        {!preview ? (
+          <p className="mt-2">
+            <Link to="/media" className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted hover:text-primary">
+              Back to Media
+            </Link>
+          </p>
+        ) : null}
         <h1
           className={`mt-2 max-w-4xl font-display font-extrabold tracking-tight text-fg ${
             compact ? 'text-2xl sm:text-4xl' : 'text-3xl sm:text-5xl'
@@ -127,7 +122,6 @@ function ArticleBody({
 
 export default function MediaDetailPage({ preview = false }: { preview?: boolean }) {
   const { slug, token } = useParams();
-  const navigate = useNavigate();
   const [item, setItem] = useState<PublicMediaItem | null>(null);
   const [related, setRelated] = useState<PublicMediaItem[]>([]);
   const [redirectTo, setRedirectTo] = useState<string | null>(null);
@@ -210,7 +204,6 @@ export default function MediaDetailPage({ preview = false }: { preview?: boolean
   }
 
   const type = item.contentType;
-  const activeTab = tabForType(type);
   const embed = typeof item.payload?.videoUrl === 'string' ? item.payload.videoUrl : '';
   const uploadedVideo = mediaAssetUrl(item.videoAssetUrl);
   const documentAsset = item.documentAsset;
@@ -220,7 +213,7 @@ export default function MediaDetailPage({ preview = false }: { preview?: boolean
   const isGallery = type === 'gallery';
 
   return (
-    <div className="bg-bg pb-28">
+    <div className="bg-bg pb-12">
       <JournalHeader item={item} preview={preview} compact={isGallery} />
 
       {isGallery ? (
@@ -300,12 +293,10 @@ export default function MediaDetailPage({ preview = false }: { preview?: boolean
         <Container>
           <div className="mt-10 border-t border-hairline py-10">
             <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-muted">Related</p>
-            <ul className="mt-4 grid gap-4 md:grid-cols-3">
+            <ul className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
               {related.map((entry) => (
                 <li key={entry.id}>
-                  <Link to={`/media/${entry.slug}`} className="font-display text-lg font-semibold hover:text-primary">
-                    {entry.title}
-                  </Link>
+                  <MediaCard item={entry} />
                 </li>
               ))}
             </ul>
@@ -313,11 +304,6 @@ export default function MediaDetailPage({ preview = false }: { preview?: boolean
         </Container>
       ) : null}
 
-      <GalleryFloatingNav
-        active={activeTab}
-        onSelect={(tab) => navigate(mediaListPath(tab))}
-        countLabel={isGallery ? `${photos.length} frames` : undefined}
-      />
       {photos.length ? (
         <GalleryLightbox photos={photos} index={lightbox} onClose={() => setLightbox(null)} onIndex={setLightbox} />
       ) : null}

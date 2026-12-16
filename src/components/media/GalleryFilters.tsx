@@ -1,3 +1,5 @@
+import { motion } from 'motion/react';
+
 export function GalleryFilters({
   options,
   value,
@@ -8,7 +10,7 @@ export function GalleryFilters({
   onChange: (next: string) => void;
 }) {
   return (
-    <div className="flex gap-2 overflow-x-auto pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+    <div className="flex gap-1.5 overflow-x-auto pb-0.5 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
       {options.map((option) => {
         const active = option === value;
         return (
@@ -16,11 +18,18 @@ export function GalleryFilters({
             key={option}
             type="button"
             onClick={() => onChange(option)}
-            className={`shrink-0 rounded-full px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] transition ${
-              active ? 'bg-fg text-bg' : 'border border-border bg-surface/60 text-muted hover:text-fg'
+            className={`relative shrink-0 rounded-full px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] transition sm:text-[11px] ${
+              active ? 'text-bg' : 'border border-border text-muted hover:text-fg'
             }`}
           >
-            {option}
+            {active ? (
+              <motion.span
+                layoutId="media-type-pill"
+                className="absolute inset-0 rounded-full bg-fg"
+                transition={{ type: 'spring', bounce: 0.15, visualDuration: 0.35 }}
+              />
+            ) : null}
+            <span className="relative z-10">{option}</span>
           </button>
         );
       })}

@@ -31,7 +31,7 @@ export function GalleryFloatingNav({
           );
         })}
         {countLabel ? (
-          <span className="hidden shrink-0 px-3 py-1.5 text-fg sm:inline">{countLabel}</span>
+          <span className="shrink-0 px-2.5 py-1.5 whitespace-nowrap text-fg sm:px-3">{countLabel}</span>
         ) : null}
       </div>
     </nav>

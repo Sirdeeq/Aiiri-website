@@ -32,6 +32,19 @@ export function mediaListPath(tab: MediaCategory) {
   return `/media?type=${encodeURIComponent(tab)}`;
 }
 
+export const CONTENT_TYPE_LABELS: Record<string, string> = {
+  article: 'Article',
+  announcement: 'Announcement',
+  press_release: 'Press release',
+  gallery: 'Photo gallery',
+  video: 'Video',
+  document: 'Document',
+};
+
+export function contentTypeLabel(contentType: string, fallback?: string | null) {
+  return CONTENT_TYPE_LABELS[contentType] || fallback || contentType.replaceAll('_', ' ');
+}
+
 export const MASONRY_ASPECTS = [
   'aspect-[4/5]',
   'aspect-[3/4]',
