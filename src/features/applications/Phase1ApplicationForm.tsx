@@ -14,6 +14,7 @@ import {
 import { listPublishedPlans } from '@/services/payments/planService';
 import { listCountriesWithStates } from '@/services/geo/countryStateService';
 import { AVC_WHATSAPP, openWhatsAppJoin } from '@/config/community';
+import { CURRENCY_GROUPS, currencyForCountry, formatRevenueSummary } from '@/data/currencies';
 
 const STEPS = [
   { step: 1, title: 'Founder Profile' },
@@ -85,15 +86,6 @@ const CUSTOMER_OPTIONS = [
   'Other',
 ];
 const INCOME_OPTIONS = ['Yes', 'No', 'N/A'];
-const REVENUE_BANDS = [
-  'Under $10,000',
-  '$10,000 – $50,000',
-  '$50,000 – $100,000',
-  '$100,000 – $500,000',
-  'Over $500,000',
-  'Prefer not to say',
-  'N/A (no revenue yet)',
-];
 const SEEKING_INVESTMENT_OPTIONS = ['Yes', 'Not currently seeking investment', 'N/A'];
 const INVESTMENT_USES = [
   'Equipment',
@@ -304,6 +296,10 @@ const INITIAL_STATE: Phase1ApplicationPayload = {
     customerCountEstimate: '',
     generatingIncome: '',
     annualRevenueBand: '',
+    annualRevenueAmount: '',
+    revenueCurrency: '',
+    preferredPaymentCurrency: '',
+    revenuePreferNotToSay: false,
     seekingInvestment: '',
     investmentUses: [],
     investmentUseOther: '',
@@ -794,7 +790,15 @@ export function Phase1ApplicationForm() {
         errors.customerCountEstimate = 'Customer estimate is required (use 0 or N/A if pre-revenue).';
       }
       if (!businessInfo.generatingIncome) errors.generatingIncome = 'Please say whether you generate income.';
-      if (!businessInfo.annualRevenueBand) errors.annualRevenueBand = 'Please select a revenue range.';
+      if (!businessInfo.revenueCurrency) {
+        errors.revenueCurrency = 'Select the currency you use for revenue and payment.';
+      }
+      if (businessInfo.generatingIncome === 'Yes' && !businessInfo.revenuePreferNotToSay) {
+        const amount = Number(String(businessInfo.annualRevenueAmount || '').replace(/,/g, ''));
+        if (!Number.isFinite(amount) || amount < 0 || String(businessInfo.annualRevenueAmount || '').trim() === '') {
+          errors.annualRevenueAmount = 'Enter last year’s revenue in your selected currency, or 0.';
+        }
+      }
       if (!businessInfo.seekingInvestment) errors.seekingInvestment = 'Please select an investment status.';
       if (businessInfo.investmentUses.length === 0) {
         errors.investmentUses = 'Select at least one investment use, or N/A.';
@@ -966,6 +970,16 @@ export function Phase1ApplicationForm() {
         submitPhase1Application(
           {
             ...form,
+            businessInfo: {
+              ...form.businessInfo,
+              preferredPaymentCurrency: form.businessInfo.revenueCurrency,
+              annualRevenueBand: formatRevenueSummary({
+                generatingIncome: form.businessInfo.generatingIncome,
+                preferNotToSay: form.businessInfo.revenuePreferNotToSay,
+                amount: form.businessInfo.annualRevenueAmount,
+                currency: form.businessInfo.revenueCurrency,
+              }),
+            },
             consent: {
               ...form.consent,
               accurateInformationDeclared: true,
@@ -1008,8 +1022,9 @@ export function Phase1ApplicationForm() {
         <h3 className="font-display text-2xl font-bold text-fg">Application submitted</h3>
         <p className="mx-auto mt-2 max-w-lg text-sm text-muted">
           Your application for <strong className="text-fg">{form.businessInfo.enterpriseName}</strong> has
-          been received. Save your reference number:{' '}
+          been received. Your application number is{' '}
           <strong className="text-fg">{submittedResult.referenceNumber}</strong>
+          {' '}(001 is first). A confirmation email is on its way.
           {submittedResult.planName ? (
             <>
               . Selected plan: <strong className="text-fg">{submittedResult.planName}</strong>
@@ -1165,10 +1180,21 @@ export function Phase1ApplicationForm() {
                   placeholder={countryNames.length ? 'Search country' : 'Loading countries…'}
                   disabled={!countryNames.length}
                   onChange={(country) =>
-                    setForm((p) => ({
-                      ...p,
-                      personalInfo: { ...p.personalInfo, country, region: '' },
-                    }))
+                    setForm((p) => {
+                      const suggested = currencyForCountry(country);
+                      const fillCurrency = !p.businessInfo.revenueCurrency && suggested;
+                      return {
+                        ...p,
+                        personalInfo: { ...p.personalInfo, country, region: '' },
+                        businessInfo: fillCurrency
+                          ? {
+                              ...p.businessInfo,
+                              revenueCurrency: suggested,
+                              preferredPaymentCurrency: suggested,
+                            }
+                          : p.businessInfo,
+                      };
+                    })
                   }
                 />
               </Field>
@@ -1488,28 +1514,117 @@ export function Phase1ApplicationForm() {
                 onChange={(option) =>
                   setForm((p) => ({
                     ...p,
-                    businessInfo: { ...p.businessInfo, generatingIncome: option },
+                    businessInfo: {
+                      ...p.businessInfo,
+                      generatingIncome: option,
+                      annualRevenueAmount:
+                        option === 'Yes' ? p.businessInfo.annualRevenueAmount : '0',
+                      annualRevenueBand: formatRevenueSummary({
+                        generatingIncome: option,
+                        preferNotToSay: p.businessInfo.revenuePreferNotToSay,
+                        amount: option === 'Yes' ? p.businessInfo.annualRevenueAmount : '0',
+                        currency: p.businessInfo.revenueCurrency,
+                      }),
+                    },
                   }))
                 }
               />
             </Field>
             <Field
-              label="If yes, approximately how much revenue did you generate last year?"
+              label="Currency for last year’s revenue and for payment"
               required
-              hint="Revenue means total sales before expenses. An approximate range is fine. This information is used only to tailor the training and is not shared publicly."
-              error={stepErrors.annualRevenueBand}
+              hint="Choose naira, euro, US dollar, Kenyan shilling, or any other listed currency. State your sales in that currency. The same choice is your preferred payment currency."
+              error={stepErrors.revenueCurrency}
             >
-              <RadioGroup
-                name="annualRevenueBand"
-                options={REVENUE_BANDS}
-                value={form.businessInfo.annualRevenueBand}
-                onChange={(option) =>
+              <select
+                className={`${FIELD} cursor-pointer appearance-auto`}
+                value={form.businessInfo.revenueCurrency}
+                onChange={(e) => {
+                  const code = e.target.value;
                   setForm((p) => ({
                     ...p,
-                    businessInfo: { ...p.businessInfo, annualRevenueBand: option },
-                  }))
-                }
+                    businessInfo: {
+                      ...p.businessInfo,
+                      revenueCurrency: code,
+                      preferredPaymentCurrency: code,
+                      annualRevenueBand: formatRevenueSummary({
+                        generatingIncome: p.businessInfo.generatingIncome,
+                        preferNotToSay: p.businessInfo.revenuePreferNotToSay,
+                        amount: p.businessInfo.annualRevenueAmount,
+                        currency: code,
+                      }),
+                    },
+                  }));
+                }}
+              >
+                <option value="" disabled>
+                  Search or select currency
+                </option>
+                {CURRENCY_GROUPS.map((group) => (
+                  <optgroup key={group.region} label={group.region}>
+                    {group.items.map((item) => (
+                      <option key={item.code} value={item.code}>
+                        {item.code} — {item.name}
+                      </option>
+                    ))}
+                  </optgroup>
+                ))}
+              </select>
+            </Field>
+            <Field
+              label="Approximately how much revenue did you generate last year?"
+              required={form.businessInfo.generatingIncome === 'Yes'}
+              hint="Type the amount in the currency you selected above. Revenue means total sales before expenses. Use 0 if you are pre-revenue. This is used only to tailor training and is not shared publicly."
+              error={stepErrors.annualRevenueAmount}
+            >
+              <input
+                className={FIELD}
+                inputMode="decimal"
+                placeholder="e.g. 2500000"
+                value={form.businessInfo.annualRevenueAmount}
+                disabled={form.businessInfo.revenuePreferNotToSay || form.businessInfo.generatingIncome === 'No' || form.businessInfo.generatingIncome === 'N/A'}
+                onChange={(e) => {
+                  const annualRevenueAmount = e.target.value.replace(/[^\d.,]/g, '');
+                  setForm((p) => ({
+                    ...p,
+                    businessInfo: {
+                      ...p.businessInfo,
+                      annualRevenueAmount,
+                      annualRevenueBand: formatRevenueSummary({
+                        generatingIncome: p.businessInfo.generatingIncome,
+                        preferNotToSay: p.businessInfo.revenuePreferNotToSay,
+                        amount: annualRevenueAmount,
+                        currency: p.businessInfo.revenueCurrency,
+                      }),
+                    },
+                  }));
+                }}
               />
+              <label className="mt-2 flex items-start gap-2 text-sm text-fg">
+                <input
+                  type="checkbox"
+                  className="mt-0.5"
+                  checked={form.businessInfo.revenuePreferNotToSay}
+                  onChange={(e) => {
+                    const revenuePreferNotToSay = e.target.checked;
+                    setForm((p) => ({
+                      ...p,
+                      businessInfo: {
+                        ...p.businessInfo,
+                        revenuePreferNotToSay,
+                        annualRevenueAmount: revenuePreferNotToSay ? '' : p.businessInfo.annualRevenueAmount,
+                        annualRevenueBand: formatRevenueSummary({
+                          generatingIncome: p.businessInfo.generatingIncome,
+                          preferNotToSay: revenuePreferNotToSay,
+                          amount: revenuePreferNotToSay ? '' : p.businessInfo.annualRevenueAmount,
+                          currency: p.businessInfo.revenueCurrency,
+                        }),
+                      },
+                    }));
+                  }}
+                />
+                <span>Prefer not to say the amount</span>
+              </label>
             </Field>
             <Field
               label="Are you currently seeking investment?"

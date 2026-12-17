@@ -97,6 +97,12 @@ export default function CheckoutPage() {
             <p className="mt-2 text-sm text-muted">
               {invoice.feeName} · {invoice.enterpriseName} · {invoice.invoiceNumber}
             </p>
+            {invoice.preferredPaymentCurrency && invoice.preferredPaymentCurrency !== invoice.currency ? (
+              <p className="mt-2 text-sm text-muted">
+                You selected {invoice.preferredPaymentCurrency} on the application. This invoice is billed in{' '}
+                {invoice.currency} as published. Flutterwave can still offer local cards and wallets.
+              </p>
+            ) : null}
           </QuestCard>
 
           {paid ? (

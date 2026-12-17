@@ -7,6 +7,7 @@ export interface InvoicePayload {
     amountDue: number | string;
     amountPaid: number | string;
     currency: string;
+    preferredPaymentCurrency?: string | null;
     description: string;
     applicationReference: string;
     enterpriseName: string;

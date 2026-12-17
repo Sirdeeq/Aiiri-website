@@ -61,6 +61,10 @@ export interface Phase1ApplicationPayload {
     customerCountEstimate: string;
     generatingIncome: string;
     annualRevenueBand: string;
+    annualRevenueAmount: string;
+    revenueCurrency: string;
+    preferredPaymentCurrency: string;
+    revenuePreferNotToSay: boolean;
     seekingInvestment: string;
     investmentUses: string[];
     investmentUseOther: string;
