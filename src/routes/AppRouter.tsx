@@ -1,5 +1,5 @@
 import { Suspense, lazy } from 'react';
-import { Route, Routes } from 'react-router-dom';
+import { Navigate, Route, Routes } from 'react-router-dom';
 import { MainLayout } from '@/layouts/MainLayout';
 
 const HomePage = lazy(() => import('@/pages/Home/HomePage'));
@@ -18,6 +18,7 @@ const MediaDetailPage = lazy(() => import('@/pages/Media/MediaDetailPage'));
 const FAQPage = lazy(() => import('@/pages/FAQ/FAQPage'));
 const ContactPage = lazy(() => import('@/pages/Contact/ContactPage'));
 const LegalPage = lazy(() => import('@/pages/Legal/LegalPage'));
+const LegalIndexPage = lazy(() => import('@/pages/Legal/LegalIndexPage'));
 const CheckoutPage = lazy(() => import('@/pages/payments/CheckoutPage'));
 const BankTransferPage = lazy(() => import('@/pages/payments/BankTransferPage'));
 const CallbackPage = lazy(() => import('@/pages/payments/CallbackPage'));
@@ -55,8 +56,13 @@ export function AppRouter() {
           <Route path="/preview/:token" element={<MediaDetailPage preview />} />
           <Route path="/faq" element={<FAQPage />} />
           <Route path="/contact" element={<ContactPage />} />
+          <Route path="/legal" element={<LegalIndexPage />} />
           <Route path="/privacy" element={<LegalPage type="privacy" />} />
           <Route path="/terms" element={<LegalPage type="terms" />} />
+          <Route path="/refunds" element={<LegalPage type="refunds" />} />
+          <Route path="/refund-policy" element={<Navigate to="/refunds" replace />} />
+          <Route path="/payment-policy" element={<Navigate to="/refunds" replace />} />
+          <Route path="/payment-terms" element={<Navigate to="/refunds" replace />} />
           <Route path="/pay/callback" element={<CallbackPage />} />
           <Route path="/pay/:token" element={<CheckoutPage />} />
           <Route path="/pay/:token/bank-transfer" element={<BankTransferPage />} />

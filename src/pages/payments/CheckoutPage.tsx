@@ -147,11 +147,21 @@ export default function CheckoutPage() {
           )}
         </>
       )}
-      <p className="text-xs text-muted">
-        Card details stay with Flutterwave. Bank proofs are reviewed before a receipt is issued.{' '}
-        <Link className="text-primary" to="/contact">
-          Contact the secretariat
+      <p className="text-xs leading-relaxed text-muted">
+        Checkout is served over HTTPS. Card details stay with Flutterwave (PCI). Bank proofs are reviewed before a
+        receipt is issued. By paying you agree to the{' '}
+        <Link className="font-semibold text-primary" to="/refunds">
+          Refund &amp; Cancellation Policy
         </Link>
+        {' '}and{' '}
+        <Link className="font-semibold text-primary" to="/privacy">
+          Privacy Policy
+        </Link>
+        . Support:{' '}
+        <Link className="text-primary" to="/contact">
+          secretariat
+        </Link>
+        .
       </p>
     </PaymentQuestLayout>
   );

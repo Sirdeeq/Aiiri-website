@@ -180,8 +180,14 @@ export function Footer() {
             <Link to="/contact" className="hover:text-primary">
               Contact
             </Link>
+            <Link to="/legal" className="hover:text-primary">
+              Legal
+            </Link>
             <Link to="/privacy" className="hover:text-primary">
               Privacy Policy
+            </Link>
+            <Link to="/refunds" className="hover:text-primary">
+              Refunds &amp; payments
             </Link>
             <button
               type="button"
