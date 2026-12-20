@@ -54,6 +54,13 @@ export function buildWebSiteJsonLd() {
         slogan: SITE_CONFIG.positioning,
         email: SITE_CONFIG.contact.emails[0],
         telephone: SITE_CONFIG.contact.phones,
+        address: {
+          '@type': 'PostalAddress',
+          streetAddress: 'SB 5, NNPC Junior Qtrs, Dunukofia Street, Area 11',
+          addressLocality: 'Abuja',
+          addressRegion: 'FCT',
+          addressCountry: 'NG',
+        },
         founder: {
           '@type': 'Person',
           name: 'Princess Adesola O. Debbie Daramola',

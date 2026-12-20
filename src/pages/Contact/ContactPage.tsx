@@ -1,5 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { CheckCircle2, Globe, Info, Mail, Phone } from 'lucide-react';
+import { CheckCircle2, Globe, Info, Mail, MapPin, Phone } from 'lucide-react';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useSearchParams } from 'react-router-dom';
@@ -146,6 +146,10 @@ export default function ContactPage() {
                   <li className="flex items-center gap-2.5">
                     <Globe className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
                     <span>www.aairi.africa</span>
+                  </li>
+                  <li className="flex items-start gap-2.5">
+                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+                    <span>{SITE_CONFIG.contact.address}</span>
                   </li>
                 </ul>
               </div>

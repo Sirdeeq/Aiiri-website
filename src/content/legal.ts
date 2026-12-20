@@ -1,3 +1,5 @@
+import { SITE_CONFIG } from '@/config/site';
+
 export type LegalDocId = 'privacy' | 'terms' | 'refunds';
 
 export type LegalSection = {
@@ -19,6 +21,7 @@ export type LegalDocument = {
 const DPO_EMAIL = 'ibeere@aairi.africa';
 const ACL_EMAIL = 'adesewaconcept@gmail.com';
 const DPO_PHONE = '+234 913 078 3287';
+const OFFICIAL_ADDRESS = SITE_CONFIG.contact.address;
 
 export const LEGAL_DOCS: Record<LegalDocId, LegalDocument> = {
   privacy: {
@@ -35,7 +38,7 @@ export const LEGAL_DOCS: Record<LegalDocId, LegalDocument> = {
         paragraphs: [
           'This Privacy Policy is issued by Adesewa Concept Ltd (“ACL”, “we”, “our”, or “us”), a company registered in the Federal Republic of Nigeria and initiator of the African Agribusiness Investment-Readiness & Recognition Initiative (AAIRI).',
           'ACL is the data controller for personal data processed through www.aairi.africa, related programme forms, the administration dashboard, and payment of programme invoices.',
-          `Data Protection Officer (DPO): write to ${DPO_EMAIL} or ${ACL_EMAIL}, or call ${DPO_PHONE}. Postal/operational base: Ekiti State and nationwide coordinator network, Nigeria.`,
+          `Data Protection Officer (DPO): write to ${DPO_EMAIL} or ${ACL_EMAIL}, or call ${DPO_PHONE}. Official address: ${OFFICIAL_ADDRESS}.`,
         ],
       },
       {
@@ -165,7 +168,7 @@ export const LEGAL_DOCS: Record<LegalDocId, LegalDocument> = {
       {
         heading: '1. Agreement',
         paragraphs: [
-          'These Terms of Use govern access to www.aairi.africa and related AAIRI services operated by Adesewa Concept Ltd (ACL). By using the site, submitting a form, or paying an invoice you agree to these Terms, the Privacy Policy and the Refund & Cancellation Policy.',
+          `These Terms of Use govern access to www.aairi.africa and related AAIRI services operated by Adesewa Concept Ltd (ACL), official address ${OFFICIAL_ADDRESS}. By using the site, submitting a form, or paying an invoice you agree to these Terms, the Privacy Policy and the Refund & Cancellation Policy.`,
         ],
       },
       {
@@ -224,7 +227,7 @@ export const LEGAL_DOCS: Record<LegalDocId, LegalDocument> = {
       {
         heading: '1. Purpose of this policy',
         paragraphs: [
-          'This is the dedicated Refund & Cancellation Policy for fees paid to Adesewa Concept Ltd (ACL) for the African Agribusiness Investment-Readiness & Recognition Initiative (AAIRI), including application, bootcamp, forum and related invoices issued on www.aairi.africa. It applies to Flutterwave checkout and to verified international bank transfer.',
+          `This is the dedicated Refund & Cancellation Policy for fees paid to Adesewa Concept Ltd (ACL), official address ${OFFICIAL_ADDRESS}, for the African Agribusiness Investment-Readiness & Recognition Initiative (AAIRI), including application, bootcamp, forum and related invoices issued on www.aairi.africa. It applies to Flutterwave checkout and to verified international bank transfer.`,
         ],
       },
       {

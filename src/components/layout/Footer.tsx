@@ -1,4 +1,4 @@
-import { Mail, Phone } from 'lucide-react';
+import { Mail, MapPin, Phone } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Container } from '@/components/ui/Container';
 import { SITE_CONFIG } from '@/config/site';
@@ -128,6 +128,10 @@ export function Footer() {
                   </a>
                 </li>
               ))}
+              <li className="flex items-start gap-2">
+                <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" aria-hidden="true" />
+                <span>{SITE_CONFIG.contact.address}</span>
+              </li>
             </ul>
             <div className="pt-2">
               <p className="mb-2 text-xs font-semibold text-muted">Theme</p>
